@@ -1,0 +1,26 @@
+[project]
+name = "tft-pipeline"
+version = "0.1.0"
+description = "Offline data pipeline for TFT Backseat: static set data, Riot match collection, tables, model."
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "polars>=2.2.0",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+tft-static = "tft_pipeline.static_data:main"
+tft-collect = "tft_pipeline.riot_collect:main"
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
