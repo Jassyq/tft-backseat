@@ -475,3 +475,21 @@ model. **Never cut:** explanations with sources, odds model, deployed app, Pages
   and `tft-match-v1` (`/tft/match/v1/matches/by-puuid/{puuid}/ids`, `/tft/match/v1/matches/{matchId}`,
   regional hosts americas/asia/europe)
 - [ ] Exact conditions of the MetaTFT permission (credit text, committing the JSON)
+
+### Findings from the first real data probe (Fri Dec 4)
+
+- [x] Riot match data confirmed: `tft_set_number == 19`, `queue_id == 1100` (ranked), `game_datetime`
+      in epoch ms. `game_version` is `"?"`, so filter by `game_datetime`, not by version.
+- [x] **Participants have no `augments` field in Set 19** (checked 5 matches, the word appears
+      nowhere in the JSON). Riot-based augment tables, the comp x augment model and the
+      data-driven augment ranking (6.5) are **not possible from Riot data**. Augment advice has
+      to come from MetaTFT numbers or named rules. State this on the landing page.
+- [x] Apex ladders (challenger/grandmaster/master) are empty after the Dec 2 reset. The collector
+      seeds from `tft-league-v1/entries/{DIAMOND,EMERALD,PLATINUM}/{I..IV}` instead (Platinum+
+      matches MetaTFT's rank filter). Match samples therefore skew lower than the plan's Master+.
+- [x] Community Dragon `latest`/`pbe` had no Set 19 on Dec 4. Riot Data Dragon (`16.23.1` files)
+      does, with ids matching Riot match ids (`DA_Gnar19`, `DA_19_*` augments). It has no trait
+      membership or breakpoints, no item recipes and no augment tiers. `data/static/set19.json`
+      is built from it, with recipes joined by item name from an older Community Dragon set
+      (`recipes_verified: false`). Re-run `uv run tft-static` when Community Dragon publishes Set 19.
+

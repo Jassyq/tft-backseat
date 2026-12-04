@@ -24,6 +24,7 @@ import httpx
 CDRAGON_URL = "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json"
 ASSET_BASE = "https://raw.communitydragon.org/latest/game/"
 DEFAULT_SET = 19
+DDRAGON = "https://ddragon.leagueoflegends.com"
 REPO_ROOT = Path(__file__).resolve().parents[3]
 OUT_DIR = REPO_ROOT / "data" / "static"
 
@@ -180,23 +181,171 @@ def extract(raw: dict[str, Any], number: int) -> dict[str, Any]:
     }
 
 
+def _dd_icon(version: str, image: dict[str, str], prefer: str = "full") -> str:
+    return f"{DDRAGON}/cdn/{version}/img/{image['group']}/{image.get(prefer) or image['full']}"
+
+
+def extract_ddragon(
+    champion: dict[str, Any],
+    trait: dict[str, Any],
+    item: dict[str, Any],
+    augments: dict[str, Any],
+    number: int,
+    recipes_from: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Data Dragon snapshot. Used when Community Dragon has not published the set yet.
+
+    Data Dragon gives names, costs and ids (matching the Riot match ids, e.g. DA_Gnar19), but
+    NO trait membership/breakpoints, NO item recipes and NO augment tiers. Recipes can be
+    joined by item name from a Community Dragon file (`recipes_from`, an older set that
+    contains the standard items); that join is flagged unverified.
+    """
+    version = champion["version"]
+    suffix = str(number)
+
+    units = [
+        {
+            "id": c["id"],
+            "name": c["name"],
+            "cost": c["cost"],
+            "traits": None,  # not in Data Dragon
+            "icon": _dd_icon(version, c["image"], "icon"),
+        }
+        for c in champion["data"].values()
+        if suffix in c["id"]
+    ]
+    units.sort(key=lambda u: (u["cost"], u["name"]))
+
+    traits = [
+        {"id": t["id"], "name": t["name"], "icon": _dd_icon(version, t["image"]), "breakpoints": None}
+        for t in trait["data"].values()
+        if suffix in t["id"]
+    ]
+    traits.sort(key=lambda t: t["name"])
+
+    by_name: dict[str, dict[str, Any]] = {}
+    component_names: set[str] = set()
+    if recipes_from:
+        cd = {i["apiName"]: i for i in recipes_from.get("items", [])}
+        for i in cd.values():
+            comp = i.get("composition") or []
+            if len(comp) == 2 and i.get("name"):
+                by_name[i["name"]] = {"recipe_names": [cd[c]["name"] for c in comp if c in cd]}
+            component_names.update(cd[c]["name"] for c in comp if c in cd and cd[c].get("name"))
+
+    items = []
+    for it in item["data"].values():
+        iid, name = it["id"], it["name"]
+        low = iid.lower()
+        recipe = by_name.get(name, {}).get("recipe_names")
+        if "radiant" in low:
+            kind = "radiant"
+        elif "emblem" in low:
+            kind = "emblem"
+        elif "artifact" in low:
+            kind = "artifact"
+        elif name in component_names:
+            kind = "component"
+        elif recipe and len(recipe) == 2:
+            kind = "completed"
+        else:
+            kind = "unknown"
+        items.append(
+            {
+                "id": iid,
+                "name": name,
+                "kind": kind,
+                "recipe_names": recipe if kind == "completed" else None,
+                "icon": _dd_icon(version, it["image"]),
+            }
+        )
+    items.sort(key=lambda i: (i["kind"], i["name"]))
+
+    augs = [
+        {
+            "id": a["id"],
+            "name": a["name"],
+            "tier": None,  # not in Data Dragon
+            "desc": a.get("description"),
+            "icon": _dd_icon(version, a["image"]),
+        }
+        for a in augments["data"].values()
+        if f"DA_{suffix}_" in a["id"]
+    ]
+    augs.sort(key=lambda a: a["name"])
+
+    return {
+        "meta": {
+            "set": number,
+            "source": f"{DDRAGON}/cdn/{version}/data/en_US/tft-*.json",
+            "ddragon_version": version,
+            "extracted": date.today().isoformat(),
+            "counts": {
+                "units": len(units),
+                "traits": len(traits),
+                "items": len(items),
+                "augments": len(augs),
+            },
+            "notes": [
+                "Data Dragon has no trait membership or breakpoints: units[].traits and traits[].breakpoints are null",
+                "Data Dragon has no augment tiers: augments[].tier is null",
+                "item recipes are joined by item NAME from Community Dragon's standard items "
+                "(unverified for Set 19; kind 'unknown' where no match)",
+                "Riot match data does not include augments for Set 19; see PLAN.md",
+            ],
+            "recipes_verified": False,
+        },
+        "units": units,
+        "traits": traits,
+        "items": items,
+        "augments": augs,
+    }
+
+
+def fetch_ddragon(client: httpx.Client, version: str | None = None) -> tuple[dict[str, Any], ...]:
+    if version is None:
+        version = client.get(f"{DDRAGON}/api/versions.json").raise_for_status().json()[0]
+    out = []
+    for name in ("tft-champion", "tft-trait", "tft-item", "tft-augments"):
+        r = client.get(f"{DDRAGON}/cdn/{version}/data/en_US/{name}.json")
+        out.append(r.raise_for_status().json())
+    return tuple(out)
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Export a TFT set snapshot from Community Dragon.")
     p.add_argument("--set", type=int, default=DEFAULT_SET, dest="number")
     p.add_argument("--input", type=Path, help="local en_us.json instead of downloading")
     p.add_argument("--url", default=CDRAGON_URL)
+    p.add_argument(
+        "--source",
+        choices=["cdragon", "ddragon"],
+        default="cdragon",
+        help="ddragon: Riot Data Dragon (has Set 19 before Community Dragon; thinner data)",
+    )
+    p.add_argument("--ddragon-version", help="default: newest in versions.json")
+    p.add_argument("--recipes-set", type=int, default=17, help="ddragon mode: CDragon set whose recipes to join")
     p.add_argument("--out", type=Path, default=OUT_DIR)
     args = p.parse_args(argv)
 
-    if args.input:
-        raw = json.loads(args.input.read_text())
-    else:
-        r = httpx.get(args.url, timeout=120, follow_redirects=True)
-        r.raise_for_status()
-        raw = r.json()
-
     try:
-        snap = extract(raw, args.number)
+        if args.source == "ddragon":
+            with httpx.Client(timeout=120, follow_redirects=True) as client:
+                champ, trait, item, aug = fetch_ddragon(client, args.ddragon_version)
+                if args.input:
+                    raw = json.loads(args.input.read_text())
+                else:
+                    raw = client.get(args.url).raise_for_status().json()
+            snap = extract_ddragon(champ, trait, item, aug, args.number, recipes_from=raw)
+            snap["meta"]["recipes_from_cdragon_set"] = args.recipes_set
+        else:
+            if args.input:
+                raw = json.loads(args.input.read_text())
+            else:
+                r = httpx.get(args.url, timeout=120, follow_redirects=True)
+                r.raise_for_status()
+                raw = r.json()
+            snap = extract(raw, args.number)
     except SetNotFound as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
