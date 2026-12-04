@@ -23,6 +23,7 @@ from collections import deque
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from itertools import islice
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +35,11 @@ RAW_DIR = REPO_ROOT / "data" / "raw"
 # platform host -> regional host (tft-match-v1 is served from regional hosts)
 REGION_OF_PLATFORM = {"na1": "americas", "kr": "asia", "euw1": "europe"}
 LADDER_TIERS = ("challenger", "grandmaster", "master")
+# Right after a ladder reset the apex tiers are empty, so also seed from these tiers
+# (tft-league-v1 /entries/{tier}/{division}), highest first. MetaTFT's filter is Platinum+.
+DEFAULT_TIERS = ("DIAMOND", "EMERALD", "PLATINUM")
+DIVISIONS = ("I", "II", "III", "IV")
+MAX_PAGES = 5  # per division
 
 # Riot dev key limits: 20 requests/second and 100 requests per 2 minutes. We stay one under.
 PER_SECOND = 19
@@ -168,6 +174,7 @@ class RiotClient:
 @dataclass
 class Config:
     platforms: tuple[str, ...] = ("na1", "kr", "euw1")
+    tiers: tuple[str, ...] = DEFAULT_TIERS
     tft_set: int = 19
     queue_id: int = RANKED_QUEUE_ID
     since: int | None = None  # epoch seconds; only matches after this
@@ -187,22 +194,42 @@ def _append(path: Path, line: str) -> None:
         f.write(line + "\n")
 
 
-def ladder_puuids(client: RiotClient, platform: str, limit: int | None) -> list[str]:
-    """Challenger, then grandmaster, then master; best LP first within each tier."""
-    out: list[str] = []
-    for tier in LADDER_TIERS:
-        data = client.get(platform, f"/tft/league/v1/{tier}")
-        entries = (data or {}).get("entries", [])
-        entries.sort(key=lambda e: e.get("leaguePoints", 0), reverse=True)
-        out.extend(e["puuid"] for e in entries if e.get("puuid"))
-        if limit is not None and len(out) >= limit:
-            break
-    return out[:limit] if limit is not None else out
+def ladder_puuids(
+    client: RiotClient, platform: str, tiers: tuple[str, ...] = DEFAULT_TIERS
+) -> Iterator[str]:
+    """Lazily yield PUUIDs: the apex ladders first (empty right after a ladder reset), then
+    each division of `tiers` page by page. Best LP first within a page. Deduplicated."""
+    seen: set[str] = set()
+
+    def fresh(entries: list[dict[str, Any]]) -> Iterator[str]:
+        for e in sorted(entries, key=lambda e: e.get("leaguePoints", 0), reverse=True):
+            p = e.get("puuid")
+            if p and p not in seen:
+                seen.add(p)
+                yield p
+
+    for apex in LADDER_TIERS:
+        data = client.get(platform, f"/tft/league/v1/{apex}")
+        yield from fresh((data or {}).get("entries", []))
+    for tier in tiers:
+        for division in DIVISIONS:
+            for page in range(1, MAX_PAGES + 1):
+                entries = client.get(
+                    platform, f"/tft/league/v1/entries/{tier}/{division}", {"page": page}
+                )
+                if not entries:
+                    break
+                yield from fresh(entries)
 
 
 def keep_match(match: dict[str, Any], cfg: Config) -> bool:
+    """Set + queue + not older than --since. game_version is "?" in Set 19, so it is not used."""
     info = match.get("info", {})
-    return info.get("tft_set_number") == cfg.tft_set and info.get("queue_id") == cfg.queue_id
+    if info.get("tft_set_number") != cfg.tft_set or info.get("queue_id") != cfg.queue_id:
+        return False
+    if cfg.since and info.get("game_datetime", 0) < cfg.since * 1000:
+        return False
+    return True
 
 
 def collect(client: RiotClient, cfg: Config) -> dict[str, int]:
@@ -218,8 +245,8 @@ def collect(client: RiotClient, cfg: Config) -> dict[str, int]:
         done = _read_lines(done_file)
         seen = {p.stem for p in pdir.glob("*.json")} | rejected
 
-        puuids = ladder_puuids(client, platform, cfg.max_players)
-        cfg.log(f"[{platform}] {len(puuids)} ladder players, {len(done)} already done")
+        puuids = islice(ladder_puuids(client, platform, cfg.tiers), cfg.max_players)
+        cfg.log(f"[{platform}] seeding from ladder; {len(done)} players already done")
 
         for puuid in puuids:
             if puuid in done:
@@ -263,7 +290,7 @@ def probe(client: RiotClient, cfg: Config, n: int = 5) -> list[dict[str, Any]]:
     out_dir = cfg.raw_dir / "_probe"
     out_dir.mkdir(parents=True, exist_ok=True)
     matches: list[dict[str, Any]] = []
-    for puuid in ladder_puuids(client, platform, 20):
+    for puuid in islice(ladder_puuids(client, platform), 20):
         ids = client.get(region, f"/tft/match/v1/matches/by-puuid/{puuid}/ids", {"count": 3}) or []
         for mid in ids:
             if any(m["metadata"]["match_id"] == mid for m in matches):
@@ -296,7 +323,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--platforms", nargs="+", default=["na1", "kr", "euw1"], choices=list(REGION_OF_PLATFORM))
     ap.add_argument("--set", type=int, default=19, dest="tft_set")
     ap.add_argument("--queue-id", type=int, default=RANKED_QUEUE_ID)
-    ap.add_argument("--since", help="only matches after this UTC date, e.g. 2026-12-02")
+    ap.add_argument("--tiers", nargs="+", default=list(DEFAULT_TIERS), help="entries/{tier}/{division} seeds")
+    ap.add_argument("--since", default="2026-12-02", help="only matches after this UTC date (Set 19 launch)")
     ap.add_argument("--per-player", type=int, default=20)
     ap.add_argument("--max-players", type=int, help="per platform")
     ap.add_argument("--max-matches", type=int)
@@ -317,6 +345,7 @@ def main(argv: list[str] | None = None) -> int:
         since = int(datetime.fromisoformat(args.since).replace(tzinfo=UTC).timestamp())
     cfg = Config(
         platforms=tuple(args.platforms),
+        tiers=tuple(t.upper() for t in args.tiers),
         tft_set=args.tft_set,
         queue_id=args.queue_id,
         since=since,

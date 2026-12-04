@@ -9,25 +9,27 @@ from tft_pipeline.riot_collect import (
     RateLimiter,
     RiotClient,
     collect,
+    ladder_puuids,
     load_key,
 )
 
 KEY = "RGAPI-test-secret-key"
 
 
-def make_match(mid: str, set_number: int = 19, queue: int = 1100) -> dict:
+def make_match(mid: str, set_number: int = 19, queue: int = 1100, when: int = 1_796_400_000_000) -> dict:
     return {
         "metadata": {"match_id": mid},
-        "info": {"tft_set_number": set_number, "queue_id": queue, "participants": []},
+        "info": {"tft_set_number": set_number, "queue_id": queue, "game_datetime": when, "participants": []},
     }
 
 
 class FakeRiot:
     """Routes the three endpoints we use. Records every request path."""
 
-    def __init__(self, matches: dict[str, dict], players=("p1", "p2")):
+    def __init__(self, matches: dict[str, dict], players=("p1", "p2"), entry_players=()):
         self.matches = matches
         self.players = players
+        self.entry_players = entry_players
         self.paths: list[str] = []
         self.keys: list[str | None] = []
 
@@ -38,6 +40,11 @@ class FakeRiot:
         if p.startswith("/tft/league/v1/challenger"):
             entries = [{"puuid": u, "leaguePoints": 100 - i} for i, u in enumerate(self.players)]
             return httpx.Response(200, json={"entries": entries})
+        if "/tft/league/v1/entries/" in p:
+            # Only DIAMOND/I page 1 has players; everything else is empty (end of pages).
+            if p.endswith("/DIAMOND/I") and req.url.params.get("page") == "1":
+                return httpx.Response(200, json=[{"puuid": u, "leaguePoints": 50} for u in self.entry_players])
+            return httpx.Response(200, json=[])
         if "/tft/league/v1/" in p:
             return httpx.Response(200, json={"entries": []})
         if p.endswith("/ids"):
@@ -149,3 +156,21 @@ def test_load_key_prefers_env_then_file(tmp_path, monkeypatch):
     assert load_key(envfile) == "from-env"
     monkeypatch.delenv("RIOT_API_KEY")
     assert load_key(tmp_path / "missing") is None
+
+
+def test_ladder_falls_through_empty_apex_to_entries_and_stops_paging():
+    riot = FakeRiot({}, players=(), entry_players=("e1", "e2", "e1"))
+    got = list(ladder_puuids(make_client(riot), "na1", tiers=("DIAMOND",)))
+    assert got == ["e1", "e2"]  # deduplicated
+    pages = [p for p in riot.paths if p.endswith("/DIAMOND/I")]
+    assert len(pages) == 2  # page 1 had players, page 2 was empty -> stop
+
+
+def test_since_filters_by_game_datetime_not_game_version(tmp_path):
+    old = make_match("NA1_old", when=1_700_000_000_000)
+    new = make_match("NA1_new", when=1_796_400_000_000)
+    new["info"]["game_version"] = "?"
+    riot = FakeRiot({"NA1_old": old, "NA1_new": new})
+    stats = collect(make_client(riot), cfg(tmp_path, since=1_796_000_000))
+    assert stats["kept"] == 1
+    assert (tmp_path / "na1" / "NA1_new.json").exists()
