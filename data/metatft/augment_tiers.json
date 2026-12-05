@@ -1,0 +1,1449 @@
+{
+ "source": "https://www.metatft.com/augments",
+ "credit": "Tier list from MetaTFT (metatft.com); see docs/credits.md",
+ "kind": "expert tier list maintained by the MetaTFT Esports Team (Table view). It is an opinion, not match statistics: it has no sample sizes or placement numbers.",
+ "collected": "2026-12-05",
+ "method": "Read once in the browser from the Table view with no stage or rarity filter; names transcribed in page order. Rows are not unique by name: Blind Box and Blind Box II repeat, and the page does not show the rarity or stage of each row.",
+ "rows": [
+  {
+   "name": "Branching Out",
+   "tier": "S"
+  },
+  {
+   "name": "Rolling For Days",
+   "tier": "S"
+  },
+  {
+   "name": "The Drop",
+   "tier": "S"
+  },
+  {
+   "name": "Twin Guardians",
+   "tier": "S"
+  },
+  {
+   "name": "All That Shimmers",
+   "tier": "S"
+  },
+  {
+   "name": "Calculated Loss",
+   "tier": "S"
+  },
+  {
+   "name": "Epic Rolldown",
+   "tier": "S"
+  },
+  {
+   "name": "Magic Roll",
+   "tier": "S"
+  },
+  {
+   "name": "Star Power",
+   "tier": "S"
+  },
+  {
+   "name": "The Drop II",
+   "tier": "S"
+  },
+  {
+   "name": "Baron's Lair",
+   "tier": "S"
+  },
+  {
+   "name": "Mad Science",
+   "tier": "S"
+  },
+  {
+   "name": "Prismatic Ticket",
+   "tier": "S"
+  },
+  {
+   "name": "The Trait Tree",
+   "tier": "S"
+  },
+  {
+   "name": "The Trait Tree+",
+   "tier": "S"
+  },
+  {
+   "name": "3/4 Time",
+   "tier": "A"
+  },
+  {
+   "name": "Beltsmith",
+   "tier": "A"
+  },
+  {
+   "name": "Boxing Lessons",
+   "tier": "A"
+  },
+  {
+   "name": "Branching Out+",
+   "tier": "A"
+  },
+  {
+   "name": "Caretaker's Ally",
+   "tier": "A"
+  },
+  {
+   "name": "Carve a Path",
+   "tier": "A"
+  },
+  {
+   "name": "Caster Apprentice",
+   "tier": "A"
+  },
+  {
+   "name": "Champ Delivery+",
+   "tier": "A"
+  },
+  {
+   "name": "Champ Delivery++",
+   "tier": "A"
+  },
+  {
+   "name": "Cheat Code",
+   "tier": "A"
+  },
+  {
+   "name": "Component Buffet",
+   "tier": "A"
+  },
+  {
+   "name": "Crit Rune+",
+   "tier": "A"
+  },
+  {
+   "name": "Expedition",
+   "tier": "A"
+  },
+  {
+   "name": "Feeling Lucky+",
+   "tier": "A"
+  },
+  {
+   "name": "Flowing Tears",
+   "tier": "A"
+  },
+  {
+   "name": "Focused Fire",
+   "tier": "A"
+  },
+  {
+   "name": "Glass Cannon",
+   "tier": "A"
+  },
+  {
+   "name": "Iron Assets",
+   "tier": "A"
+  },
+  {
+   "name": "Item Grab Bag",
+   "tier": "A"
+  },
+  {
+   "name": "Kick Start",
+   "tier": "A"
+  },
+  {
+   "name": "Knowledge Download",
+   "tier": "A"
+  },
+  {
+   "name": "Missed Connections",
+   "tier": "A"
+  },
+  {
+   "name": "Pandora's Bench",
+   "tier": "A"
+  },
+  {
+   "name": "Pandora's Items",
+   "tier": "A"
+  },
+  {
+   "name": "Patience Is A Virtue",
+   "tier": "A"
+  },
+  {
+   "name": "Silver Destiny+",
+   "tier": "A"
+  },
+  {
+   "name": "Silver Destiny++",
+   "tier": "A"
+  },
+  {
+   "name": "Slice of Life",
+   "tier": "A"
+  },
+  {
+   "name": "Slightly Magic Roll",
+   "tier": "A"
+  },
+  {
+   "name": "Small Grab Bag",
+   "tier": "A"
+  },
+  {
+   "name": "Staffsmith",
+   "tier": "A"
+  },
+  {
+   "name": "Stand United",
+   "tier": "A"
+  },
+  {
+   "name": "Swordsmith",
+   "tier": "A"
+  },
+  {
+   "name": "Tank Apprentice",
+   "tier": "A"
+  },
+  {
+   "name": "World Tour",
+   "tier": "A"
+  },
+  {
+   "name": "All That Shimmers+",
+   "tier": "A"
+  },
+  {
+   "name": "Backline Blueprint",
+   "tier": "A"
+  },
+  {
+   "name": "Big Grab Bag",
+   "tier": "A"
+  },
+  {
+   "name": "Birthday Reunion",
+   "tier": "A"
+  },
+  {
+   "name": "Blind Box II",
+   "tier": "A"
+  },
+  {
+   "name": "Blind Box II",
+   "tier": "A"
+  },
+  {
+   "name": "Bodyguard Training",
+   "tier": "A"
+  },
+  {
+   "name": "Booster Pack",
+   "tier": "A"
+  },
+  {
+   "name": "Booster Pack+",
+   "tier": "A"
+  },
+  {
+   "name": "Booster Pack++",
+   "tier": "A"
+  },
+  {
+   "name": "Chalice of Power",
+   "tier": "A"
+  },
+  {
+   "name": "Cheat Code II",
+   "tier": "A"
+  },
+  {
+   "name": "Cluttered Mind",
+   "tier": "A"
+  },
+  {
+   "name": "Cybernetic Implants",
+   "tier": "A"
+  },
+  {
+   "name": "Cybernetic Uplink",
+   "tier": "A"
+  },
+  {
+   "name": "Death by a Thousand Cuts",
+   "tier": "A"
+  },
+  {
+   "name": "Duo Queue",
+   "tier": "A"
+  },
+  {
+   "name": "Early Learnings",
+   "tier": "A"
+  },
+  {
+   "name": "Exclusive Customization",
+   "tier": "A"
+  },
+  {
+   "name": "Explosive Growth",
+   "tier": "A"
+  },
+  {
+   "name": "Explosive Growth+",
+   "tier": "A"
+  },
+  {
+   "name": "Forever Burning Brighter",
+   "tier": "A"
+  },
+  {
+   "name": "Gilded Steel",
+   "tier": "A"
+  },
+  {
+   "name": "Glass Cannon II",
+   "tier": "A"
+  },
+  {
+   "name": "Heroic Grab Bag",
+   "tier": "A"
+  },
+  {
+   "name": "Heroic Grab Bag+",
+   "tier": "A"
+  },
+  {
+   "name": "Heroic Grab Bag++",
+   "tier": "A"
+  },
+  {
+   "name": "High Rolling",
+   "tier": "A"
+  },
+  {
+   "name": "Immortalized in Theater",
+   "tier": "A"
+  },
+  {
+   "name": "Knowledge Download II",
+   "tier": "A"
+  },
+  {
+   "name": "Legion Of Threes",
+   "tier": "A"
+  },
+  {
+   "name": "Lifeguard on Duty",
+   "tier": "A"
+  },
+  {
+   "name": "Light up the Sky",
+   "tier": "A"
+  },
+  {
+   "name": "Patient Study",
+   "tier": "A"
+  },
+  {
+   "name": "Portable Forge",
+   "tier": "A"
+  },
+  {
+   "name": "Rare Collection",
+   "tier": "A"
+  },
+  {
+   "name": "Replication",
+   "tier": "A"
+  },
+  {
+   "name": "reroll.exe",
+   "tier": "A"
+  },
+  {
+   "name": "Salvage Bin",
+   "tier": "A"
+  },
+  {
+   "name": "Salvage Bin+",
+   "tier": "A"
+  },
+  {
+   "name": "Slammin'+",
+   "tier": "A"
+  },
+  {
+   "name": "Solo Leveling",
+   "tier": "A"
+  },
+  {
+   "name": "Solo Plate",
+   "tier": "A"
+  },
+  {
+   "name": "Spirit Of Redemption",
+   "tier": "A"
+  },
+  {
+   "name": "Spreading Roots",
+   "tier": "A"
+  },
+  {
+   "name": "Spreading Roots+",
+   "tier": "A"
+  },
+  {
+   "name": "Staffsmith II",
+   "tier": "A"
+  },
+  {
+   "name": "Stakeholder Management",
+   "tier": "A"
+  },
+  {
+   "name": "Stakeholder Management+",
+   "tier": "A"
+  },
+  {
+   "name": "Submit to the Pit",
+   "tier": "A"
+  },
+  {
+   "name": "Swordsmith II",
+   "tier": "A"
+  },
+  {
+   "name": "Time Skip",
+   "tier": "A"
+  },
+  {
+   "name": "Trade Sector",
+   "tier": "A"
+  },
+  {
+   "name": "Woven Magic",
+   "tier": "A"
+  },
+  {
+   "name": "Zeke's Herald",
+   "tier": "A"
+  },
+  {
+   "name": "Zz'Rot Portal",
+   "tier": "A"
+  },
+  {
+   "name": "Beach Pop Crown",
+   "tier": "A"
+  },
+  {
+   "name": "Belt Overflow",
+   "tier": "A"
+  },
+  {
+   "name": "Buried Treasures III",
+   "tier": "A"
+  },
+  {
+   "name": "Call To Chaos",
+   "tier": "A"
+  },
+  {
+   "name": "Commerce Core",
+   "tier": "A"
+  },
+  {
+   "name": "Duplicator Deal",
+   "tier": "A"
+  },
+  {
+   "name": "Expected Unexpectedness",
+   "tier": "A"
+  },
+  {
+   "name": "Golden Gamble",
+   "tier": "A"
+  },
+  {
+   "name": "Golden Gamble+",
+   "tier": "A"
+  },
+  {
+   "name": "Golden Gamble++",
+   "tier": "A"
+  },
+  {
+   "name": "Hold the Line",
+   "tier": "A"
+  },
+  {
+   "name": "Invested++",
+   "tier": "A"
+  },
+  {
+   "name": "Nesting Anvils",
+   "tier": "A"
+  },
+  {
+   "name": "Nesting Anvils+",
+   "tier": "A"
+  },
+  {
+   "name": "One Buff Two Buff",
+   "tier": "A"
+  },
+  {
+   "name": "Prismatic Destiny+",
+   "tier": "A"
+  },
+  {
+   "name": "Star of the Show",
+   "tier": "A"
+  },
+  {
+   "name": "Sword Overflow",
+   "tier": "A"
+  },
+  {
+   "name": "Tactician's Kitchen",
+   "tier": "A"
+  },
+  {
+   "name": "TONS of Stats!",
+   "tier": "A"
+  },
+  {
+   "name": "Wand Overflow",
+   "tier": "A"
+  },
+  {
+   "name": "4/4 Time",
+   "tier": "B"
+  },
+  {
+   "name": "Augmented Power",
+   "tier": "B"
+  },
+  {
+   "name": "Axe Crescendo",
+   "tier": "B"
+  },
+  {
+   "name": "Backup Bows",
+   "tier": "B"
+  },
+  {
+   "name": "Band of Thieves",
+   "tier": "B"
+  },
+  {
+   "name": "Blind Box",
+   "tier": "B"
+  },
+  {
+   "name": "Bundle o' Shrooms",
+   "tier": "B"
+  },
+  {
+   "name": "Capital Gains",
+   "tier": "B"
+  },
+  {
+   "name": "Celestial Blessing",
+   "tier": "B"
+  },
+  {
+   "name": "Champ Delivery",
+   "tier": "B"
+  },
+  {
+   "name": "Cognitive Tax",
+   "tier": "B"
+  },
+  {
+   "name": "Cognitive Tax+",
+   "tier": "B"
+  },
+  {
+   "name": "Crafted Crafting",
+   "tier": "B"
+  },
+  {
+   "name": "Dummify",
+   "tier": "B"
+  },
+  {
+   "name": "Electrocharge",
+   "tier": "B"
+  },
+  {
+   "name": "Extra Buckles",
+   "tier": "B"
+  },
+  {
+   "name": "Fighter Apprentice",
+   "tier": "B"
+  },
+  {
+   "name": "Fighter Flight",
+   "tier": "B"
+  },
+  {
+   "name": "Find Your Center",
+   "tier": "B"
+  },
+  {
+   "name": "Forge A Friend",
+   "tier": "B"
+  },
+  {
+   "name": "Future Focused",
+   "tier": "B"
+  },
+  {
+   "name": "Good For Something",
+   "tier": "B"
+  },
+  {
+   "name": "Group Hug",
+   "tier": "B"
+  },
+  {
+   "name": "He's Electric",
+   "tier": "B"
+  },
+  {
+   "name": "Healing Orbs",
+   "tier": "B"
+  },
+  {
+   "name": "Keeping Tempo",
+   "tier": "B"
+  },
+  {
+   "name": "Kingslayer",
+   "tier": "B"
+  },
+  {
+   "name": "Late Game Specialist",
+   "tier": "B"
+  },
+  {
+   "name": "Latent Forge",
+   "tier": "B"
+  },
+  {
+   "name": "Loaded Dice",
+   "tier": "B"
+  },
+  {
+   "name": "Makeshift Armor",
+   "tier": "B"
+  },
+  {
+   "name": "Marksman Apprentice",
+   "tier": "B"
+  },
+  {
+   "name": "One, Two, Five!",
+   "tier": "B"
+  },
+  {
+   "name": "Partial Ascension",
+   "tier": "B"
+  },
+  {
+   "name": "Punch Line",
+   "tier": "B"
+  },
+  {
+   "name": "Quick Streaks",
+   "tier": "B"
+  },
+  {
+   "name": "Recombobulator",
+   "tier": "B"
+  },
+  {
+   "name": "Reunion Show",
+   "tier": "B"
+  },
+  {
+   "name": "Silver Destiny",
+   "tier": "B"
+  },
+  {
+   "name": "Silver Spoon",
+   "tier": "B"
+  },
+  {
+   "name": "Stats On Stats",
+   "tier": "B"
+  },
+  {
+   "name": "Strange Duet",
+   "tier": "B"
+  },
+  {
+   "name": "Team Building",
+   "tier": "B"
+  },
+  {
+   "name": "The Tower",
+   "tier": "B"
+  },
+  {
+   "name": "Verticality",
+   "tier": "B"
+  },
+  {
+   "name": "Young and Wild and Free",
+   "tier": "B"
+  },
+  {
+   "name": "Advanced Loan",
+   "tier": "B"
+  },
+  {
+   "name": "Advanced Loan+",
+   "tier": "B"
+  },
+  {
+   "name": "Aim High",
+   "tier": "B"
+  },
+  {
+   "name": "Arcane Viktor-y",
+   "tier": "B"
+  },
+  {
+   "name": "Armed and Generous",
+   "tier": "B"
+  },
+  {
+   "name": "Armor Stand",
+   "tier": "B"
+  },
+  {
+   "name": "Ascension",
+   "tier": "B"
+  },
+  {
+   "name": "Battle of the Bands",
+   "tier": "B"
+  },
+  {
+   "name": "Beltsmith II",
+   "tier": "B"
+  },
+  {
+   "name": "Big Solo",
+   "tier": "B"
+  },
+  {
+   "name": "Bonus Gifts",
+   "tier": "B"
+  },
+  {
+   "name": "Bonus Gifts+",
+   "tier": "B"
+  },
+  {
+   "name": "Bronze For Life",
+   "tier": "B"
+  },
+  {
+   "name": "Capital Gains II",
+   "tier": "B"
+  },
+  {
+   "name": "Caretaker's Favor",
+   "tier": "B"
+  },
+  {
+   "name": "Celestial Blessing II",
+   "tier": "B"
+  },
+  {
+   "name": "Challenger's Grace",
+   "tier": "B"
+  },
+  {
+   "name": "Champion Airdrop",
+   "tier": "B"
+  },
+  {
+   "name": "Cognitive Overload",
+   "tier": "B"
+  },
+  {
+   "name": "Construct a Companion",
+   "tier": "B"
+  },
+  {
+   "name": "Cooking Pot",
+   "tier": "B"
+  },
+  {
+   "name": "Deathbringer",
+   "tier": "B"
+  },
+  {
+   "name": "Dig on This",
+   "tier": "B"
+  },
+  {
+   "name": "Double Trouble",
+   "tier": "B"
+  },
+  {
+   "name": "Electrocharge II",
+   "tier": "B"
+  },
+  {
+   "name": "Epoch",
+   "tier": "B"
+  },
+  {
+   "name": "Epoch+",
+   "tier": "B"
+  },
+  {
+   "name": "Fighter Flight II",
+   "tier": "B"
+  },
+  {
+   "name": "FOURcing",
+   "tier": "B"
+  },
+  {
+   "name": "Frontline Foundation",
+   "tier": "B"
+  },
+  {
+   "name": "Gathering Storm",
+   "tier": "B"
+  },
+  {
+   "name": "Gold Destiny+",
+   "tier": "B"
+  },
+  {
+   "name": "Good FOURtune",
+   "tier": "B"
+  },
+  {
+   "name": "Group Hug II",
+   "tier": "B"
+  },
+  {
+   "name": "Hard Bargain",
+   "tier": "B"
+  },
+  {
+   "name": "Healing Orbs II",
+   "tier": "B"
+  },
+  {
+   "name": "Heart of Steel",
+   "tier": "B"
+  },
+  {
+   "name": "Infinity Protection",
+   "tier": "B"
+  },
+  {
+   "name": "It's Me, Baby",
+   "tier": "B"
+  },
+  {
+   "name": "Jeweled Lotus",
+   "tier": "B"
+  },
+  {
+   "name": "Know Your Enemy",
+   "tier": "B"
+  },
+  {
+   "name": "Late Game Scaling",
+   "tier": "B"
+  },
+  {
+   "name": "Makeshift Armor II",
+   "tier": "B"
+  },
+  {
+   "name": "Malicious Monetization",
+   "tier": "B"
+  },
+  {
+   "name": "Max Build",
+   "tier": "B"
+  },
+  {
+   "name": "Money Hungry",
+   "tier": "B"
+  },
+  {
+   "name": "Money Hungry+",
+   "tier": "B"
+  },
+  {
+   "name": "NO SCOUT NO PIVOT",
+   "tier": "B"
+  },
+  {
+   "name": "Our Hearts Aligned",
+   "tier": "B"
+  },
+  {
+   "name": "Pandora's Items II",
+   "tier": "B"
+  },
+  {
+   "name": "Pandora's Items II+",
+   "tier": "B"
+  },
+  {
+   "name": "Pandora's Items II++",
+   "tier": "B"
+  },
+  {
+   "name": "Plot Armor",
+   "tier": "B"
+  },
+  {
+   "name": "Promised Protection",
+   "tier": "B"
+  },
+  {
+   "name": "Randuin's Omen",
+   "tier": "B"
+  },
+  {
+   "name": "Reunion Show II",
+   "tier": "B"
+  },
+  {
+   "name": "Rock All Nite",
+   "tier": "B"
+  },
+  {
+   "name": "Running Wild",
+   "tier": "B"
+  },
+  {
+   "name": "Sacrificial Dummy",
+   "tier": "B"
+  },
+  {
+   "name": "Seraphim's Staff",
+   "tier": "B"
+  },
+  {
+   "name": "Slammin'",
+   "tier": "B"
+  },
+  {
+   "name": "Small Squad",
+   "tier": "B"
+  },
+  {
+   "name": "Speedy Double Kill",
+   "tier": "B"
+  },
+  {
+   "name": "Strange Duet II",
+   "tier": "B"
+  },
+  {
+   "name": "The Golden Dragon",
+   "tier": "B"
+  },
+  {
+   "name": "Tibbers! I Can't See the Stage",
+   "tier": "B"
+  },
+  {
+   "name": "Tons of Stats!",
+   "tier": "B"
+  },
+  {
+   "name": "Trade Sector+",
+   "tier": "B"
+  },
+  {
+   "name": "U.R.F",
+   "tier": "B"
+  },
+  {
+   "name": "Verticality II",
+   "tier": "B"
+  },
+  {
+   "name": "Warpath",
+   "tier": "B"
+  },
+  {
+   "name": "Weight The Worth",
+   "tier": "B"
+  },
+  {
+   "name": "Worth the Wait",
+   "tier": "B"
+  },
+  {
+   "name": "Arcanist Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Band of Thieves II+",
+   "tier": "B"
+  },
+  {
+   "name": "Band of Thieves II++",
+   "tier": "B"
+  },
+  {
+   "name": "Beach Pop Circlet",
+   "tier": "B"
+  },
+  {
+   "name": "Birthday Present",
+   "tier": "B"
+  },
+  {
+   "name": "Booster Box",
+   "tier": "B"
+  },
+  {
+   "name": "Bronze For Life II",
+   "tier": "B"
+  },
+  {
+   "name": "Cheat Code III",
+   "tier": "B"
+  },
+  {
+   "name": "Classical Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Comeback Story",
+   "tier": "B"
+  },
+  {
+   "name": "Component Quest",
+   "tier": "B"
+  },
+  {
+   "name": "Cursed Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Deadlier Blades",
+   "tier": "B"
+  },
+  {
+   "name": "Deadlier Caps",
+   "tier": "B"
+  },
+  {
+   "name": "Flexible",
+   "tier": "B"
+  },
+  {
+   "name": "Giant and Mighty",
+   "tier": "B"
+  },
+  {
+   "name": "Hedge Fund",
+   "tier": "B"
+  },
+  {
+   "name": "Hitmaker Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Illbeats Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Invested+",
+   "tier": "B"
+  },
+  {
+   "name": "Jazz Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Jeweled Lotus II",
+   "tier": "B"
+  },
+  {
+   "name": "Level Up!",
+   "tier": "B"
+  },
+  {
+   "name": "Living Forge",
+   "tier": "B"
+  },
+  {
+   "name": "Lucky Gloves",
+   "tier": "B"
+  },
+  {
+   "name": "Lucky Gloves+",
+   "tier": "B"
+  },
+  {
+   "name": "Min-Max",
+   "tier": "B"
+  },
+  {
+   "name": "Money Monsoon",
+   "tier": "B"
+  },
+  {
+   "name": "Pain into Passion",
+   "tier": "B"
+  },
+  {
+   "name": "Pandora's Box",
+   "tier": "B"
+  },
+  {
+   "name": "Pandora's Items III",
+   "tier": "B"
+  },
+  {
+   "name": "Prismatic Destiny",
+   "tier": "B"
+  },
+  {
+   "name": "Pyramid Scheme",
+   "tier": "B"
+  },
+  {
+   "name": "Radiant Relics",
+   "tier": "B"
+  },
+  {
+   "name": "Renegade Circlet",
+   "tier": "B"
+  },
+  {
+   "name": "Renegade Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Retribution",
+   "tier": "B"
+  },
+  {
+   "name": "Rock Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Royalties",
+   "tier": "B"
+  },
+  {
+   "name": "Shopping Spree",
+   "tier": "B"
+  },
+  {
+   "name": "Slayer Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Soul Awakening",
+   "tier": "B"
+  },
+  {
+   "name": "Strange Duet III",
+   "tier": "B"
+  },
+  {
+   "name": "Sweet Treats",
+   "tier": "B"
+  },
+  {
+   "name": "Swiftstriker Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Three Steps Ahead",
+   "tier": "B"
+  },
+  {
+   "name": "Trait Ladder",
+   "tier": "B"
+  },
+  {
+   "name": "True Damage Crown",
+   "tier": "B"
+  },
+  {
+   "name": "Unearthed Treasure",
+   "tier": "B"
+  },
+  {
+   "name": "Upward Mobility",
+   "tier": "B"
+  },
+  {
+   "name": "Urf's Grab Bag",
+   "tier": "B"
+  },
+  {
+   "name": "Verticality III",
+   "tier": "B"
+  },
+  {
+   "name": "We Stick Together",
+   "tier": "B"
+  },
+  {
+   "name": "Worth the Wait II",
+   "tier": "B"
+  },
+  {
+   "name": "Bite Marks",
+   "tier": "C"
+  },
+  {
+   "name": "Blind Box",
+   "tier": "C"
+  },
+  {
+   "name": "Blind Box",
+   "tier": "C"
+  },
+  {
+   "name": "Called Shot",
+   "tier": "C"
+  },
+  {
+   "name": "Corrosion",
+   "tier": "C"
+  },
+  {
+   "name": "Dancin' n' Prancin'",
+   "tier": "C"
+  },
+  {
+   "name": "One Twos Three",
+   "tier": "C"
+  },
+  {
+   "name": "Clear Mind",
+   "tier": "C"
+  },
+  {
+   "name": "Clockwork Accelerator",
+   "tier": "C"
+  },
+  {
+   "name": "Cry Me A River",
+   "tier": "C"
+  },
+  {
+   "name": "Dance Party",
+   "tier": "C"
+  },
+  {
+   "name": "Espresso",
+   "tier": "C"
+  },
+  {
+   "name": "Gold Destiny",
+   "tier": "C"
+  },
+  {
+   "name": "Hustler",
+   "tier": "C"
+  },
+  {
+   "name": "Investment Strategy",
+   "tier": "C"
+  },
+  {
+   "name": "Pilfer",
+   "tier": "C"
+  },
+  {
+   "name": "Piñata",
+   "tier": "C"
+  },
+  {
+   "name": "Stats On Stats II",
+   "tier": "C"
+  },
+  {
+   "name": "Arcanist Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Band of Thieves II",
+   "tier": "C"
+  },
+  {
+   "name": "Build A Bud",
+   "tier": "C"
+  },
+  {
+   "name": "Celestial Blessing III",
+   "tier": "C"
+  },
+  {
+   "name": "Choreographer Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Choreographer Crown",
+   "tier": "C"
+  },
+  {
+   "name": "Classical Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Cloning",
+   "tier": "C"
+  },
+  {
+   "name": "Forged In Strength",
+   "tier": "C"
+  },
+  {
+   "name": "Going Long",
+   "tier": "C"
+  },
+  {
+   "name": "Heartsteel Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Heartsteel Crown",
+   "tier": "C"
+  },
+  {
+   "name": "Hitmaker Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Illbeats Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Investment Strategy II",
+   "tier": "C"
+  },
+  {
+   "name": "Ionic Spark Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Ionic Spark Crown",
+   "tier": "C"
+  },
+  {
+   "name": "Jazz Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "K/DA Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "K/DA Crown",
+   "tier": "C"
+  },
+  {
+   "name": "K/DA Prismatic Tour",
+   "tier": "C"
+  },
+  {
+   "name": "K/DA Prismatic Tour+",
+   "tier": "C"
+  },
+  {
+   "name": "Luxury Subscription",
+   "tier": "C"
+  },
+  {
+   "name": "Management Track",
+   "tier": "C"
+  },
+  {
+   "name": "Management Track+",
+   "tier": "C"
+  },
+  {
+   "name": "Pentakill Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Pentakill Crown",
+   "tier": "C"
+  },
+  {
+   "name": "Radiant Rascal",
+   "tier": "C"
+  },
+  {
+   "name": "Rock Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Shimmerscale Essence",
+   "tier": "C"
+  },
+  {
+   "name": "Slayer Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "Swiftstriker Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "The Golden Egg",
+   "tier": "C"
+  },
+  {
+   "name": "True Damage Circlet",
+   "tier": "C"
+  },
+  {
+   "name": "True Damage Prismatic Tour",
+   "tier": "C"
+  },
+  {
+   "name": "Heartsteel Prismatic Tour",
+   "tier": "D"
+  },
+  {
+   "name": "Heartsteel Prismatic Tour+",
+   "tier": "D"
+  },
+  {
+   "name": "Ionic Spark Prismatic Tour",
+   "tier": "D"
+  },
+  {
+   "name": "Ionic Spark Prismatic Tour+",
+   "tier": "D"
+  },
+  {
+   "name": "Pentakill Prismatic Tour",
+   "tier": "D"
+  },
+  {
+   "name": "Pentakill Prismatic Tour+",
+   "tier": "D"
+  },
+  {
+   "name": "The Immortal Journey",
+   "tier": "D"
+  }
+ ]
+}

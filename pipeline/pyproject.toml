@@ -22,6 +22,7 @@ tft-train = "tft_pipeline.train:main"
 tft-agreement = "tft_pipeline.source_agreement:main"
 tft-export = "tft_pipeline.export:main"
 tft-refresh = "tft_pipeline.refresh:main"
+tft-augments = "tft_pipeline.augments:main"
 
 [build-system]
 requires = ["uv_build>=0.11.28,<0.12.0"]

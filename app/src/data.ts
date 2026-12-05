@@ -10,9 +10,11 @@ import { createEngine } from './engine/engine.ts'
 import { parseRules, ruleIndex } from './engine/rules.ts'
 import type { MetaData, ModelData, StaticData, TablesData } from './engine/types.ts'
 
-export const S = stat as unknown as StaticData & {
-  augments: { id: string; name: string; tier: string; stages?: string[]; tags?: string[]; desc?: string; offerable?: boolean }[]
-}
+type RawAugment = { id?: string | null; name: string; tier: string; stages?: string[]; tags?: string[]; desc?: string; offerable?: boolean }
+export type Augment = Omit<RawAugment, 'id'> & { id: string }
+const rawStat = stat as unknown as StaticData & { augments: RawAugment[] }
+// A few augments have no Riot id in the static snapshot; they are keyed by name (same rule as the pipeline).
+export const S = { ...rawStat, augments: rawStat.augments.map((a): Augment => ({ ...a, id: a.id || `name:${a.name}` })) }
 export const engine = createEngine({
   c: constants,
   stat: S,

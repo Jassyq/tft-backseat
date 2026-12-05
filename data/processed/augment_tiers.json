@@ -1,0 +1,1438 @@
+{
+ "source": "https://www.metatft.com/augments",
+ "credit": "Tier list from MetaTFT (metatft.com); see docs/credits.md",
+ "kind": "expert tier list maintained by the MetaTFT Esports Team (Table view). It is an opinion, not match statistics: it has no sample sizes or placement numbers.",
+ "collected": "2026-12-05",
+ "rows": 360,
+ "matched": 342,
+ "by_id": {
+  "DA_AdvancedLoan": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_AdvancedLoanPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_AimHigh": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_AllThatShimmers": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_AllThatShimmers+": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ArcaneViktory": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ArmedAndGenerous": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ArmorStand": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Ascension": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BacklineBlueprint": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_BattleOfTheBands": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BeltSmith2": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BigGrabBag": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Augment19_Heartsteel_BigSolo": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BirthdayReunion": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_VIPAccessII": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_VIPAccessIIPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_BodyguardTraining": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_BonusGift": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BonusGiftPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BoosterPack": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_BoosterPackPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_BoosterPackPlusPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CalculatedLoss": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_CapitalGainsII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CaretakersFavor": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CelestialBlessingII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ChaliceOfPowerAugment": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ChampionAirdrop": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CheatCodeGold": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ClearMind": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_ClutteredMind": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CognitiveOverload": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ConstructACompanion": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CookingPot": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CryMeARiver": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_CyberneticImplants_Gold": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CyberneticUplink_Gold": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Choreographer19_DanceParty": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_Swiftstriker19_DeathByAThousandCuts": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_DemonVision19_Deathbringer": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Jazz19_DigOnThis": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_DoubleTrouble": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_DuoQueue": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_EarlyLearnings": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ElectrochargeII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_EpicRolldown": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_Epoch": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_EpochPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ThatsThatEspresso": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_ExclusiveCustomization": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_18_FOURcing": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_FighterFlightII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_IonicSpark19_ForeverBurningBrighter": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_FrontlineFoundation": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Pentakill19_GatheringStorm": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_GildedSteel": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_GlassCannon_Gold": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_GoldDestiny": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_GoldDestinyPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_GoodFOURtune": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_GroupHugII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_HardBargain": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_HealingOrbsII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_HeartOfSteel": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_HeroicGrabBag": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_HeroicGrabBagPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_HeroicGrabBagPlusPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Renegade19_HighRolling": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Hustler": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_Classical19_CombatAugment": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_InfinityProtection": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_InvestmentStrategyI": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_ItsMeBaby": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_JeweledLotus_I": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_GainGold": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_LateGameScaling": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_LegionOfThrees": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Renekton19_HeroAugment": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_IonicSpark19_LightUpTheSky": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_MagicRoll": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_MakeshiftArmorII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_MaxBuild": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_MoneyHungry_NotBroken": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_MoneyHungryPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_NoScoutNoPivot": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_IonicSpark19_OurHeartsAligned": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PandorasItemsIIMinus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PandorasItemsIIPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PandorasItemsIIPlusPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PatientStudy": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Pilfer": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_Pinata": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_PlotArmor": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PortableForge": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_PromisedProtection": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_RanduinsOmenAugment": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_RareCollection": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Replication": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ReunionShowII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_DemonVision19_RockAllNite": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_KDA19_RunningWild": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Omelas": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SalvageBin": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SalvageBinPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SeraphimsStaff": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Slammin": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SlamminPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Augment19_Heartsteel_SmallSquad": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SoloLeveling": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SoloPlate": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SpeedyDoubleKill": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SpiritOfRedemption": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SpreadingRoots": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SpreadingRootsPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Staffsmith": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Augment19_Manager_StakeholderMeeting": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Augment19_Manager_StakeholderMeetingLate": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_KDA19_StarPower": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_StatsOnStatsII": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_DangerousDuetII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SubmitToThePit": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Swordsmith": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_TheDropGold": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_TheGoldenDragon": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Annie19_HeroAugment": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_TimeSkip": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_TonsOfStatsI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_TradeSector": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_TradeSectorPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_URF": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_VerticalityII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Warpath": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_18_WeightTheWorth": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_WorththeWait": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_WovenMagic": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ZekesHeraldAugment": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ZZRotAugment": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Glitterbomb19_RerollExe": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_19_ArcanistCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_ArcanistCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BandOfThievesII": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_BandOfThievesIIPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BandOfThievesIIPlusPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BaronsLair": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_19_OceanSongCirclet": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_OceanSongCrown": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_BeltOverflow": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_BirthdayPresent": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BoosterBox": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BuildABud": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_BuriedTreasuresIII": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CallToChaos": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CelestialBlessingIII": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_CheatCodePrismatic": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_ChoreographerCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_ChoreographerCrown": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_VirtuososCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_VirtuososCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Cloning": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_ComebackStory": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CommerceCore": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ComponentQuest": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CursedCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_DeadlierBlades": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_DeadlierCaps": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_DuplicatorDeal": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ExpectedUnexpectedness": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Flexible": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ForgedInStrength": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_GiantAndMighty": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_GoldenGamble": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_GoldenGamblePlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_GoldenGamblePlusPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_19_HeartsteelCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_HeartsteelCrown": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_HeartsteelPrismaticTour": {
+   "tier": "D",
+   "matched_by": "name"
+  },
+  "DA_19_HeartsteelPrismaticTourPlus": {
+   "tier": "D",
+   "matched_by": "name"
+  },
+  "DA_HedgeFund": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_HitmakerCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_HitmakerCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_HoldTheLine": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_19_IllBeatsCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_IllBeatsCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_InvestedPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_InvestedPlusPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_InvestmentStrategy": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_IonicSparkCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_IonicSparkCrown": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_IonicSparkPrismaticTour": {
+   "tier": "D",
+   "matched_by": "name"
+  },
+  "DA_19_IonicSparkPrismaticTourPlus": {
+   "tier": "D",
+   "matched_by": "name"
+  },
+  "DA_19_JazzCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_JazzCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_JeweledLotus_II": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_KDACirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_KDACrown": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_KDAPrismaticTour": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_KDAPrismaticTourPlus": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_LevelUp": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_LivingForge": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_LuckyGloves": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_LuckyGlovesPlus": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_LuxurySubscription": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_MadScience": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_Augment19_Manager_ManagementTrack": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_Augment19_Manager_ManagementTrackPlus": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_Min_Max": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_MoneyMonsoon": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_NestingAnvils": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_NestingAnvilsPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_OneBuffTwoBuff": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_TrueDamage19_PainIntoPassion": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PandorasBox": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PandorasItemsIII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_PentakillCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_PentakillCrown": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_PentakillPrismaticTour": {
+   "tier": "D",
+   "matched_by": "name"
+  },
+  "DA_19_PentakillPrismaticTourPlus": {
+   "tier": "D",
+   "matched_by": "name"
+  },
+  "DA_PrismaticDestiny": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PrismaticDestinyPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_PrismaticTicket": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_19_PyramidScheme": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_RadiantRascal": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_RadiantRelic": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_RenegadeCirclet": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_RenegadeCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_DemonVisionCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_DemonVisionCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Royalties": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ShimmerscaleEssence": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_ShoppingSpree": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_MosherCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_MosherCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SoulAwakening": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_StarOfTheShow": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_DangerousDuetIII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SweetTreats": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_SwiftstrikerCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_SwiftstrikerCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SwordOverflow": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_TonsOfStatsII": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_TacticiansKitchen": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_GoldenEgg": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_Heavenscale19_TheImmortalJourney": {
+   "tier": "D",
+   "matched_by": "name"
+  },
+  "DA_TheTraitTree": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_TheTraitTreePlus": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_ThreeStepsAhead": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_TraitLadder": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_TrueDamageCirclet": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_19_TrueDamageCrown": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_19_TrueDamagePrismaticTour": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_Oceansong19_EconAugment": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_UpwardMobility": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_UrfsGrabBag": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_VerticalityIII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_WandOverflow": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_WeStickTogether": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_WorththeWaitII": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ThreeFourTime": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_FourFourTime": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_AugmentedPower": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Olaf19_HeroAugment": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BackupBows": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BandOfThieves": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_BeltSmith1": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Elise19_HeroAugment": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_BoxingLessons": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_BranchingOut": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_BranchingOutPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "name:Bundle o' Shrooms": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CalledShot": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_CapitalGainsI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CaretakersAlly": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CarveAPath": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CasterApprentice": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CelestialBlessingI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ChampDelivery": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ChampDeliveryPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ChampDeliveryPlusPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_CheatCode": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Corrosion": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_CraftedCrafting": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_CritQuintessence": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Lillia19_HeroAugment": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_Dummify": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ElectrochargeI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Expedition": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ExtraBuckles": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_FeelingLucky": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_FighterApprentice": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_FighterFlight": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_FindYourCenter": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_FlowingTears": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_FocusedFire": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ForgeAFriend": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_FutureFocused": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_GlassCannon_Silver": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_GoodForSomethingI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_GroupHugI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Kennen19_HeroAugment": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_HealingOrbsI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_IronAssets": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_ItemGrabBag": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Steamroll": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_KickStart": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Kingslayer": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_KnowledgeDownload": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_LateGameSpecialist": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_LatentForge": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_MakeshiftArmorI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_MarksmanApprentice": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_MissedConnections": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_OneTwosThree": {
+   "tier": "C",
+   "matched_by": "name"
+  },
+  "DA_OneTwoFive": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PandorasBench": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_PandorasItemsI": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_PartialAscension": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_PatienceIsAVirtue": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_Sett19_HeroAugment": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_QuickStreaks": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_Recombobulator": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_ReunionShowI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_RollingForDays": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_SilverDestiny": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SilverDestinyPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SilverDestinyPlusPlus": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SilverSpoon": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SliceOfLife": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SlightlyMagicRoll": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_SmallGrabBag": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_StaffSmith1": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_StatsOnStats": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_DangerousDuet": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_SwordSmith1": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_TankApprentice": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_TeamBuilding": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_TheDrop": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_TheTower": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_TwinGuardians": {
+   "tier": "S",
+   "matched_by": "name"
+  },
+  "DA_VerticalityI": {
+   "tier": "B",
+   "matched_by": "name"
+  },
+  "DA_WorldTour": {
+   "tier": "A",
+   "matched_by": "name"
+  },
+  "DA_YoungAndWildAndFree": {
+   "tier": "B",
+   "matched_by": "name"
+  }
+ },
+ "ambiguous": [
+  {
+   "id": "DA_VIPAccess",
+   "name": "Blind Box",
+   "tiers_on_page": [
+    "B",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "DA_VIPAccessPlus",
+   "name": "Blind Box",
+   "tiers_on_page": [
+    "B",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "DA_VIPAccessPlusPlus",
+   "name": "Blind Box",
+   "tiers_on_page": [
+    "B",
+    "C",
+    "C"
+   ]
+  }
+ ],
+ "untiered_static": [
+  "DA_BundleOShrooms",
+  "name:Gain 21 Gold",
+  "name:Gain 28 Gold",
+  "name:Crit Rune",
+  "name:Feeling Lucky",
+  "name:Pyramid Scheme, Level 2",
+  "name:Pyramid Scheme, Level 3",
+  "name:Pyramid Scheme, Level 4",
+  "name:Pyramid Scheme, Level 5",
+  "name:Pyramid Scheme, Level 6",
+  "name:Pyramid Scheme, Level 7",
+  "name:Pyramid Scheme, Level 8"
+ ],
+ "unmatched_metatft": [
+  "Bronze For Life",
+  "Bronze For Life II",
+  "Challenger's Grace",
+  "Clockwork Accelerator",
+  "Cognitive Tax",
+  "Cognitive Tax+",
+  "Component Buffet",
+  "Explosive Growth",
+  "Explosive Growth+",
+  "Going Long",
+  "Know Your Enemy",
+  "Loaded Dice",
+  "Malicious Monetization",
+  "Retribution",
+  "Stand United"
+ ]
+}
