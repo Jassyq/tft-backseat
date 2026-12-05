@@ -7,11 +7,11 @@ from __future__ import annotations
 
 import sys
 
-from . import export, features, label_comps, tables, train
+from . import export, features, label_comps, source_agreement, tables, train
 
 
 def main() -> None:
-    for step in (features, label_comps, tables, train, export):
+    for step in (features, label_comps, tables, source_agreement, train, export):
         print(f"== {step.__name__.rsplit('.', 1)[-1]}")
         saved = sys.argv
         sys.argv = [step.__name__]

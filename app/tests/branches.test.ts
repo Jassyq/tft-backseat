@@ -180,3 +180,45 @@ describe('branch scoring', () => {
     expect(performance.now() - t0).toBeLessThan(16)
   })
 })
+
+import tablesJson from '../../data/processed/tables.json'
+import type { TablesData } from '../src/engine/types.ts'
+
+describe('reconciled Riot + MetaTFT predictions', () => {
+  const tables = tablesJson as unknown as TablesData
+  const withTables = buildComps(S, M, tables).comps
+  const inputT = { c, stat: S, comps: withTables }
+  const sett = (st: GameState, i = inputT) => get(scoreBranches(i, st, 10), 'Heartsteel Sett')!
+
+  it('uses the reconciled rate, not MetaTFT top 4, in top-4 mode', () => {
+    const comp = withTables.find((x) => x.name === 'Heartsteel Sett')!
+    const want = tables.comps[comp.id].reconciled!.top4!.combined
+    expect(comp.outcome!.top4!.combined).toBe(want)
+    const b = sett({ ...base, units: [own('Sett', 3)], stage: '3-2', level: 5 })
+    expect(b.why.numbers.predicted).toBe(want)
+    expect(want).not.toBe(comp.stats.top4)
+  })
+  it('uses the win-rate reconciliation in first mode', () => {
+    const comp = withTables.find((x) => x.name === 'Heartsteel Sett')!
+    const b = sett({ ...base, mode: 'first', units: [own('Sett', 3)], level: 5 })
+    expect(b.why.numbers.predicted).toBe(comp.outcome!.win!.combined)
+  })
+  it('names both sources and the Riot sample size', () => {
+    const b = sett({ ...base, level: 5 })
+    expect(b.why.sources).toEqual(expect.arrayContaining(['riot:tables.json', 'metatft:comp_paths.json']))
+    expect(b.why.n).toBeGreaterThan(100)
+    expect(b.why.fallback).toMatch(/reconciled/)
+  })
+  it('falls back to MetaTFT rates, and says so, when tables are not loaded', () => {
+    const b = get(scoreBranches(input, { ...base, level: 5 }, 10), 'Heartsteel Sett')!
+    expect(b.why.fallback).toMatch(/Riot tables not loaded/)
+    expect(b.why.n).toBeUndefined()
+  })
+  it('surfaces a disagreement between the sources on the branch', () => {
+    const forced = withTables.map((x) =>
+      x.name === 'Heartsteel Sett' ? { ...x, outcome: { n: 400, top4: { ...x.outcome!.top4!, disagree: true } } } : x,
+    )
+    const b = sett({ ...base, level: 5 }, { ...inputT, comps: forced })
+    expect(b.conflicts.join(' ')).toMatch(/disagree/)
+  })
+})

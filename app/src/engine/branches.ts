@@ -43,18 +43,41 @@ export type Branch = {
   buyNext: string[]
   /** Core item components still needed. Empty until a source supplies per-comp core items. */
   buildNext: string[]
+  /** Where the data sources disagree about this branch. */
+  conflicts: string[]
   why: Why
 }
 
-export type Prediction = { p: number; sources: string[]; fallbackLevel: string; n?: number }
+export type Prediction = { p: number; sources: string[]; fallbackLevel: string; n?: number; conflict?: string }
 /** Swappable: the trained model plugs in here later; until then the MetaTFT comp averages are used. */
 export type PredictFn = (comp: Comp, state: GameState) => Prediction
 
-export const baselinePredict: PredictFn = (comp, state) => ({
-  p: state.mode === 'top4' ? comp.stats.top4 : comp.stats.win,
-  sources: ['metatft:comp_paths.json'],
-  fallbackLevel: 'comp only (MetaTFT public averages; no augment or component conditioning yet)',
-})
+/**
+ * Comp-only prediction. With tables loaded it uses the reconciled Riot + MetaTFT rate: MetaTFT's top-4
+ * rates do not track Riot's (rank correlation about -0.3) and predict held-out games worse than the
+ * overall mean, so the reconciliation fits a zero weight on them, while its win rates agree with Riot's.
+ * Without tables it falls back to MetaTFT's published rates and says so.
+ */
+export const baselinePredict: PredictFn = (comp, state) => {
+  const key = state.mode === 'top4' ? 'top4' : 'win'
+  const r = comp.outcome?.[key]
+  if (r) {
+    return {
+      p: r.combined,
+      sources: ['riot:tables.json', 'metatft:comp_paths.json'],
+      fallbackLevel: `comp only (Riot ${comp.outcome!.n} boards, reconciled with MetaTFT; no augment or component conditioning yet)`,
+      n: comp.outcome!.n,
+      conflict: r.disagree
+        ? `Riot (${(r.riot * 100).toFixed(1)}%) and MetaTFT-based expectation (${(r.prior * 100).toFixed(1)}%) disagree for ${comp.name}; showing the Riot-weighted blend.`
+        : undefined,
+    }
+  }
+  return {
+    p: state.mode === 'top4' ? comp.stats.top4 : comp.stats.win,
+    sources: ['metatft:comp_paths.json'],
+    fallbackLevel: 'comp only (MetaTFT public averages only; Riot tables not loaded)',
+  }
+}
 
 export function copiesHeld(state: GameState, unitId: string): number {
   let n = 0
@@ -240,6 +263,7 @@ export function scoreBranches(input: BranchInput, state: GameState, top = 3): Br
       missing: next,
       buyNext,
       buildNext: [],
+      conflicts: pred.conflict ? [pred.conflict] : [],
       why: {
         summary:
           `${comp.name}: ${Math.round(pred.p * 1000) / 10}% ${state.mode === 'top4' ? 'top 4' : 'win'} if its board comes together ` +

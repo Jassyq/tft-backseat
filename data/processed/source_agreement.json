@@ -1,0 +1,122 @@
+{
+ "comps": [
+  "choreographer_ahri",
+  "classical_jhin",
+  "heartsteel_sett",
+  "hyperpop_kobuko",
+  "juggernaut_ashe",
+  "juggernaut_vayne",
+  "k_da_neeko",
+  "slayer_viego",
+  "swiftstriker_kayle",
+  "trickshot_vayne"
+ ],
+ "agreement": {
+  "top4": {
+   "na_vs_kr_spearman": 0.879,
+   "metatft_vs_na_spearman": -0.273,
+   "metatft_vs_kr_spearman": -0.297,
+   "metatft_spread": 0.041,
+   "riot_spread": 0.1827
+  },
+  "win": {
+   "na_vs_kr_spearman": 0.794,
+   "metatft_vs_na_spearman": 0.879,
+   "metatft_vs_kr_spearman": 0.77,
+   "metatft_spread": 0.112,
+   "riot_spread": 0.1643
+  }
+ },
+ "heldout": {
+  "top4": {
+   "grand_mean": 0.6927,
+   "riot_shrunk": 0.69005,
+   "metatft_raw": 0.69494,
+   "combined": 0.68999,
+   "fit": {
+    "status": "ok",
+    "p0": 0.516494,
+    "intercept": 0.5091,
+    "slope": 0.0,
+    "slope_before_clamp": -1.958,
+    "tau": 0.0569
+   }
+  },
+  "win": {
+   "grand_mean": 0.3559,
+   "riot_shrunk": 0.34918,
+   "metatft_raw": 0.35019,
+   "combined": 0.34926,
+   "fit": {
+    "status": "ok",
+    "p0": 0.118332,
+    "intercept": -0.0163,
+    "slope": 1.1012,
+    "slope_before_clamp": 1.1012,
+    "tau": 0.0092
+   }
+  }
+ },
+ "thin_data": {
+  "top4": {
+   "30": {
+    "grand_mean": 0.69474,
+    "riot_shrunk": 0.69479,
+    "metatft_raw": 0.69494,
+    "combined": 0.69766,
+    "combined_carried_calibration": 0.69273
+   },
+   "100": {
+    "grand_mean": 0.69338,
+    "riot_shrunk": 0.69294,
+    "metatft_raw": 0.69494,
+    "combined": 0.6934,
+    "combined_carried_calibration": 0.69229
+   },
+   "300": {
+    "grand_mean": 0.69299,
+    "riot_shrunk": 0.69224,
+    "metatft_raw": 0.69494,
+    "combined": 0.69228,
+    "combined_carried_calibration": 0.69176
+   },
+   "1000": {
+    "grand_mean": 0.69275,
+    "riot_shrunk": 0.69068,
+    "metatft_raw": 0.69494,
+    "combined": 0.69055,
+    "combined_carried_calibration": 0.69047
+   }
+  },
+  "win": {
+   "30": {
+    "grand_mean": 0.35899,
+    "riot_shrunk": 0.35936,
+    "metatft_raw": 0.35019,
+    "combined": 0.35872,
+    "combined_carried_calibration": 0.34983
+   },
+   "100": {
+    "grand_mean": 0.35671,
+    "riot_shrunk": 0.35471,
+    "metatft_raw": 0.35019,
+    "combined": 0.35327,
+    "combined_carried_calibration": 0.34977
+   },
+   "300": {
+    "grand_mean": 0.35614,
+    "riot_shrunk": 0.35167,
+    "metatft_raw": 0.35019,
+    "combined": 0.35019,
+    "combined_carried_calibration": 0.34966
+   },
+   "1000": {
+    "grand_mean": 0.35594,
+    "riot_shrunk": 0.3499,
+    "metatft_raw": 0.35019,
+    "combined": 0.34978,
+    "combined_carried_calibration": 0.34951
+   }
+  }
+ }
+}

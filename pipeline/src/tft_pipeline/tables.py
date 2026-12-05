@@ -15,6 +15,7 @@ from pathlib import Path
 
 import polars as pl
 
+from . import reconcile
 from .label_comps import OTHER
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -225,7 +226,18 @@ def build_tables(rows: list[dict], metatft: dict[str, dict] | None = None) -> di
     style_prior = Prior(style_cells, lambda k: overall, {}, sigma2)
     styles = {k: style_prior.render(k, c) for k, c in style_cells.items()}
 
+    reconciled = {}
+    if metatft:
+        for oc in ("top4", "win"):
+            counts = {k: (getattr(c, oc), c.n) for k, c in comp_cells.items() if k != OTHER}
+            meta_x = {k: v[oc] for k, v in metatft.items() if oc in v}
+            fit = reconcile.fit(counts, meta_x)
+            reconciled[oc] = {k: v for k, v in fit.items() if k != "comps"}
+            for comp, entry in fit["comps"].items():
+                comps[comp].setdefault("reconciled", {})[oc] = entry
+
     return {
+        "reconciliation": reconciled,
         "overall": {"n": total.n, **{k: round(v, 4) for k, v in overall.items()}},
         "prior_strength": {"comp": comp_prior.strengths(), "comp_level": m_level, "comp_carry_star": m_star, "comp_core_items": m_core, "style": style_prior.strengths()},
         "comps": comps,

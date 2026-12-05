@@ -47,6 +47,12 @@ export type MetaComp = {
 }
 export type MetaData = { patch: string; comps: MetaComp[] }
 
+/** The slice of data/processed/tables.json the engine reads: Riot and MetaTFT outcome rates reconciled per comp. */
+export type Reconciled = { riot: number; prior: number; combined: number; weight_riot: number; z: number; disagree: boolean }
+export type TablesData = {
+  comps: Record<string, { n: number; reconciled?: Partial<Record<'top4' | 'win', Reconciled>> }>
+}
+
 export type Plan = 'reroll' | 'fast8' | 'standard'
 
 /** A comp with its unit names resolved to ids and its roll plan derived from MetaTFT's style. */
@@ -67,4 +73,6 @@ export type Comp = {
   levelling: Record<number, string>
   stats: MetaComp['stats']
   coreItems?: string[]
+  /** Reconciled Riot + MetaTFT outcome rates and the Riot sample size, when tables are loaded. */
+  outcome?: { n: number; top4?: Reconciled; win?: Reconciled }
 }

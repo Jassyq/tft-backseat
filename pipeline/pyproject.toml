@@ -19,6 +19,7 @@ tft-features = "tft_pipeline.features:main"
 tft-label = "tft_pipeline.label_comps:main"
 tft-tables = "tft_pipeline.tables:main"
 tft-train = "tft_pipeline.train:main"
+tft-agreement = "tft_pipeline.source_agreement:main"
 tft-export = "tft_pipeline.export:main"
 tft-refresh = "tft_pipeline.refresh:main"
 

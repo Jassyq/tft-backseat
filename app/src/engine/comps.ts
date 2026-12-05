@@ -1,6 +1,6 @@
 // Turn the MetaTFT capture plus the static unit table into engine-ready comps.
 
-import type { Comp, MetaComp, MetaData, Plan, StaticData } from './types.ts'
+import type { Comp, MetaComp, MetaData, Plan, StaticData, TablesData } from './types.ts'
 
 /** "Seraphine (Superstar)" -> "Seraphine". */
 function cleanName(n: string): string {
@@ -36,7 +36,7 @@ export function resolveCarry(m: MetaComp, byName: Map<string, { id: string; cost
   return finals[0]
 }
 
-export function buildComps(stat: StaticData, meta: MetaData): { comps: Comp[]; problems: string[] } {
+export function buildComps(stat: StaticData, meta: MetaData, tables?: TablesData): { comps: Comp[]; problems: string[] } {
   const byName = new Map(stat.units.map((u) => [u.name, u]))
   const problems: string[] = []
   const resolve = (names: string[], where: string): string[] => {
@@ -74,6 +74,9 @@ export function buildComps(stat: StaticData, meta: MetaData): { comps: Comp[]; p
       levelling: Object.fromEntries(Object.entries(m.levelling).map(([l, s]) => [Number(l), s])),
       stats: m.stats,
       coreItems: m.core_items,
+      outcome: tables?.comps[m.id]?.reconciled
+        ? { n: tables.comps[m.id].n, top4: tables.comps[m.id].reconciled?.top4, win: tables.comps[m.id].reconciled?.win }
+        : undefined,
     })
   }
   return { comps, problems }

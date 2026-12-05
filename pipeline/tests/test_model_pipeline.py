@@ -198,3 +198,74 @@ def test_processed_tables_are_consistent_with_the_model():
     assert set(m["comp_ids"]) == set(t["comps"])
     assert len(m["top4"]["weights"]) == len(m["features"])
     assert t["overall"]["n"] == t["meta"]["participants"]
+
+
+# ---------- reconciling Riot and MetaTFT ----------
+
+from tft_pipeline import reconcile, source_agreement  # noqa: E402
+
+
+def _riot(rates, n=10000):
+    return {f"c{i}": (round(r * n), n) for i, r in enumerate(rates)}
+
+
+def test_spearman_is_one_for_same_order_and_minus_one_for_reversed():
+    assert source_agreement.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == 1.0
+    assert source_agreement.spearman([1, 2, 3, 4], [4, 3, 2, 1]) == -1.0
+    assert source_agreement.spearman([1, 2], [1, 2]) is None  # too few comps to say
+
+
+def test_negative_slope_is_clamped_to_zero_so_metatft_adds_only_a_level():
+    riot = _riot([0.40, 0.45, 0.50, 0.55, 0.60])
+    meta = {f"c{i}": x for i, x in enumerate([0.60, 0.55, 0.50, 0.45, 0.40])}  # reversed order
+    f = reconcile.fit(riot, meta)
+    assert f["slope"] == 0.0 and f["slope_before_clamp"] < 0
+    assert f["intercept"] == pytest.approx(0.50, abs=0.01)
+
+
+def test_informative_metatft_gets_a_positive_slope_and_pulls_thin_comps():
+    xs = [0.10, 0.12, 0.14, 0.16, 0.18, 0.20]
+    riot = _riot([0.02 + 0.9 * x for x in xs])
+    riot["c5"] = (round((0.02 + 0.9 * 0.20) * 20), 20)  # a thin comp
+    meta = {f"c{i}": x for i, x in enumerate(xs)}
+    f = reconcile.fit(riot, meta)
+    assert f["slope"] == pytest.approx(0.9, abs=0.05)
+    # the line fits perfectly, so the prior is trusted; the thin comp leans on it even more than a data-rich one
+    assert f["comps"]["c5"]["weight_riot"] < f["comps"]["c0"]["weight_riot"]
+    assert f["comps"]["c5"]["combined"] == pytest.approx(f["comps"]["c5"]["prior"], abs=0.005)
+
+
+def test_a_comp_far_from_the_line_is_flagged_as_disagreeing():
+    xs = [0.50 + 0.002 * i for i in range(12)]
+    rates = [0.50 + 0.002 * i for i in range(12)]
+    rates[3] = 0.35  # one comp the sources disagree about
+    f = reconcile.fit(_riot(rates), {f"c{i}": x for i, x in enumerate(xs)})
+    assert f["comps"]["c3"]["disagree"] is True
+    assert sum(v["disagree"] for v in f["comps"].values()) == 1
+
+
+def test_too_few_comps_is_reported_not_guessed():
+    assert reconcile.fit(_riot([0.5, 0.6, 0.4]), {"c0": 0.5, "c1": 0.6, "c2": 0.4})["status"] == "too_few_comps"
+
+
+def test_prediction_with_no_riot_data_is_the_metatft_prior():
+    fitted = {"intercept": 0.1, "slope": 0.5, "tau": 0.02, "p0": 0.2}
+    assert reconcile.predict_from(fitted, "x", 0, 0, 0.30) == pytest.approx(0.25)
+
+
+def test_committed_agreement_report_has_both_outcomes_and_combined_is_no_worse_than_ignoring_the_comp():
+    r = json.loads((DATA / "processed/source_agreement.json").read_text())
+    for oc in ("top4", "win"):
+        assert {"na_vs_kr_spearman", "metatft_vs_na_spearman"} <= set(r["agreement"][oc])
+        assert r["heldout"][oc]["combined"] <= r["heldout"][oc]["grand_mean"]
+    assert set(r["thin_data"]["win"]) == {"30", "100", "300", "1000"}
+
+
+def test_committed_tables_carry_reconciled_rates_for_every_metatft_comp():
+    t = json.loads((DATA / "processed/tables.json").read_text())
+    assert set(t["reconciliation"]) == {"top4", "win"}
+    labelled = [k for k in t["comps"] if k != "other"]
+    assert len(labelled) == 10
+    for k in labelled:
+        for oc in ("top4", "win"):
+            assert 0 <= t["comps"][k]["reconciled"][oc]["combined"] <= 1
