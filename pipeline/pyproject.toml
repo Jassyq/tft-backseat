@@ -5,14 +5,22 @@ description = "Offline data pipeline for TFT Backseat: static set data, Riot mat
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.29.0",
+    "numpy>=2.5.5",
     "polars>=2.2.0",
     "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
 ]
 
 [project.scripts]
 tft-static = "tft_pipeline.static_data:main"
 tft-collect = "tft_pipeline.riot_collect:main"
 tft-enrich = "tft_pipeline.static_enrich:main"
+tft-features = "tft_pipeline.features:main"
+tft-label = "tft_pipeline.label_comps:main"
+tft-tables = "tft_pipeline.tables:main"
+tft-train = "tft_pipeline.train:main"
+tft-export = "tft_pipeline.export:main"
+tft-refresh = "tft_pipeline.refresh:main"
 
 [build-system]
 requires = ["uv_build>=0.11.28,<0.12.0"]

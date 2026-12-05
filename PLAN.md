@@ -513,3 +513,22 @@ model. **Never cut:** explanations with sources, odds model, deployed app, Pages
   by Riot's own patch 14.1 notes. The 19.1 notes list no change to any of it.
 - Still unverified: the unlockable-unit shop weighting (single detailed source; the engine does not use it).
 
+
+### Pipeline results (Fri Dec 4, evening): first full run
+`uv run tft-refresh` rebuilds features, labels, tables, model and export from `data/raw/` in about 8 s
+(collection stays separate). First run: 3,085 matches, 24,680 participants (NA, KR, a little EUW).
+
+- **Labels:** 52% of boards match one of the 10 MetaTFT comps at threshold 0.30 (weighted Jaccard, carry
+  required); the rest are `other`. Coverage by threshold is printed by `tft-label`. More MetaTFT comps
+  would raise coverage.
+- **Riot vs MetaTFT comp stats disagree:** on Platinum to Diamond boards the labelled comps top-4 between
+  37% and 58%, against MetaTFT's 52% to 57% (Platinum+, 3 days). MetaTFT's stats are about boards its own
+  detector assigns, and our sample is a different rank band, so the two should not be mixed in one table.
+  Heartsteel Sett is the extreme (Riot 37%, n=319 vs MetaTFT 56.5%): a reroll comp whose label also catches
+  boards that stalled. The app shows both and names the source.
+- **Survivorship:** final level and carry stars are partly consequences of living longer. Final level is
+  excluded from the model; carry stars and items stay and the caveat is written into `backtest.json`.
+- **Core items per comp** now come from Riot carry boards (`tables.json: core_items`, with n and lift), which
+  fills the itemFit gap that the MetaTFT capture left.
+- **Model:** top-4 AUC 0.583 vs 0.52 for the comp-average baseline (held-out, split by match); placement MAE
+  1.92 vs 1.99. A modest improvement, not a strong predictor. Augment tables are not built (no augment field).

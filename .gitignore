@@ -8,3 +8,6 @@ app/dist/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+data/processed/participants.parquet
+data/processed/labeled.parquet
+data/processed/rows.parquet
