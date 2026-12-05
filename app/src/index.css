@@ -97,3 +97,15 @@ button.tag { cursor: pointer; text-decoration: underline dotted; }
 
 .foot { margin-top: auto; padding: 8px 12px; font-size: 11px; background: var(--panel); border-top: 1px solid var(--line); display: grid; gap: 6px; }
 .foot .keys { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.augment-head { border-bottom: 1px solid var(--line); margin: -10px -12px 0; }
+.headline.static { cursor: default; }
+.augcard.lead { border-color: #2f6f5a; }
+.augcard .effects { margin-top: 6px; font-size: 12px; display: grid; gap: 2px; }
+.warn-line { color: var(--amber); }
+.bad { color: #e08a7a; }
+.tier { font-size: 11px; font-weight: 600; border-radius: 4px; padding: 0 6px; color: #14161b; }
+.tier-S { background: #f2c14e; } .tier-A { background: #6fd0a4; } .tier-B { background: #8fb0e8; }
+.tier-C { background: #9aa0ab; } .tier-D { background: #6b7280; color: #e8eaed; }
+.linklike { background: none; border: 0; padding: 0; margin-top: 6px; color: var(--link); font-size: 12px; text-align: left; }
+.augpanel .whybox { color: #9aa0ab; }

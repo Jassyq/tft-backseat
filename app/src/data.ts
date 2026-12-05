@@ -3,9 +3,11 @@ import rulesText from '../../data/rules.yaml?raw'
 import meta from '../../data/metatft/comp_paths.json'
 import modelJson from '../../data/processed/model.json'
 import procMeta from '../../data/processed/meta.json'
+import augmentTiersJson from '../../data/processed/augment_tiers.json'
 import tablesJson from '../../data/processed/tables.json'
 import stat from '../../data/static/set19.json'
 import { constants } from './engine/data.ts'
+import type { TierTable } from './engine/augments.ts'
 import { createEngine } from './engine/engine.ts'
 import { parseRules, ruleIndex } from './engine/rules.ts'
 import type { MetaData, ModelData, StaticData, TablesData } from './engine/types.ts'
@@ -35,3 +37,5 @@ export const itemName = (id: string) => itemById.get(id)?.name ?? id
 export const augment = (id: string) => augById.get(id)
 export const components = (S.items ?? []).filter((i) => i.kind === 'component')
 export { constants }
+
+export const augmentTiers = augmentTiersJson as unknown as TierTable

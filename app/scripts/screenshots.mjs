@@ -21,7 +21,7 @@ const midgame = {
   units: [unit('Gnar', 2), unit('Olaf'), unit('Braum'), unit('Draven', 2), unit('Vayne'), unit('Yorick'), unit('Zac', 2)],
   components: ['DA_Component_BFSword', 'DA_Component_RecurveBow'],
 }
-const early = { ...base, stage: '2-1', level: 4, gold: 8, offered: ['DA_AdvancedLoan', 'DA_AllThatShimmers', 'DA_ArmorStand'] }
+const early = { ...base, stage: '2-1', level: 4, gold: 8, offered: ['DA_AllThatShimmers', 'DA_AdvancedLoan', 'DA_19_MosherCrown'] }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const profile = mkdtempSync(join(tmpdir(), 'tft-shot-'))
@@ -45,7 +45,10 @@ let id = 0
 const pending = new Map()
 ws.onmessage = (m) => {
   const d = JSON.parse(m.data)
-  if (d.id && pending.has(d.id)) (pending.get(d.id)(d), pending.delete(d.id))
+  if (d.id && pending.has(d.id)) {
+    pending.get(d.id)(d)
+    pending.delete(d.id)
+  }
 }
 const send = (method, params = {}) => new Promise((res, rej) => {
   const n = ++id
