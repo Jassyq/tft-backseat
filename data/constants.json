@@ -1,0 +1,338 @@
+{
+ "_meta": {
+  "set": 19,
+  "patch": "19.1b",
+  "collected": "2026-12-04",
+  "note": "No Riot primary source was reachable (official 19.1 notes URL 404s; Community Dragon has no Set 19). Values come from third-party tables that cite the live game. 'verified' means >=2 independent sources agree, NOT that Riot published it. Check in-game before trusting anything marked false."
+ },
+ "shop_odds_pct": {
+  "slots_per_shop": {
+   "value": 5,
+   "source": "https://tftanalytics.com/en/tools/roll-odds",
+   "verified": false
+  },
+  "by_level": {
+   "1": {
+    "cost_1_to_5": [
+     100,
+     0,
+     0,
+     0,
+     0
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "2": {
+    "cost_1_to_5": [
+     100,
+     0,
+     0,
+     0,
+     0
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "3": {
+    "cost_1_to_5": [
+     75,
+     25,
+     0,
+     0,
+     0
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "4": {
+    "cost_1_to_5": [
+     55,
+     30,
+     15,
+     0,
+     0
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "5": {
+    "cost_1_to_5": [
+     45,
+     33,
+     20,
+     2,
+     0
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "6": {
+    "cost_1_to_5": [
+     30,
+     40,
+     25,
+     5,
+     0
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "7": {
+    "cost_1_to_5": [
+     16,
+     30,
+     43,
+     10,
+     1
+    ],
+    "verified": false,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "8": {
+    "cost_1_to_5": [
+     15,
+     20,
+     32,
+     30,
+     3
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "9": {
+    "cost_1_to_5": [
+     10,
+     17,
+     25,
+     33,
+     15
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "10": {
+    "cost_1_to_5": [
+     5,
+     10,
+     20,
+     40,
+     25
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ]
+   },
+   "11": {
+    "cost_1_to_5": [
+     1,
+     2,
+     12,
+     50,
+     35
+    ],
+    "verified": true,
+    "source": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds"
+    ]
+   }
+  },
+  "conflicts": [
+   {
+    "level": 7,
+    "used": [
+     16,
+     30,
+     43,
+     10,
+     1
+    ],
+    "alternative": [
+     19,
+     30,
+     40,
+     10,
+     1
+    ],
+    "used_by": [
+     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+     "https://tftacademy.com/tools/tables/shop-odds"
+    ],
+    "alternative_by": [
+     "https://tftanalytics.com/en/tools/roll-odds"
+    ],
+    "note": "tftflow and tftacademy say 16/30/43/10/1; tftanalytics says 19/30/40/10/1 (the older standard). Verify in game."
+   }
+  ],
+  "level_11": {
+   "note": "Odds exist for level 11 (tftflow, tftacademy) but no XP cost is listed for reaching it."
+  }
+ },
+ "pool": {
+  "copies_per_champion_by_cost": {
+   "1": 30,
+   "2": 25,
+   "3": 18,
+   "4": 10,
+   "5": 9,
+   "7": 9
+  },
+  "unique_champions_by_cost_from_set19_json": {
+   "1": 15,
+   "2": 18,
+   "3": 16,
+   "4": 22,
+   "5": 19,
+   "7": 4
+  },
+  "unique_champions_by_cost_per_sources": {
+   "1": 15,
+   "2": 18,
+   "3": 16,
+   "4": 22,
+   "5": 19,
+   "7": 4
+  },
+  "matches_data_dragon": true,
+  "verified": true,
+  "source": [
+   "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+   "https://tftanalytics.com/en/tools/roll-odds",
+   "https://riftdaily.com/tft-patch-19-1/"
+  ],
+  "note": "Champion counts per cost match data/static/set19.json (94 total). 7-cost units are treated as Legendary with 9 copies (riftdaily summary of the 19.1 notes). Unlockable units share the same pool."
+ },
+ "xp": {
+  "xp_to_reach_level_from_previous": {
+   "3": 2,
+   "4": 6,
+   "5": 10,
+   "6": 20,
+   "7": 36,
+   "8": 60,
+   "9": 68,
+   "10": 68
+  },
+  "verified_levels": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "unverified_levels": {
+   "9": "68 per both sources, but both look copied from one table",
+   "10": "same"
+  },
+  "level_8_note": "19.1 notes: level 7 to 8 costs 60 XP, four more than the previous set.",
+  "buy_xp": {
+   "gold": 4,
+   "xp": 4,
+   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Experience",
+   "verified": false
+  },
+  "free_xp_per_round": {
+   "value": 2,
+   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Experience",
+   "verified": false
+  },
+  "source": [
+   "https://wiki.leagueoflegends.com/en-us/TFT:Experience",
+   "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+   "https://riftdaily.com/tft-patch-19-1/"
+  ]
+ },
+ "economy": {
+  "reroll_cost": {
+   "value": 2,
+   "source": "https://tftanalytics.com/en/tools/roll-odds",
+   "verified": false
+  },
+  "base_income": {
+   "value": 5,
+   "early_rounds": {
+    "1-2": 2,
+    "1-3": 2,
+    "1-4": 3,
+    "2-1": 4
+   },
+   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
+   "verified": false
+  },
+  "interest": {
+   "gold_per_10_held": 1,
+   "max": 5,
+   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
+   "verified": false,
+   "note": "Computed before passive income. Some augments change the cap."
+  },
+  "streak_gold": {
+   "win_or_loss_streak": {
+    "3-4": 1,
+    "5": 2,
+    "6+": 3
+   },
+   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
+   "verified": false,
+   "note": "Wiki page is stale (patch history stops at V10) so treat as unverified until checked in game."
+  },
+  "win_bonus_gold": {
+   "value": 1,
+   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
+   "verified": false
+  }
+ },
+ "mechanics": {
+  "unlockable_units": {
+   "source": "https://riftdaily.com/tft-patch-19-1/",
+   "verified": false,
+   "rules": [
+    "A locked unit is not in the shop until its quest is done (per match).",
+    "After unlocking it appears in the rightmost shop slot on your next roll.",
+    "If you ignore an unlocked unit its appearance weight drops to a floor of 20% of normal.",
+    "For 4 and 5-cost unlockables, the weight drops after you own 3 copies when few players have unlocked it."
+   ]
+  }
+ }
+}

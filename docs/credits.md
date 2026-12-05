@@ -1,0 +1,25 @@
+# Credits and data permissions
+
+## MetaTFT
+- Jason (repo owner) reports he has permission from MetaTFT to use their public comp data for
+  this project, and told Claude Code on 2026-12-04: "you may use metatft data".
+- **The written terms of that permission have not been recorded.** Until they are added here,
+  this project assumes the safest reading: credit MetaTFT wherever their data is shown (the app
+  and the project page, with a link to https://www.metatft.com), collect at low volume by reading
+  public comp pages, and keep the source patch, rank filter and collection date in the data.
+- MetaTFT's terms (section 6.1) say site data is MetaTFT's property. If the permission does not
+  cover committing the JSON to a public repo, remove `data/metatft/` from git and ship only
+  what the permission allows. TODO(Jason): paste the permission text here.
+
+## Riot Games
+TFT Backseat isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot
+Games or anyone officially involved in producing or managing Riot Games properties. Riot Games,
+and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+
+Match data comes from the Riot Games API (development key, ranked TFT, Set 19). Static set data
+comes from Riot's Data Dragon; recipes from Community Dragon.
+
+## Set 19 constants (data/constants.json)
+Shop odds, pool sizes and XP costs were cross-checked on 2026-12-04 against TFT Flow, TFT
+Academy, TFT Analytics and the League of Legends Wiki; patch 19.1 changes via Rift Daily.
+Each value lists its sources and a `verified` flag.
