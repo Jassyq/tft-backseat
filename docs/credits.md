@@ -11,6 +11,12 @@
   cover committing the JSON to a public repo, remove `data/metatft/` from git and ship only
   what the permission allows. TODO(Jason): paste the permission text here.
 
+- Augment tiers (`data/metatft/augment_tiers.json`) were read once on 2026-12-05 from the Table view of
+  https://www.metatft.com/augments, a tier list maintained by the MetaTFT Esports Team. It is an expert opinion
+  with no sample sizes, and the app says so wherever a tier is shown. 15 names on it are not in the static
+  Set 19 data and 3 repeated "Blind Box" rows cannot be told apart, so those get no tier
+  (`data/processed/augment_tiers.json` lists them).
+
 ## Riot Games
 TFT Backseat isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot
 Games or anyone officially involved in producing or managing Riot Games properties. Riot Games,

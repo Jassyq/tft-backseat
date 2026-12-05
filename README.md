@@ -21,8 +21,10 @@ Riot Games, Inc.
   performs when built, and ranks by *reachable*, not ideal.
 - **Action advice.** Level, roll or save, from rules in `data/rules.yaml`, MetaTFT's level timing and the
   odds model.
-- **Augment mode.** Shows tier, stages, tags and text for the augments you are offered. It does not
-  rank them: Riot's Set 19 match data has no augment field.
+- **Augment advisor.** Ranks the augments you are offered by MetaTFT's expert tier list (an opinion with no
+  sample size, since Riot's Set 19 match data has no augment field), breaks ties by what the augment's
+  text does to your plan (gold and named free units, re-scored by the odds model), and lists everything
+  it could not model.
 - **A `why` on every output:** sources, key numbers, sample size `n`, and which fallback rung the
   number stands on.
 
@@ -51,7 +53,8 @@ uv run tft-refresh   # rebuild tables, model and app data from data/raw (about 1
 
 `data/raw/` (Riot match JSON) is not committed. The processed files the app reads are:
 `data/processed/{tables,model,backtest,meta}.json`, `data/static/set19.json`,
-`data/metatft/comp_paths.json`, `data/constants.json` and `data/rules.yaml`.
+`data/metatft/comp_paths.json`, `data/processed/augment_tiers.json`, `data/constants.json` and `data/rules.yaml`.
+`uv run tft-augments` rebuilds the augment tiers from `data/metatft/augment_tiers.json`.
 
 ### Collecting new match data
 
@@ -110,7 +113,7 @@ decision. Nothing here has been tested against games played by following the adv
 
 ## Known gaps
 
-No augment ranking, pivot detection is partial, item fit is not scored, ten comps only, constants for rounds
+Augment advice has no outcome data behind it (expert tier plus gold and free-unit effects only), pivot detection is partial, item fit is not scored, ten comps only, constants for rounds
 per stage and unlockable units are unverified for Set 19, and the written terms of the MetaTFT permission
 are still to be recorded in `docs/credits.md`. See the Limits section of the project page and `PLAN.md`.
 

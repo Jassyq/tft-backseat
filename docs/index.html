@@ -124,9 +124,15 @@
   </div>
 
   <h3>4. Augment mode</h3>
-  <p>Press <kbd>a</kbd> (or the <em>Augments</em> tab), then type the augments you are offered. You see each one's tier, the stages it appears at, its tags and its text. The app does <strong>not</strong> rank augments yet: Riot's Set 19 match data has no augment field, so there is nothing to rank them with, and the page says so rather than guessing.</p>
+  <p>Press <kbd>a</kbd> (or the <em>Augments</em> tab) and type the augments you are offered. Each card shows its tier and text, then two things:</p>
+  <ul>
+    <li><strong>MetaTFT's tier</strong> (S to D) from their public tier list. That is an expert's opinion, not match statistics, and it has no sample size. It decides the order.</li>
+    <li><strong>What its text does to your plan.</strong> If it gives gold (<em>Gain 24 gold</em>) or names a free unit (<em>and a Camille</em>), the app applies that to your board and re-runs the same odds model, and shows the change to your best branch in points. Ties in tier are broken by this number, and a lower-tier augment that helps your plan clearly more than the leader is flagged. Trait augments show which of your branches use the trait.</li>
+  </ul>
+  <p>Anything the text says that the model cannot value (items, random units, income every round, combat stats) is listed as <em>not modelled</em> and never counted as zero. There is no augment outcome data behind any of this: Riot's Set 19 matches don't record augments.</p>
   <figure style="max-width: 380px">
-    <img src="screenshots/augments.png" width="480" height="691" loading="lazy" alt="Augment mode with three gold augments offered, each with its tier and description, and a notice that ranking is not available.">
+    <img src="screenshots/augments.png" width="480" height="1108" loading="lazy" alt="Augment mode with three augments offered: All That Shimmers (tier S), Advanced Loan (tier B, plus 2.6 points to the best branch, flagged as lower tier but helping more), and Slayer Crown (tier B, trait fit for Slayer Viego).">
+    <figcaption>Three augments at stage 2-1 with 8 gold. All That Shimmers leads on MetaTFT's tier; Advanced Loan's 24 gold adds 2.6 points to the best branch, which the app flags rather than hides.</figcaption>
   </figure>
 
   <h3>Worked example</h3>
@@ -156,7 +162,7 @@
   <h3>Data</h3>
   <ul>
     <li><strong>Riot match data.</strong> 4,215 ranked Set 19 matches (33,720 final boards) from the NA, KR and EUW servers, 2 to 5 December 2026, collected through the Riot API from Platinum to Diamond ladders. Each board is matched to one of ten comps by a weighted overlap of units, with the carry required; 53% of boards match.</li>
-    <li><strong>MetaTFT.</strong> Comp definitions, level-up timing ("lvl 6", "Fast 8") and published rates for the ten comps, from <a href="https://www.metatft.com">MetaTFT</a>'s public comp pages (patch 19.1b, Platinum+).</li>
+    <li><strong>MetaTFT.</strong> Comp definitions, level-up timing ("lvl 6", "Fast 8") and published rates for the ten comps, from <a href="https://www.metatft.com">MetaTFT</a>'s public comp pages (patch 19.1b, Platinum+), and the augment tier list from their <a href="https://www.metatft.com/augments">augments page</a>.</li>
     <li><strong>Set data.</strong> Units, traits, item recipes and augments from Riot's Data Dragon and TFT Flow, cross-checked against each other and against the boards (94 of 94 units agree on name and cost; all 36 non-emblem recipes match a second source).</li>
     <li><strong>Game constants</strong> (shop odds by level, pool sizes, XP costs, economy) and <strong>rules</strong> (23 rules) live in data files, each with its sources and a <code>verified</code> flag, so a balance patch is a data change and not a code change.</li>
   </ul>
@@ -200,7 +206,7 @@
   <ul>
     <li><strong>You enter everything by hand.</strong> It does not read the game, and it knows only what you tell it. Opponents' boards are not modelled.</li>
     <li><strong>The data are final boards.</strong> Carry stars and items on a final board are partly a result of surviving, so the model measures association with placement, not the effect of a decision. Final level is left out for the same reason.</li>
-    <li><strong>No augment ranking.</strong> Riot's Set 19 data has no augments. Augment mode shows facts, not advice.</li>
+    <li><strong>Augment advice is thin.</strong> Riot's Set 19 data has no augments, so the order is MetaTFT's expert tier list, and the plan effect covers only gold and named free units. 15 augments on MetaTFT's list are missing from the set data, so they cannot be entered, and 3 "Blind Box" entries share a name on the list and get no tier.</li>
     <li><strong>Ten comps, one patch.</strong> Boards that match none of the ten (47%) are not used for comp numbers. The data are from 19.1b and the first days of the set, from Platinum to Diamond ladders, and will go stale at the next patch.</li>
     <li><strong>Some constants are unverified.</strong> Shop odds, pool sizes, XP and economy values were checked against several sources. The rounds per stage and which units must be unlocked are not confirmed for Set 19, so any output that depends on them is tagged unverified. Odds for unlockable carries assume a normal draw once unlocked.</li>
     <li><strong>Gold forecasts leave out win and streak gold</strong>, so they run conservative. Item fit is not scored yet.</li>

@@ -571,3 +571,23 @@ Question: the two sources disagree on comp top-4 rates; can they be combined? Fi
 - **Ladder:** comp x carry star when that cell has at least 30 Riot boards, else the reconciled comp rate alone;
   the rung and its n are in every `why`.
 - **Bug found by tests:** an item built from two copies of one component was counted buildable with one copy.
+
+### Augment advisor (Sat Dec 5)
+- **No outcome data.** Riot Set 19 participants have no augment field, so the comp x augment model in 6.5 cannot be
+  built. The advisor ranks on two inputs that are not invented: MetaTFT's expert tier list, and effects read
+  from the augment's own text, re-scored by the branch model.
+- **Tier list (`data/metatft/augment_tiers.json`):** 360 rows (S 15, A 112, B 173, C 53, D 7) read once from the
+  Table view of metatft.com/augments. It is an opinion with no sample size; the UI and page say so. The pipeline
+  step `tft-augments` matches names to Set 19 ids: 342 augments get a tier, 3 "Blind Box" rows are ambiguous
+  (B, C, C on the page) and get none, 15 MetaTFT names are not in the static data (not enterable), 12 static
+  augments have no tier. Augments with no Riot id are keyed `name:<Name>` in pipeline and app.
+- **Effects read from text:** gold now (`Gain 24 Gold`, `lose 5 gold`; not conditional, not recurring), free
+  units by exact name (`and a Camille`), emblem trait. Applied to the state and scored with the same odds model:
+  `delta` = change in the best branch's expected chance, `deltaOpen` = change in the mean of the best three.
+  Gold effects come out small (0.3 to 2.6 points). A free unit moves path fit, not `delta`, so path fit and trait fit
+  are shown separately. Everything else in the text is listed as not modelled, never as zero.
+- **Order:** tier first, then `delta`, then name. A lower tier that beats the leader by `MIN_SHOWN_DELTA`
+  (1 point, a display threshold) on the best branch is flagged. Every output carries a `why` with the fallback
+  "expert tier only ... no outcome sample (n)".
+- **Open:** recurring income (Royalties, Money Monsoon) could be added to projected gold; the 15 missing names
+  need a source with ids; the Blind Box rows need the stage filter (not captured).
