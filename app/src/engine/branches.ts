@@ -168,7 +168,8 @@ export function computeReach(c: Constants, state: GameState, comp: Comp, units: 
   const rollLevel = Math.max(comp.rollLevel, state.level)
   const xpGold = xpGoldToLevel(c, state, rollLevel, toSpike.rounds)
   const budget = Math.max(0, Math.floor(projected - (Number.isFinite(xpGold) ? xpGold : 0)))
-  const needsUnlock = !!carry?.unlockable && !(state.unlocked ?? []).includes(comp.carry)
+  // Holding a copy proves the unit is already unlocked.
+  const needsUnlock = !!carry?.unlockable && held === 0 && !(state.unlocked ?? []).includes(comp.carry)
   const base = {
     carry: comp.carry,
     targetStar,

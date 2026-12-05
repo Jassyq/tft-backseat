@@ -153,6 +153,11 @@ describe('branch scoring', () => {
     const open = get(scoreBranches(input, { ...base, unlocked: [id('Kayle')] }, 10), 'Swiftstriker Kayle')!
     expect(open.reach.needsUnlock).toBe(false)
   })
+  it('treats an unlockable carry the player already holds as unlocked', () => {
+    const held = { ...base, units: [...base.units, { id: id('Kayle'), star: 1 as const }] }
+    const b = get(scoreBranches(input, held, 10), 'Swiftstriker Kayle')!
+    expect(b.reach.needsUnlock).toBe(false)
+  })
   it('asks for seen-elsewhere counts when the carry is marked contested', () => {
     const b = get(scoreBranches(input, { ...base, contested: [id('Jhin')] }, 10), 'Classical Jhin')!
     expect(b.reach.why.fallback).toMatch(/contested/)

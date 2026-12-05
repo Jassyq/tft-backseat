@@ -1,0 +1,84 @@
+import { itemName, unitName } from '../data.ts'
+import type { Branch } from '../engine/branches.ts'
+import type { Action } from './logic.ts'
+import { n1, pct, thousands } from './format.ts'
+
+type Props = { branches: Branch[]; mode: 'top4' | 'first'; dispatch: (a: Action) => void; carryOf: (compId: string) => string }
+
+export default function BranchList({ branches, mode, dispatch, carryOf }: Props) {
+  const goal = mode === 'top4' ? 'Top 4' : 'Win'
+  return (
+    <section aria-label="Branches">
+      {branches.map((b, i) => {
+        const n = b.why.n
+        const lowN = n !== undefined && n < 100
+        const tags = (
+          <>
+            {b.reach.needsUnlock && (
+              <button className="tag warn-tag" onClick={() => dispatch({ type: 'toggleUnlocked', id: carryOf(b.compId) })} title="Mark this unit as unlocked in your game">
+                needs unlock
+              </button>
+            )}
+            {b.conflicts.length > 0 && <span className="tag warn-tag" title={b.conflicts[0]}>sources disagree</span>}
+            {lowN && <span className="tag warn-tag">low n</span>}
+          </>
+        )
+        if (i > 0)
+          return (
+            <div key={b.compId} className="branch small-row" title="Ranked by expected % plus a small path-fit bonus, so a higher % can sit lower">
+              <span className="dim">{i + 1}</span>
+              <span>{b.name}</span>
+              {tags}
+              <span className="grow" />
+              <span>
+                {goal} {pct(b.expected)}
+              </span>
+              <span className="dim">{n !== undefined ? `n=${thousands(n)}` : 'MetaTFT only'}</span>
+            </div>
+          )
+        const predicted = b.why.numbers.predicted as number
+        const place = b.why.numbers.expectedPlace as number | undefined
+        return (
+          <div key={b.compId} className="branch top">
+            <div className="head">
+              <span className="dim">1</span>
+              <span className="name">{b.name}</span>
+              {tags}
+              <span className="grow" />
+              <span className="big good">
+                {goal} {pct(b.expected)}
+              </span>
+              <span className="dim">{n !== undefined ? `n=${thousands(n)}` : 'MetaTFT only'}</span>
+            </div>
+            <div className="stats dim">
+              <span>if built {pct(predicted)}</span>
+              <span>reach {pct(b.reach.value)}</span>
+              {place !== undefined && <span>avg place {n1(place)}</span>}
+            </div>
+            <div className="pathrow dim">
+              <span>Path fit</span>
+              <div className="bar" role="progressbar" aria-valuenow={Math.round(b.pathFit * 100)} aria-valuemin={0} aria-valuemax={100}>
+                <div style={{ width: `${Math.round(b.pathFit * 100)}%` }} />
+              </div>
+              <span>{pct(b.pathFit)}</span>
+            </div>
+            <div className="lists">
+              {b.buyNext.length > 0 && (
+                <span>
+                  <span className="dim">Buy</span> {b.buyNext.map(unitName).join(', ')}
+                </span>
+              )}
+              {b.buildNext.length > 0 && (
+                <span>
+                  <span className="dim">Need</span> {b.buildNext.map(itemName).join(', ')}
+                </span>
+              )}
+              {b.buyNext.length === 0 && b.buildNext.length === 0 && <span className="dim">Nothing missing for this level.</span>}
+            </div>
+            <div className="why dim">{b.why.fallback}</div>
+          </div>
+        )
+      })}
+    </section>
+  )
+}
