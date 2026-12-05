@@ -31,3 +31,10 @@ Shop odds, pool sizes and XP costs were cross-checked on 2026-12-04 against TFT 
 Academy, TFT Analytics and the League of Legends Wiki; patch 19.1 changes via Rift Daily.
 Re-verified later the same day with more guides (TFTips, Esports Tales, LUM.GG, TFT Ninja, TFT School, TFT Sense,
 Noxu, Tapin) and Riot's patch 14.1 notes. Each value lists its sources, a `verified` flag and the basis for it.
+
+## Rules sources (`data/rules.yaml`)
+
+Levelling and rolling guidance paraphrased from published guides, each rule citing its source:
+LUM.GG (https://lum.gg/tft/guides/leveling-and-rolling) and TFTSense
+(https://tftsense.gg/study-hall/tft-leveling-guide/, https://tftsense.gg/study-hall/tft-fast-8-guide/).
+Both were written for Set 18; rules are marked `verified: false` until confirmed on Set 19.
