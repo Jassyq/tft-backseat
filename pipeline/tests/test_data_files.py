@@ -53,3 +53,55 @@ def test_metatft_boards_match_levels_and_known_units():
         for lvl, board in comp["early_boards"].items():
             assert len(board["units"]) == int(lvl), comp["name"]
             assert set(board["units"]) <= names, comp["name"]
+
+
+def _resolve(root, path):
+    """Resolve 'a.b.c[3]' against nested dicts/lists; raises KeyError/IndexError when absent."""
+    import re
+
+    node = root
+    for part in path.split("."):
+        m = re.fullmatch(r"([^\[\]]+)(?:\[(\d+)\])?", part)
+        node = node[m.group(1)]
+        if m.group(2) is not None:
+            node = node[int(m.group(2))]
+    return node
+
+
+def _walk(x):
+    if isinstance(x, dict):
+        yield x
+        for v in x.values():
+            yield from _walk(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _walk(v)
+
+
+def test_rules_have_required_fields_and_resolvable_references():
+    import yaml
+
+    rules_doc = yaml.safe_load((DATA / "rules.yaml").read_text())
+    consts = load("constants.json")
+    ids = [r["id"] for r in rules_doc["rules"]]
+    assert len(ids) == len(set(ids))
+    for r in rules_doc["rules"]:
+        assert {"id", "when", "then", "why", "source", "status"} <= set(r), r["id"]
+        assert r["status"]["kind"] in {"fact", "derived", "guideline"}, r["id"]
+        assert isinstance(r["status"]["verified"], bool), r["id"]
+        for s in r["source"]:
+            if s.startswith("constants."):
+                _resolve({"constants": consts}, s)
+            else:
+                assert s in rules_doc["sources"], (r["id"], s)
+        for node in _walk(r["then"]):
+            ref = node.get("from")
+            if isinstance(ref, str) and ref.startswith("constants."):
+                _resolve({"constants": consts}, ref)
+
+
+def test_fast8_break_even_ratio_matches_constants():
+    """The 1.5x rule is p8 / (p8 - p7) for 4-costs; guard it against odds edits."""
+    odds = load("constants.json")["shop_odds_pct"]["by_level"]
+    p7, p8 = odds["7"]["cost_1_to_5"][3], odds["8"]["cost_1_to_5"][3]
+    assert p8 / (p8 - p7) == 1.5

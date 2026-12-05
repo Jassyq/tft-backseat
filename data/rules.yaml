@@ -1,0 +1,256 @@
+# data/rules.yaml: sourced TFT fundamentals the engine applies when the model has no data.
+#
+# Every rule has: id, when, then, why, source, and a status.
+#   status.kind:   fact       a game mechanic (also in constants.json)
+#                  derived    follows arithmetically from data/constants.json (numbers computed, not typed here)
+#                  guideline  coaching advice from a published guide; a prior, not a law
+#   status.set_checked:  the set the source was written for. Most guides were written for Set 18,
+#                        so anything numeric is a starting point until Set 19 data confirms it.
+#   status.verified:     false until the rule is confirmed on Set 19 (data or in-game).
+#
+# `when` vocabulary (the engine treats unknown keys as "does not apply" and logs it):
+#   stage_gte / stage_lte   "2-1" style; compared with compareStages
+#   level / level_lte / level_gte
+#   gold_gte / gold_lte
+#   plan                    reroll | fast8 | fast9 | undecided
+#   carry_cost_gte / carry_cost_lte   cost of the main carry of the chosen branch
+#   streak                  win | loss | mixed
+#   hp                      low | ok | high   (thresholds live in constants, not here)
+#   pairs_of_cheap_carry    true when the player holds pairs of a 1-3 cost carry
+#   contested               true when two or more other players appear to be on the branch
+#   gold_vs_level_cost      ratio of gold held to gold needed to reach the next level (derived by the engine)
+#
+# `then` names an action and parameters. Parameters written as `from: <path>` are read from
+# data/constants.json or data/metatft at run time, never typed here.
+
+meta:
+  version: 1
+  set: 19
+  written: 2026-12-04
+  note: >
+    Numbers are not typed in this file except where a source prints them and the rule's
+    status says so. Benchmarks come from Set 18 guides and are labelled coaching targets by
+    their author. Set 19 raised the level 8 XP cost from 56 to 60 (constants.json), so
+    stage benchmarks for level 8 are approximate.
+
+sources:
+  lum_leveling: https://lum.gg/tft/guides/leveling-and-rolling
+  tftsense_leveling: https://tftsense.gg/study-hall/tft-leveling-guide/
+  tftsense_fast8: https://tftsense.gg/study-hall/tft-fast-8-guide/
+  metatft_comps: data/metatft/comp_paths.json
+
+rules:
+  # ---------- mechanics ----------
+  - id: interest_stay_on_the_ten
+    when: {gold_lte: 59}
+    then:
+      action: avoid_dipping_below_interest_tier
+      note: "Before buying XP or rerolling, check whether the spend crosses a multiple of 10 held gold."
+      params: {tier_size: {from: "constants.economy.interest.gold_per_10_held"}, cap: {from: "constants.economy.interest.max"}}
+    why: >
+      Every 10 gold held pays 1 gold per round (max 5). A purchase that drops you just under a multiple
+      of ten costs interest every round until you climb back. The engine computes the exact cost.
+    source: [tftsense_leveling, constants.economy.interest]
+    status: {kind: fact, set_checked: 19, verified: true}
+
+  - id: levels_give_slots_and_odds
+    when: {}
+    then:
+      action: explain_level_value
+      note: "A level adds one board slot and changes shop odds; the odds table is data/constants.json."
+    why: "A level raises board size by one and shifts shop odds toward higher costs (LUM.GG). Slot gain is not in the odds model, so count it as a reason on top."
+    source: [lum_leveling, tftsense_fast8]
+    status: {kind: fact, set_checked: 18, verified: true}
+
+  # ---------- picking a plan ----------
+  - id: plan_from_stage2_board
+    when: {stage_gte: "3-1", plan: undecided}
+    then:
+      action: suggest_plan
+      choose:
+        - {if: {pairs_of_cheap_carry: true}, plan: reroll}
+        - {else: true, plan: fast8}
+    why: >
+      Look at what you hold after stage 2. Pairs of a cheap carry point to reroll; otherwise fast 8 is the
+      default plan because it works with almost any opening (LUM.GG).
+    source: [lum_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: contested_switch_plan
+    when: {contested: true}
+    then:
+      action: warn_and_downrank
+      note: "Down-rank the contested branch; the branch's reach already accounts for copies held by others."
+    why: >
+      If two other players go for your comp, change plans (LUM.GG). Three players sharing a champion makes
+      it much harder to find (LUM.GG). The pool model in constants.json handles the copy counts.
+    source: [lum_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: comp_levelling_overrides_generic
+    when: {branch_has_metatft_path: true}
+    then:
+      action: use_branch_levelling
+      params: {levelling: {from: "metatft.comps[].levelling"}}
+    why: >
+      MetaTFT lists the median round each level is reached for each comp, from Platinum+ games on patch 19.1b.
+      When a branch has one, it replaces the generic benchmark below for that branch.
+    source: [metatft_comps]
+    status: {kind: derived, set_checked: 19, verified: true}
+
+  # ---------- level-by-stage benchmarks (TFTSense; coaching targets, not Riot rules) ----------
+  - id: benchmark_win_streak
+    when: {streak: win}
+    then:
+      action: level_benchmark
+      levels_by_stage: {"2-1": 4, "2-5": 5, "3-1": 6, "3-5": 7, "4-2": 8, "5-2": 9}
+      conditions: {"3-5": {gold_gte: 30}}
+    why: "Win streaking is the best outcome: push levels aggressively and use your health to reach level 9 early (as early as 4-5 in some cases)."
+    source: [tftsense_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false, note: "Author calls these coaching targets; level 8 cost changed in Set 19."}
+
+  - id: benchmark_loss_streak
+    when: {streak: loss}
+    then:
+      action: level_benchmark
+      levels_by_stage: {"2-3": 4, "2-7": 5, "3-2": 6, "3-5": 7, "4-1": 8, "5-5": 9}
+      conditions: {"3-5": {gold_gte: 40}}
+    why: "Loss streakers roll before the win streakers to protect HP, and a big roll-down in stage 4 is cheaper than in stage 5 where losses cost more."
+    source: [tftsense_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: benchmark_mixed_streak
+    when: {streak: mixed}
+    then:
+      action: level_benchmark
+      levels_by_stage: {"2-1_or_2-3": 4, "2-5_or_3-1": 5, "3-2": 6, "3-5_or_4-1": 7, "4-2": 8, "5-5_or_6-1": 9}
+      level_regardless: ["3-2", "4-2"]
+    why: "A mixed streak is the worst case: no streak gold either way. Be efficient, play cheaper comps with many low-cost units, play for top 4."
+    source: [tftsense_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  # ---------- fast 8 and fast 9 ----------
+  - id: fast8_push_threshold
+    when: {plan: fast8, carry_cost_gte: 4, gold_vs_level_cost: {gte: 1.5}}
+    then:
+      action: level_first_then_roll
+      params:
+        threshold_ratio: 1.5
+        threshold_derivation: "Rolling G gold at level 7 shows about G x p7; levelling first shows (G - L) x p8. They are equal at G = L x p8 / (p8 - p7)."
+        p7_4cost: {from: "constants.shop_odds_pct.by_level.7.cost_1_to_5[3]"}
+        p8_4cost: {from: "constants.shop_odds_pct.by_level.8.cost_1_to_5[3]"}
+    why: >
+      With 4-cost carries as the target, level 8 shows three times as many 4-costs per shop slot as level 7 in
+      the Set 19 odds (10% to 30%), so the break-even is gold = 1.5 x the gold left to level. The engine recomputes
+      the ratio from constants.json rather than trusting this number.
+    source: [tftsense_fast8, constants.shop_odds_pct]
+    status: {kind: derived, set_checked: 19, verified: true}
+
+  - id: fast8_short_of_threshold_hold
+    when: {plan: fast8, carry_cost_gte: 4, gold_vs_level_cost: {lt: 1.5}}
+    then: {action: hold_then_push_in_one_go}
+    why: "Below the break-even, rolling at 7 shows more 4-costs than levelling now, but holding until you are past it often beats both unless a fight needs the gold today."
+    source: [tftsense_fast8]
+    status: {kind: derived, set_checked: 19, verified: true}
+
+  - id: cheap_carry_dont_push
+    when: {carry_cost_lte: 3}
+    then: {action: stay_and_roll_at_current_level}
+    why: >
+      3-cost odds fall from level 7 to level 8 in Set 19 (43% to 32%), so a 3-cost or cheaper carry is
+      found faster by rolling at your level. Level when it changes a fight, or when you are ready to roll at
+      the new level with gold to do it.
+    source: [tftsense_fast8, lum_leveling, constants.shop_odds_pct]
+    status: {kind: derived, set_checked: 19, verified: true}
+
+  - id: push_when_winning_with_spare_gold
+    when: {streak: win, gold_gte_bank: true}
+    then: {action: push_with_gold_above_bank}
+    why: "Wins pay 1 gold plus streak gold, which funds the push."
+    source: [tftsense_fast8]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: close_to_flipping_push_now
+    when: {one_level_flips_board: true}
+    then: {action: level_now}
+    why: "If one more level could flip the board, the level does both jobs: a slot now and better odds."
+    source: [tftsense_fast8]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: losing_many_hold_then_push_once
+    when: {losses_left_gte: 3, level_wont_flip_board: true}
+    then: {action: hold_then_push_in_one_go}
+    why: "Do not pay for XP round by round while the bank could be earning interest."
+    source: [tftsense_fast8]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: losses_nearly_out_roll_now
+    when: {losses_left_lte: 2}
+    then: {action: stop_pushing_roll_at_level}
+    why: "Gold you do not live to use is worth nothing."
+    source: [tftsense_fast8]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: just_hit_8_empty
+    when: {level: 8, gold_lte: 10}
+    then: {action: field_best_board_rebuild_before_rolling}
+    why: "Landing on level 8 with almost no gold means you cannot roll; field your best board and rebuild the bank first."
+    source: [tftsense_fast8]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: fast9_conditions
+    when: {plan: fast9}
+    then:
+      action: require_conditions
+      conditions: ["board strong enough to be safe at 8, or HP high", "stable win streak", "econ or XP augment helps"]
+    why: "Fast 9 skips most rolling at 8 and saves for 9 to find 5-costs. It only works when you are safe at level 8, and is risky when many players roll early."
+    source: [lum_leveling, tftsense_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  # ---------- reroll comps ----------
+  - id: slow_roll_above_fifty
+    when: {plan: reroll}
+    then:
+      action: slow_roll
+      params: {keep_gold: {from: "constants.economy.interest.max"}, keep_gold_multiplier: 10}
+    why: "Reroll comps stay at a low level, keep 50 gold (the interest cap) and spend only gold above it each round."
+    source: [lum_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: one_cost_reroll_stage2
+    when: {plan: reroll, carry_cost_lte: 1, stage_lte: "2-7"}
+    then: {action: do_not_level, note: "Pick up every 1-cost you want; do not press the level button in stage 2."}
+    why: "1-cost shop odds drop sharply after level 4, so the last time you are level 4 is the roll window."
+    source: [tftsense_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: one_cost_reroll_rolldown
+    when: {plan: reroll, carry_cost_lte: 1, stage: "3-1"}
+    then:
+      action: roll_down
+      note: "With 50-60 gold, roll to about 32 gold. With 7-8 copies, dig deeper: it is the last chance at level 4."
+    why: "3-1 is the last time you are level 4. After level 5 the 1-cost odds fall (constants.json: 55% at level 4, 45% at level 5)."
+    source: [tftsense_leveling, constants.shop_odds_pct]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: reroll_three_star_hit_level_up
+    when: {plan: reroll, carry_three_star: true}
+    then: {action: level_up_and_add_shared_trait_units}
+    why: "Once the reroll carries are 3-star, stop rolling, level up and put the gold into levelling and units that share traits."
+    source: [lum_leveling, tftsense_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  # ---------- health ----------
+  - id: low_hp_roll_earlier
+    when: {hp: low}
+    then: {action: roll_earlier_than_planned_level}
+    why: "Low health means rolling earlier, even if it is not the ideal level (LUM.GG); a stage 4 fix is cheaper than one in stage 5."
+    source: [lum_leveling, tftsense_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
+
+  - id: loss_streak_roll_before_winners
+    when: {streak: loss, stage_gte: "4-1"}
+    then: {action: roll_down_stage4}
+    why: "Loss streakers reach level 8 around 4-1 and roll before the win streakers, saving HP."
+    source: [tftsense_leveling]
+    status: {kind: guideline, set_checked: 18, verified: false}
