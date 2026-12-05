@@ -28,3 +28,11 @@ export const MIN_CELL_N = 30
  * point) more to the player's top branch than the leading augment. A display threshold, not a model parameter.
  */
 export const MIN_SHOWN_DELTA = 0.01
+
+/**
+ * Pivot hysteresis. These are tunable engine parameters, not game facts, and are not tuned yet (the golden scenarios
+ * that would tune them are not written): another branch must beat the followed plan's score by this much...
+ */
+export const PIVOT_MARGIN = 0.03
+/** ...on this many consecutive updates (updates that change the stage, units or components) before a pivot is suggested. */
+export const PIVOT_UPDATES = 2

@@ -25,7 +25,14 @@ export type GameState = {
   /** Unlockable units the player has unlocked this game. */
   unlocked?: string[]
   mode: 'top4' | 'first'
+  /** Comp id the player has chosen to follow. Pivots are measured against it. */
+  plan?: string
+  /** What the pivot detector has seen so far (see pivot.ts). */
+  pivot?: PivotMemory
 }
+
+/** Hysteresis memory for the pivot detector: who has been beating the plan, and for how many updates. */
+export type PivotMemory = { challenger: string | null; streak: number; sig: string; dismissed: boolean }
 
 /** The slice of data/static/set19.json the engine reads. */
 export type StaticUnit = { id: string; name: string; cost: number; traits: string[]; unlockable: boolean }

@@ -148,6 +148,12 @@ export function xpGoldToLevel(c: Constants, state: GameState, target: number, ro
   return Math.ceil(xp / c.xp.buy_xp.xp) * c.xp.buy_xp.gold
 }
 
+/** The stretch of the game where the comp rolls: from its roll level's spot on MetaTFT's path to the next level-up. */
+export function rollWindow(comp: Comp): { start: string | undefined; end: string | undefined } {
+  const start = spikeStage(comp)
+  return { start, end: comp.levelling[comp.rollLevel + 1] ?? start }
+}
+
 function spikeStage(comp: Comp): string | undefined {
   if (comp.levelling[comp.rollLevel]) return comp.levelling[comp.rollLevel]
   const lower = Object.keys(comp.levelling).map(Number).filter((l) => l <= comp.rollLevel).sort((a, b) => b - a)
