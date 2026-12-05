@@ -68,6 +68,45 @@ function binomialPmf(n: number, p: number): number[] {
   return out
 }
 
+/**
+ * P(finding `need` copies) for every gold budget 0..maxGold in one backward pass.
+ * V[g] is the chance of reaching `need` copies when starting with g gold and no copies yet.
+ */
+export function reachCurve(
+  c: Constants,
+  t: RollTarget,
+  need: number,
+  maxGold: number,
+  opts: RollOptions = {},
+): Float64Array {
+  const reroll = c.economy.reroll_cost.value
+  const slots = c.shop_odds_pct.slots_per_shop.value
+  const buyCost = opts.buyCost ?? t.cost
+  const N = Math.max(0, Math.min(need, t.targetRemaining))
+  const G = Math.max(0, Math.floor(maxGold))
+  // V[k][g]: success probability holding k copies and g gold. Depends only on smaller g.
+  const V: Float64Array[] = Array.from({ length: N + 1 }, () => new Float64Array(G + 1))
+  V[N].fill(1)
+  // Shop distribution given k copies already bought (the pool has shrunk by k).
+  const pmfs = Array.from({ length: N }, (_, k) =>
+    binomialPmf(slots, slotProbability(c, { ...t, targetRemaining: t.targetRemaining - k, costPoolRemaining: t.costPoolRemaining - k })),
+  )
+  for (let g = reroll; g <= G; g++) {
+    const afterRoll = g - reroll
+    const canBuy = Math.floor(afterRoll / buyCost)
+    for (let k = N - 1; k >= 0; k--) {
+      const pmf = pmfs[k]
+      let v = 0
+      for (let seen = 0; seen < pmf.length; seen++) {
+        const bought = Math.min(seen, N - k, canBuy)
+        v += pmf[seen] * V[k + bought][afterRoll - bought * buyCost]
+      }
+      V[k][g] = v
+    }
+  }
+  return V[0]
+}
+
 function oddsWhy(c: Constants, t: RollTarget, extra: Record<string, number | string | boolean>): Why {
   const unverified = !levelIsVerified(c, t.level)
   return {
@@ -154,8 +193,8 @@ export function probabilityOfCopies(
       why: oddsWhy(c, t, { need, gold, note: 'more copies needed than remain in the pool' }),
     }
   }
-  const dist = copiesDistribution(c, t, need, gold, opts)
-  return { value: dist[need], why: oddsWhy(c, t, { need, gold }) }
+  const g = Math.max(0, Math.floor(gold))
+  return { value: reachCurve(c, t, need, g, opts)[g], why: oddsWhy(c, t, { need, gold }) }
 }
 
 /** Smallest gold budget (rolls + purchases) that reaches `confidence`, or null within `maxGold`. */
@@ -171,19 +210,11 @@ export function goldForConfidence(
   if (need > t.targetRemaining) {
     return { value: null, why: oddsWhy(c, t, { need, confidence, note: 'not enough copies in the pool' }) }
   }
-  // P is non-decreasing in gold, so binary search on whole gold.
-  const reach = (g: number) => copiesDistribution(c, t, need, g, opts)[Math.min(need, t.targetRemaining)]
-  if (reach(maxGold) < confidence) {
-    return { value: null, why: oddsWhy(c, t, { need, confidence, maxGold }) }
+  const curve = reachCurve(c, t, need, maxGold, opts)
+  for (let g = 0; g < curve.length; g++) {
+    if (curve[g] >= confidence) return { value: g, why: oddsWhy(c, t, { need, confidence, gold: g }) }
   }
-  let lo = 0
-  let hi = maxGold
-  while (lo < hi) {
-    const mid = Math.floor((lo + hi) / 2)
-    if (reach(mid) >= confidence) hi = mid
-    else lo = mid + 1
-  }
-  return { value: lo, why: oddsWhy(c, t, { need, confidence, gold: lo }) }
+  return { value: null, why: oddsWhy(c, t, { need, confidence, maxGold }) }
 }
 
 /** Average copies of the target seen per 10 rolls at the pool as it stands (no purchases). */

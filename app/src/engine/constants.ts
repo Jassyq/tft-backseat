@@ -16,8 +16,10 @@ export type Constants = {
   }
   economy: {
     reroll_cost: { value: number }
+    base_income: { value: number; early_rounds: Record<string, number> }
     interest: { gold_per_10_held: number; max: number }
   }
+  rounds_per_stage: { stage_1: number; stage_2_plus: number; verified: boolean }
 }
 
 export const CONSTANTS_PATH = 'data/constants.json'
@@ -47,4 +49,16 @@ export function costPoolSize(c: Constants, cost: number): number {
 
 export function levelIsVerified(c: Constants, level: number): boolean {
   return c.shop_odds_pct.by_level[String(level)]?.verified === true
+}
+
+/** Rounds in a stage: stage 1 is short, later stages have the same length. Unverified, see constants.json. */
+export function roundsInStage(c: Constants, stage: number): number {
+  return stage === 1 ? c.rounds_per_stage.stage_1 : c.rounds_per_stage.stage_2_plus
+}
+
+/** Ordinal of a round counting from 1-1 as 1. */
+export function roundIndex(c: Constants, stage: number, round: number): number {
+  let n = 0
+  for (let s = 1; s < stage; s++) n += roundsInStage(c, s)
+  return n + round
 }

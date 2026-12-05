@@ -417,5 +417,16 @@
    ],
    "note": "single detailed source (Rift Daily summary of the 19.1 notes); esports.gg confirms only that the unlock mechanic returns. The engine does not use these numbers."
   }
- }
+ },
+  "rounds_per_stage": {
+    "stage_1": 4,
+    "stage_2_plus": 7,
+    "verified": false,
+    "source": [
+      "https://tftsense.gg/study-hall/tft-leveling-guide/",
+      "data/constants.json:economy.base_income.early_rounds",
+      "data/metatft/comp_paths.json"
+    ],
+    "basis": "Inferred, not read from a table: the income rows run 1-2, 1-3, 1-4 then 2-1 (so stage 1 ends at 1-4), and guides and MetaTFT levelling paths use rounds up to X-7 (e.g. 2-7) in later stages. Used only to project gold to a comp's spike round."
+  }
 }
