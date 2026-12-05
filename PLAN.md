@@ -539,17 +539,17 @@ Question: the two sources disagree on comp top-4 rates; can they be combined? Fi
   signal is stable across regions, so the disagreement is not Riot noise.
 - **MetaTFT top-4 rates carry almost no ranking information:** they span 0.524 to 0.565 across the ten comps
   (Riot spans 0.20) and correlate negatively with Riot (about -0.3). As a predictor of held-out Riot boards
-  they score worse than the overall mean (log loss 0.6973 vs 0.6933). Not explained by board completeness
+  they score worse than the overall mean (log loss 0.6949 vs 0.6927). Not explained by board completeness
   (the sign holds at every similarity cutoff) or by carry star (3-star Sett is still 38% top 4).
 - **MetaTFT win rates do agree with Riot:** Spearman 0.88 (NA) and 0.77 (KR); used alone they predict held-out
-  boards about as well as Riot's own shrunk rates (0.3458 vs 0.3444).
+  boards about as well as Riot's own shrunk rates (0.3502 vs 0.3492).
 - **Method (`reconcile.py`):** MetaTFT enters as a covariate in the empirical-Bayes prior for each comp
   (random-effects meta-regression). The slope is fitted and clamped at 0. Result: top 4 gets slope 0 (MetaTFT
   contributes nothing but the mean of the listed comps); win gets slope 1.13 (MetaTFT's ordering is used).
   Each comp's weight on its own Riot data grows with n. `z` flags comps where the sources disagree.
-- **Backtest (`source_agreement.json`):** the combined estimate is the best or tied-best predictor on held-out
+- **Backtest (`source_agreement.json`):** the combined estimate is the best or tied with the best predictor on held-out
   games for both outcomes. With the Riot data cut to 30 matches, carrying the calibration over from a larger
-  fit (win: 0.3451 vs 0.3541 for Riot alone) beats refitting on the thin data. That carry-over is not wired in
+  fit (win: 0.3498 vs 0.3594 for Riot alone) beats refitting on the thin data. That carry-over is not wired in
   yet: it matters after a patch resets the sample, not for this project's final run.
 - **Not testable yet:** whether the gap is a rank-band difference (Riot sample is Platinum to Diamond;
   MetaTFT is Platinum+). The collector does not store each player's tier; adding it would test that.
