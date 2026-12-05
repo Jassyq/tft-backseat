@@ -109,3 +109,18 @@ button.tag { cursor: pointer; text-decoration: underline dotted; }
 .tier-C { background: #9aa0ab; } .tier-D { background: #6b7280; color: #e8eaed; }
 .linklike { background: none; border: 0; padding: 0; margin-top: 6px; color: var(--link); font-size: 12px; text-align: left; }
 .augpanel .whybox { color: #9aa0ab; }
+
+.tag.follow { border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; color: var(--dim); text-decoration: none; }
+.tag.follow:hover { color: var(--text); border-color: #5b6270; }
+.tag.follow.on { color: #effcf6; background: #2f6f5a; border-color: #2f6f5a; }
+.branch.followed { box-shadow: inset 3px 0 0 #2f9e78; }
+.checkpoints { margin-top: 10px; display: grid; gap: 3px; font-size: 13px; }
+.cp { display: flex; gap: 10px; align-items: baseline; }
+.cp-at { min-width: 3.2em; font-size: 11px; color: var(--green); text-transform: uppercase; letter-spacing: 0.03em; }
+.cp.first { color: #dfe4ea; }
+.pivot { padding: 10px 12px; background: #261f12; border-bottom: 1px solid #4a3d1c; }
+.pivot .label { font-size: 11px; letter-spacing: 0.04em; color: var(--amber); }
+.pivot-line { margin: 2px 0 6px; }
+.pivot-lists { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; line-height: 1.7; }
+.pivot-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.pivot .whybox { color: #b9ab86; border-top-color: #4a3d1c; }

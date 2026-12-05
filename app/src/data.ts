@@ -8,6 +8,7 @@ import tablesJson from '../../data/processed/tables.json'
 import stat from '../../data/static/set19.json'
 import { constants } from './engine/data.ts'
 import type { TierTable } from './engine/augments.ts'
+import { augmentStagesOf } from './engine/checkpoints.ts'
 import { createEngine } from './engine/engine.ts'
 import { parseRules, ruleIndex } from './engine/rules.ts'
 import type { MetaData, ModelData, StaticData, TablesData } from './engine/types.ts'
@@ -39,3 +40,4 @@ export const components = (S.items ?? []).filter((i) => i.kind === 'component')
 export { constants }
 
 export const augmentTiers = augmentTiersJson as unknown as TierTable
+export const augmentStages = augmentStagesOf(S.augments)

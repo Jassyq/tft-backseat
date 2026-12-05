@@ -3,13 +3,31 @@ import type { Branch } from '../engine/branches.ts'
 import type { Action } from './logic.ts'
 import { n1, pct, thousands } from './format.ts'
 
-type Props = { branches: Branch[]; mode: 'top4' | 'first'; dispatch: (a: Action) => void; carryOf: (compId: string) => string }
+type Props = {
+  branches: Branch[]
+  mode: 'top4' | 'first'
+  dispatch: (a: Action) => void
+  carryOf: (compId: string) => string
+  /** The comp the player follows, and its branch when it is not already among `branches`. */
+  plan?: string
+  planBranch?: Branch
+}
 
-export default function BranchList({ branches, mode, dispatch, carryOf }: Props) {
+export default function BranchList({ branches, mode, dispatch, carryOf, plan, planBranch }: Props) {
   const goal = mode === 'top4' ? 'Top 4' : 'Win'
   return (
     <section aria-label="Branches">
-      {branches.map((b, i) => {
+      {[...branches, ...(planBranch && !branches.some((b) => b.compId === planBranch.compId) ? [planBranch] : [])].map((b, i) => {
+        const following = b.compId === plan
+        const follow = following ? (
+          <button className="tag follow on" onClick={() => dispatch({ type: 'follow', id: null })} title="Stop following this plan">
+            following
+          </button>
+        ) : (
+          <button className="tag follow" onClick={() => dispatch({ type: 'follow', id: b.compId })} title="Follow this comp: the advice, checkpoints and pivot alerts will be about it">
+            follow
+          </button>
+        )
         const n = b.why.n
         const lowN = n !== undefined && n < 100
         const tags = (
@@ -25,9 +43,10 @@ export default function BranchList({ branches, mode, dispatch, carryOf }: Props)
         )
         if (i > 0)
           return (
-            <div key={b.compId} className="branch small-row" title="Ranked by expected % plus a small path-fit bonus, so a higher % can sit lower">
-              <span className="dim">{i + 1}</span>
+            <div key={b.compId} className={`branch small-row ${following ? 'followed' : ''}`} title="Ranked by expected % plus a small path-fit bonus, so a higher % can sit lower">
+              <span className="dim">{i < branches.length ? i + 1 : 'plan'}</span>
               <span>{b.name}</span>
+              {follow}
               {tags}
               <span className="grow" />
               <span>
@@ -39,10 +58,11 @@ export default function BranchList({ branches, mode, dispatch, carryOf }: Props)
         const predicted = b.why.numbers.predicted as number
         const place = b.why.numbers.expectedPlace as number | undefined
         return (
-          <div key={b.compId} className="branch top">
+          <div key={b.compId} className={`branch top ${following ? 'followed' : ''}`}>
             <div className="head">
               <span className="dim">1</span>
               <span className="name">{b.name}</span>
+              {follow}
               {tags}
               <span className="grow" />
               <span className="big good">

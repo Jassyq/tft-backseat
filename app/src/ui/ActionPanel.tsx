@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { Advice } from '../engine/advisor.ts'
 import type { Branch } from '../engine/branches.ts'
+import type { Checkpoint } from '../engine/checkpoints.ts'
 
-type Props = { advice: Advice; branch: Branch; checkpoint: { level: number; at: string } | null }
+type Props = { advice: Advice; branch: Branch; checkpoints: Checkpoint[] }
 
-export default function ActionPanel({ advice, branch, checkpoint }: Props) {
+export default function ActionPanel({ advice, branch, checkpoints }: Props) {
   const [open, setOpen] = useState(false)
   const sub = advice.reasons[0]?.text
   return (
@@ -39,8 +40,19 @@ export default function ActionPanel({ advice, branch, checkpoint }: Props) {
           <div className="dim">Based on {branch.name}. {branch.reach.why.summary}</div>
         </div>
       )}
+      <div className="checkpoints">
+        {checkpoints.length === 0 && <div className="dim">No checkpoints left on this comp's path.</div>}
+        {checkpoints.map((c, k) => (
+          <div key={c.title} className={k === 0 ? 'cp first' : 'cp dim'} title={c.why.summary}>
+            <span className="cp-at">{c.now ? 'now' : c.at}</span>
+            <span>
+              <strong>{c.title}</strong>
+              {k === 0 && <span className="dim"> {c.detail}</span>}
+            </span>
+          </div>
+        ))}
+      </div>
       <div className="meta dim">
-        {checkpoint ? <span>Next on path: level {checkpoint.level} at {checkpoint.at}</span> : <span>Past the end of this comp's path</span>}
         <span>Gold figures assume no win or streak gold</span>
       </div>
     </section>

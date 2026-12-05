@@ -117,3 +117,26 @@ describe('next checkpoint', () => {
     expect(nextCheckpoint(comp, '7-1')).toBeNull()
   })
 })
+
+describe('following a plan', () => {
+  it('sets the plan and clears the pivot memory', () => {
+    const s = { ...initialState, plan: 'a', pivot: { challenger: 'b', streak: 2, sig: 'x', dismissed: false } }
+    expect(reduce(s, { type: 'follow', id: 'c' })).toMatchObject({ plan: 'c' })
+    expect(reduce(s, { type: 'follow', id: 'c' }).pivot).toBeUndefined()
+  })
+  it('unfollows with a null id', () => {
+    const s = reduce(initialState, { type: 'follow', id: 'a' })
+    const out = reduce(s, { type: 'follow', id: null })
+    expect(out.plan).toBeUndefined()
+    expect(out.pivot).toBeUndefined()
+  })
+  it('dismisses a pivot suggestion', () => {
+    const s = { ...initialState, plan: 'a', pivot: { challenger: 'b', streak: 2, sig: 'x', dismissed: false } }
+    expect(reduce(s, { type: 'dismissPivot' }).pivot?.dismissed).toBe(true)
+    expect(reduce(initialState, { type: 'dismissPivot' })).toBe(initialState)
+  })
+  it('a new game clears the plan', () => {
+    expect(reduce({ ...initialState, plan: 'a' }, { type: 'reset' }).plan).toBeUndefined()
+  })
+})
+

@@ -21,6 +21,11 @@ const midgame = {
   units: [unit('Gnar', 2), unit('Olaf'), unit('Braum'), unit('Draven', 2), unit('Vayne'), unit('Yorick'), unit('Zac', 2)],
   components: ['DA_Component_BFSword', 'DA_Component_RecurveBow'],
 }
+// Following Slayer Viego while the board is Vayne: the pivot shows after the second update (load, then next round).
+const pivoting = {
+  ...midgame, stage: '4-2', gold: 40, hp: 70, streak: 0, plan: 'slayer_viego', augments: ['DA_AdvancedLoan'],
+  units: [unit('Vayne', 2), unit('Draven', 2), unit('Gnar', 2), unit('Olaf'), unit('Braum')], components: [],
+}
 const early = { ...base, stage: '2-1', level: 4, gold: 8, offered: ['DA_AllThatShimmers', 'DA_AdvancedLoan', 'DA_19_MosherCrown'] }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -95,6 +100,11 @@ await load(early)
 await run(`[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('Augments')).click()`)
 await sleep(300)
 await shot('augments.png')
+
+await load(pivoting)
+await run(`document.querySelector('button[aria-label="Next round"]').click()`)
+await sleep(300)
+await shot('pivot.png')
 
 ws.close()
 chrome.kill()

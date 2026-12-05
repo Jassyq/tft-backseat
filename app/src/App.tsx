@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { advise } from './engine/advisor.ts'
-import { scoreBranches } from './engine/branches.ts'
-import { constants, dataInfo, engine, metaInfo, rules, S } from './data.ts'
+import { nextCheckpoints } from './engine/checkpoints.ts'
+import { pivotSuggestion } from './engine/pivot.ts'
+import { evaluate, sessionReducer } from './session.ts'
+import { augmentStages, constants, dataInfo, engine, metaInfo, rules, S } from './data.ts'
 import ActionPanel from './ui/ActionPanel.tsx'
 import AddBar from './ui/AddBar.tsx'
 import AugmentPanel from './ui/AugmentPanel.tsx'
 import BranchList from './ui/BranchList.tsx'
 import StatusStrip from './ui/StatusStrip.tsx'
-import { loadState, nextCheckpoint, reduce, saveState } from './ui/logic.ts'
+import PivotBanner from './ui/PivotBanner.tsx'
+import { loadState, saveState } from './ui/logic.ts'
 import { thousands } from './ui/format.ts'
 
 const HELP: [string, string][] = [
@@ -28,7 +31,10 @@ const HELP: [string, string][] = [
 const FIELD_KEYS: Record<string, string> = { g: 'f-gold', h: 'f-hp', l: 'f-level', s: 'f-streak' }
 
 export default function App() {
-  const [state, dispatch] = useReducer(reduce, undefined, () => loadState(typeof localStorage === 'undefined' ? undefined : localStorage))
+  const [state, dispatch] = useReducer(sessionReducer, undefined, () =>
+    // An empty patch lets the pivot detector look at a saved game on load without counting it as a new update.
+    sessionReducer(loadState(typeof localStorage === 'undefined' ? undefined : localStorage), { type: 'set', patch: {} }),
+  )
   const [selected, setSelected] = useState<number | null>(null)
   const [augMode, setAugMode] = useState(false)
   const [help, setHelp] = useState(false)
@@ -38,14 +44,18 @@ export default function App() {
   useEffect(() => saveState(typeof localStorage === 'undefined' ? undefined : localStorage, state), [state])
 
   const result = useMemo(() => {
-    const branches = scoreBranches(engine.input, state, 3)
-    const top = branches[0]
-    const advice = top ? advise({ c: constants, stat: S, comps: engine.input.comps, rules }, state, top) : null
-    return { branches, top, advice }
+    const all = evaluate(state)
+    const planBranch = state.plan ? all.find((b) => b.compId === state.plan) : undefined
+    const branches = all.slice(0, 3)
+    const focus = planBranch ?? all[0]
+    const comp = focus ? engine.input.comps.find((c) => c.id === focus.compId) : undefined
+    const advice = focus ? advise({ c: constants, stat: S, comps: engine.input.comps, rules }, state, focus) : null
+    const checkpoints = focus && comp ? nextCheckpoints({ c: constants, comp, branch: focus, augmentStages }, state, 3) : []
+    const pivot = planBranch ? pivotSuggestion(state, all, engine.input.comps) : null
+    return { branches, planBranch, focus, advice, checkpoints, pivot }
   }, [state])
 
-  const topComp = engine.input.comps.find((c) => c.id === result.top?.compId)
-  const checkpoint = topComp ? nextCheckpoint(topComp, state.stage, state.level) : null
+  const topComp = engine.input.comps.find((c) => c.id === result.focus?.compId)
   const carryOf = (id: string) => engine.input.comps.find((c) => c.id === id)?.carry ?? ''
 
   useEffect(() => {
@@ -132,10 +142,18 @@ export default function App() {
 
       {augMode ? (
         <AugmentPanel state={state} dispatch={dispatch} />
-      ) : result.advice && result.top ? (
+      ) : result.advice && result.focus ? (
         <>
-          <ActionPanel advice={result.advice} branch={result.top} checkpoint={checkpoint} />
-          <BranchList branches={result.branches} mode={state.mode} dispatch={dispatch} carryOf={carryOf} />
+          <ActionPanel advice={result.advice} branch={result.focus} checkpoints={result.checkpoints} />
+          {result.pivot && <PivotBanner pivot={result.pivot} dispatch={dispatch} />}
+          <BranchList
+            branches={result.branches}
+            mode={state.mode}
+            dispatch={dispatch}
+            carryOf={carryOf}
+            plan={result.planBranch ? state.plan : undefined}
+            planBranch={result.planBranch}
+          />
         </>
       ) : null}
 

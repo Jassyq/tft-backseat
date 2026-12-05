@@ -38,6 +38,8 @@ export type Action =
   | { type: 'removeAugment'; id: string }
   | { type: 'toggleUnlocked'; id: string }
   | { type: 'nextStage'; c: Constants }
+  | { type: 'follow'; id: string | null }
+  | { type: 'dismissPivot' }
   | { type: 'reset' }
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
@@ -105,6 +107,12 @@ export function reduce(state: GameState, a: Action): GameState {
     }
     case 'nextStage':
       return { ...state, stage: nextStage(a.c, state.stage) }
+    case 'follow': {
+      const { plan: _plan, pivot: _pivot, ...rest } = state
+      return a.id ? { ...rest, plan: a.id } : rest
+    }
+    case 'dismissPivot':
+      return state.pivot ? { ...state, pivot: { ...state.pivot, dismissed: true } } : state
     case 'reset':
       return { ...initialState, mode: state.mode }
   }
