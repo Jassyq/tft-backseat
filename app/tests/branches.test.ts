@@ -113,7 +113,7 @@ describe('branch scoring', () => {
     for (const b of bs) {
       expect(b.why.summary.length).toBeGreaterThan(10)
       expect(b.why.sources).toContain('metatft:comp_paths.json')
-      expect(b.expected).toBeGreaterThanOrEqual(0.5 * 0) // a probability
+      expect(b.expected).toBeGreaterThanOrEqual(0)
       expect(b.expected).toBeLessThanOrEqual(1)
     }
   })
