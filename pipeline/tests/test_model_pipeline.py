@@ -163,13 +163,20 @@ def test_holdout_is_by_match_and_about_a_fifth():
 
 
 def test_featurize_marks_comp_stars_and_interactions():
-    names = train.feature_names(["c1", "other"])
-    X = train.featurize([{"comp": "c1", "carry_star": 2, "core_items": 2}], ["c1", "other"])
+    names = train.feature_names(["c1", "other"], "comp")
+    X = train.featurize([{"comp": "c1", "carry_star": 2, "core_items": 2}], ["c1", "other"], "comp")
     col = {n: i for i, n in enumerate(names)}
     assert X[0, col["comp=c1"]] == 1 and X[0, col["comp=other"]] == 0
     assert X[0, col["carry_star2"]] == 1 and X[0, col["carry_star3"]] == 0
     assert X[0, col["core_items"]] == 2 and X[0, col["core_items*comp=c1"]] == 2
+    assert X[0, col["carry_star2*comp=c1"]] == 1 and X[0, col["carry_star3*comp=c1"]] == 0
     assert "core_items*comp=other" not in names  # no core items for unlabelled boards
+    assert "carry_star2*comp=other" not in names
+
+
+def test_default_model_leaves_core_items_out():
+    assert not any("core_items" in n for n in train.feature_names(["c1", "other"]))
+    assert train.ITEM_MODE == "none"
 
 
 def test_train_runs_and_exports_a_weight_per_feature():
@@ -179,6 +186,10 @@ def test_train_runs_and_exports_a_weight_per_feature():
         assert len(model[k]["weights"]) == n
     assert bt["split"]["train_rows"] + bt["split"]["test_rows"] == 400
     assert "final level" in bt["caveat"].lower()
+    mp = model["comp_mean_prediction"]
+    assert set(mp) == {"top4", "win", "place"} and 0 < mp["top4"]["c1"] < 1 and 1 < mp["place"]["c1"] < 8
+    m = train.comp_feature_means(_rows(), ["c1", "other"])
+    assert m["c1"]["carry_star2"] == 1.0 and m["other"]["carry_star2"] == 0.0
 
 
 # ---------- committed outputs ----------

@@ -29,7 +29,8 @@ export type GameState = {
 
 /** The slice of data/static/set19.json the engine reads. */
 export type StaticUnit = { id: string; name: string; cost: number; traits: string[]; unlockable: boolean }
-export type StaticData = { units: StaticUnit[] }
+export type StaticItem = { id: string; name?: string; kind?: string; recipe: string[] | null }
+export type StaticData = { units: StaticUnit[]; items?: StaticItem[] }
 
 /** data/metatft/comp_paths.json */
 export type MetaComp = {
@@ -49,8 +50,29 @@ export type MetaData = { patch: string; comps: MetaComp[] }
 
 /** The slice of data/processed/tables.json the engine reads: Riot and MetaTFT outcome rates reconciled per comp. */
 export type Reconciled = { riot: number; prior: number; combined: number; weight_riot: number; z: number; disagree: boolean }
+type Cell = { n: number }
 export type TablesData = {
-  comps: Record<string, { n: number; reconciled?: Partial<Record<'top4' | 'win', Reconciled>> }>
+  comps: Record<
+    string,
+    { n: number; avg_place_shrunk?: number; reconciled?: Partial<Record<'top4' | 'win', Reconciled>> }
+  >
+  /** The comp's most common carry items, most common first. */
+  core_items?: Record<string, string[]>
+  comp_carry_star?: Record<string, Record<string, Cell>>
+  comp_core_item_count?: Record<string, Record<string, Cell>>
+}
+
+/** data/processed/model.json: linear heads over named features. */
+export type LinearHead = { intercept: number; weights: number[] }
+export type ModelData = {
+  features: string[]
+  comp_ids: string[]
+  top4: LinearHead
+  win: LinearHead
+  place: LinearHead
+  comp_feature_means: Record<string, { carry_star2: number; carry_star3: number; core_items: number }>
+  /** Average model output over each comp's own boards (probabilities for top4 and win, placement for place). */
+  comp_mean_prediction: Record<'top4' | 'win' | 'place', Record<string, number>>
 }
 
 export type Plan = 'reroll' | 'fast8' | 'standard'

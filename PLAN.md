@@ -555,3 +555,19 @@ Question: the two sources disagree on comp top-4 rates; can they be combined? Fi
   MetaTFT is Platinum+). The collector does not store each player's tier; adding it would test that.
 - **In the engine:** `baselinePredict` now uses the reconciled rate (and names both sources, `n`, and any
   disagreement) instead of MetaTFT's published top 4, which would have ranked branches on near-noise.
+
+### Model in the engine (Fri Dec 4, night)
+- **Runtime:** `model.ts` (feature scoring, core-item readiness), `trained.ts` (prediction + fallback ladder),
+  `engine.ts` (`createEngine` wires the data files). The model is used as a shift on the reconciled comp rate:
+  shift = model score for the plan minus the comp's *average model output* (stored as `comp_mean_prediction`).
+  Measuring against the score at the average board instead overstated plans (Trickshot Vayne 2-star came out at
+  77% against 64% observed): the mean of probabilities is not the probability of the mean.
+- **Per-comp star effects:** a shared star effect forced Sett to look like Jhin. Comp x star interactions fixed that
+  and improved held-out log loss (top 4: 0.6673 to 0.6652).
+- **Core items are out of the model:** held-out top-4 log loss was 0.6652 (own slope per comp), 0.6657 (shared
+  slope), 0.6662 (none), and the shared slope was negative (-0.08). Holding the popular carry items does not help
+  predict placement beyond the carry's star level. Item readiness stays as build guidance (`itemFit`, `buildNext`)
+  and is not scored (`WEIGHTS.itemFit = 0`).
+- **Ladder:** comp x carry star when that cell has at least 30 Riot boards, else the reconciled comp rate alone;
+  the rung and its n are in every `why`.
+- **Bug found by tests:** an item built from two copies of one component was counted buildable with one copy.

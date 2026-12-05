@@ -4,8 +4,11 @@
 export const WEIGHTS = {
   /** Added to the expected outcome per unit of path fit (0..1). */
   pathFit: 0.1,
-  /** Added per unit of item fit (0..1) when a comp has core-item data. */
-  itemFit: 0.05,
+  /**
+   * Item fit is reported (buildNext) but not scored: on held-out Riot boards the carry's popular items do not
+   * improve the placement model, and their fitted effect is slightly negative. See train.py ITEM_MODE.
+   */
+  itemFit: 0,
 } as const
 
 /** Number of players in a lobby: a top 4 is 4/8 and a win is 1/8 for an average player. */
@@ -16,3 +19,6 @@ export const CONFIDENCE_LEVELS = [0.5, 0.8, 0.95] as const
 
 /** Buy at most this many "next" units in a suggestion. */
 export const MAX_BUY_NEXT = 4
+
+/** A (comp, star, items) cell needs at least this many Riot boards before the model's effect is trusted; below it the ladder drops a condition. */
+export const MIN_CELL_N = 30

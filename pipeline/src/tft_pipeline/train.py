@@ -35,25 +35,57 @@ def is_test(match_id: str) -> bool:
     return zlib.crc32(match_id.encode()) % HOLDOUT_MOD == 0
 
 
-def feature_names(comp_ids: list[str]) -> list[str]:
+# How the carry's core items enter the model: "comp" (own slope per comp), "global" (one shared slope) or "none".
+# Held-out log loss for top 4 was 0.6652 / 0.6657 / 0.6662 for comp / global / none, and the shared slope came out
+# negative (-0.08): holding the popular carry items does not help predict placement beyond the carry's star level.
+# Items are kept out of the model; the engine still reports item readiness as build guidance.
+ITEM_MODE = "none"
+
+
+def feature_names(comp_ids: list[str], item_mode: str | None = None) -> list[str]:
+    item_mode = item_mode or ITEM_MODE
     names = [f"comp={c}" for c in comp_ids]
-    names += ["carry_star2", "carry_star3", "core_items"]
-    names += [f"core_items*comp={c}" for c in comp_ids if c != OTHER]
+    names += ["carry_star2", "carry_star3"]
+    if item_mode in ("global", "comp"):
+        names += ["core_items"]
+    if item_mode == "comp":
+        names += [f"core_items*comp={c}" for c in comp_ids if c != OTHER]
+    # the star effect differs a lot by comp (a 1-star Jhin is a lost game; a 1-star Sett is not), so give each comp its own
+    names += [f"carry_star2*comp={c}" for c in comp_ids if c != OTHER]
+    names += [f"carry_star3*comp={c}" for c in comp_ids if c != OTHER]
     return names
 
 
-def featurize(rows: list[dict], comp_ids: list[str]) -> np.ndarray:
-    names = feature_names(comp_ids)
+def featurize(rows: list[dict], comp_ids: list[str], item_mode: str | None = None) -> np.ndarray:
+    names = feature_names(comp_ids, item_mode)
     col = {n: i for i, n in enumerate(names)}
     X = np.zeros((len(rows), len(names)))
     for r, row in enumerate(rows):
         X[r, col[f"comp={row['comp']}"]] = 1.0
         X[r, col["carry_star2"]] = float(row["carry_star"] == 2)
         X[r, col["carry_star3"]] = float(row["carry_star"] == 3)
-        X[r, col["core_items"]] = row["core_items"]
+        if "core_items" in col:
+            X[r, col["core_items"]] = row["core_items"]
         if row["comp"] != OTHER:
-            X[r, col[f"core_items*comp={row['comp']}"]] = row["core_items"]
+            if f"core_items*comp={row['comp']}" in col:
+                X[r, col[f"core_items*comp={row['comp']}"]] = row["core_items"]
+            X[r, col[f"carry_star2*comp={row['comp']}"]] = float(row["carry_star"] == 2)
+            X[r, col[f"carry_star3*comp={row['comp']}"]] = float(row["carry_star"] == 3)
     return X
+
+
+def comp_feature_means(rows: list[dict], comp_ids: list[str]) -> dict[str, dict[str, float]]:
+    """Average carry-star indicators and core-item count per comp: the 'typical board' the engine measures a plan against."""
+    out = {}
+    for c in comp_ids:
+        rs = [r for r in rows if r["comp"] == c]
+        if rs:
+            out[c] = {
+                "carry_star2": round(sum(r["carry_star"] == 2 for r in rs) / len(rs), 4),
+                "carry_star3": round(sum(r["carry_star"] == 3 for r in rs) / len(rs), 4),
+                "core_items": round(sum(r["core_items"] for r in rs) / len(rs), 4),
+            }
+    return out
 
 
 def calibration(y: np.ndarray, p: np.ndarray, bins: int = 10) -> list[dict]:
@@ -96,8 +128,8 @@ def binary_metrics(y: np.ndarray, p: np.ndarray, base: np.ndarray, comp_base: np
     return {"model": block(p), "baseline_overall_mean": block(base), "baseline_comp_average": block(comp_base)}
 
 
-def train(rows: list[dict], comp_ids: list[str], patch: str) -> tuple[dict, dict]:
-    X = featurize(rows, comp_ids)
+def train(rows: list[dict], comp_ids: list[str], patch: str, item_mode: str | None = None) -> tuple[dict, dict]:
+    X = featurize(rows, comp_ids, item_mode)
     mid = [r["match_id"] for r in rows]
     test = np.array([is_test(m) for m in mid])
     groups = np.array([zlib.crc32(m.encode()) for m in mid])
@@ -112,7 +144,7 @@ def train(rows: list[dict], comp_ids: list[str], patch: str) -> tuple[dict, dict
         means = {c: y[tr & (comps == c)].mean() for c in comp_ids if (tr & (comps == c)).any()}
         return np.array([means.get(c, y[tr].mean()) for c in comps])
 
-    model, backtest = {"patch": patch, "features": feature_names(comp_ids), "comp_ids": comp_ids}, {}
+    model, backtest = {"patch": patch, "features": feature_names(comp_ids, item_mode), "comp_ids": comp_ids, "item_mode": item_mode or ITEM_MODE}, {}
     for name, y in (("top4", y_top4), ("win", y_win)):
         C = _cv_pick_logistic(X[tr], y[tr], groups[tr])
         m = LogisticRegression(C=C, max_iter=5000).fit(X[tr], y[tr])
@@ -132,6 +164,20 @@ def train(rows: list[dict], comp_ids: list[str], patch: str) -> tuple[dict, dict
     backtest["place"] = {"alpha": a, "mae_model": round(float(np.mean(np.abs(y_pl[te] - pred))), 4), "mae_baseline_overall_mean": round(base_mae, 4), "mae_baseline_comp_average": round(comp_mae, 4)}
     final = Ridge(alpha=a).fit(X, y_pl)
     model["place"] = {"type": "ridge", "intercept": float(final.intercept_), "weights": [float(w) for w in final.coef_]}
+
+    # Average model prediction per comp over that comp's own boards. The engine measures a plan against this,
+    # not against the model's score at the average board: the mean of probabilities is not the probability of the mean.
+    probs = {"top4": model["top4"], "win": model["win"]}
+    mean_pred: dict[str, dict[str, float]] = {"top4": {}, "win": {}, "place": {}}
+    for c in comp_ids:
+        mask = comps == c
+        if not mask.any():
+            continue
+        for k, head in probs.items():
+            z = X[mask] @ np.array(head["weights"]) + head["intercept"]
+            mean_pred[k][c] = round(float(np.mean(1 / (1 + np.exp(-z)))), 5)
+        mean_pred["place"][c] = round(float(np.mean(X[mask] @ np.array(model["place"]["weights"]) + model["place"]["intercept"])), 4)
+    model["comp_mean_prediction"] = mean_pred
 
     backtest["split"] = {"train_rows": int(tr.sum()), "test_rows": int(te.sum()), "train_matches": len({m for m, t in zip(mid, test) if not t}), "test_matches": len({m for m, t in zip(mid, test) if t}), "by": "match"}
     backtest["caveat"] = (
@@ -153,6 +199,7 @@ def main() -> None:
     comp_ids = sorted(tables["comps"])
     model, backtest = train(rows, comp_ids, tables["meta"]["patch"])
     model["trained_on"] = tables["meta"]
+    model["comp_feature_means"] = comp_feature_means(rows, comp_ids)
     a.model_out.write_text(json.dumps(model, indent=1) + "\n")
     a.backtest_out.write_text(json.dumps(backtest, indent=1) + "\n")
     print(json.dumps({k: backtest[k] for k in ("top4", "win", "place", "split")}, indent=1))

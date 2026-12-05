@@ -4,13 +4,13 @@
  "participants": 33720,
  "platforms": {
   "euw1": 11200,
-  "na1": 11320,
-  "kr": 11200
+  "kr": 11200,
+  "na1": 11320
  },
  "first_game": "2026-12-02T04:14:55.272000+00:00",
  "last_game": "2026-12-05T01:23:31.064000+00:00",
  "label_threshold": 0.3,
  "label_coverage": 0.5313,
- "generated": "2026-12-05T01:32:47+00:00",
+ "generated": "2026-12-05T01:40:48+00:00",
  "ranks": "Platinum to Diamond ladders (collector seeds); not representative of all ranks"
 }

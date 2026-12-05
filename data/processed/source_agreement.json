@@ -60,62 +60,62 @@
  "thin_data": {
   "top4": {
    "30": {
-    "grand_mean": 0.69474,
-    "riot_shrunk": 0.69479,
+    "grand_mean": 0.69603,
+    "riot_shrunk": 0.69731,
     "metatft_raw": 0.69494,
-    "combined": 0.69766,
-    "combined_carried_calibration": 0.69273
+    "combined": 0.70009,
+    "combined_carried_calibration": 0.69322
    },
    "100": {
-    "grand_mean": 0.69338,
-    "riot_shrunk": 0.69294,
+    "grand_mean": 0.69331,
+    "riot_shrunk": 0.69329,
     "metatft_raw": 0.69494,
-    "combined": 0.6934,
-    "combined_carried_calibration": 0.69229
+    "combined": 0.69412,
+    "combined_carried_calibration": 0.69289
    },
    "300": {
-    "grand_mean": 0.69299,
-    "riot_shrunk": 0.69224,
+    "grand_mean": 0.69288,
+    "riot_shrunk": 0.69197,
     "metatft_raw": 0.69494,
-    "combined": 0.69228,
-    "combined_carried_calibration": 0.69176
+    "combined": 0.6921,
+    "combined_carried_calibration": 0.69158
    },
    "1000": {
     "grand_mean": 0.69275,
-    "riot_shrunk": 0.69068,
+    "riot_shrunk": 0.69098,
     "metatft_raw": 0.69494,
-    "combined": 0.69055,
-    "combined_carried_calibration": 0.69047
+    "combined": 0.69084,
+    "combined_carried_calibration": 0.69069
    }
   },
   "win": {
    "30": {
-    "grand_mean": 0.35899,
-    "riot_shrunk": 0.35936,
+    "grand_mean": 0.35692,
+    "riot_shrunk": 0.35935,
     "metatft_raw": 0.35019,
-    "combined": 0.35872,
-    "combined_carried_calibration": 0.34983
+    "combined": 0.36187,
+    "combined_carried_calibration": 0.34979
    },
    "100": {
-    "grand_mean": 0.35671,
-    "riot_shrunk": 0.35471,
+    "grand_mean": 0.35652,
+    "riot_shrunk": 0.35474,
     "metatft_raw": 0.35019,
-    "combined": 0.35327,
-    "combined_carried_calibration": 0.34977
+    "combined": 0.35204,
+    "combined_carried_calibration": 0.34976
    },
    "300": {
-    "grand_mean": 0.35614,
-    "riot_shrunk": 0.35167,
+    "grand_mean": 0.35612,
+    "riot_shrunk": 0.35225,
     "metatft_raw": 0.35019,
-    "combined": 0.35019,
-    "combined_carried_calibration": 0.34966
+    "combined": 0.35015,
+    "combined_carried_calibration": 0.34967
    },
    "1000": {
-    "grand_mean": 0.35594,
-    "riot_shrunk": 0.3499,
+    "grand_mean": 0.35591,
+    "riot_shrunk": 0.34993,
     "metatft_raw": 0.35019,
-    "combined": 0.34978,
-    "combined_carried_calibration": 0.34951
+    "combined": 0.34975,
+    "combined_carried_calibration": 0.34948
    }
   }
  }

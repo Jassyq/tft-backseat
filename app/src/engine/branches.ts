@@ -48,7 +48,7 @@ export type Branch = {
   why: Why
 }
 
-export type Prediction = { p: number; sources: string[]; fallbackLevel: string; n?: number; conflict?: string }
+export type Prediction = { p: number; sources: string[]; fallbackLevel: string; n?: number; conflict?: string; place?: number }
 /** Swappable: the trained model plugs in here later; until then the MetaTFT comp averages are used. */
 export type PredictFn = (comp: Comp, state: GameState) => Prediction
 
@@ -222,11 +222,15 @@ export function computeReach(c: Constants, state: GameState, comp: Comp, units: 
   return { ...base, value: p.value, goldFor, why }
 }
 
+/** How much of the comp's core item set the player has or can build, and what components are still needed. */
+export type ItemStatusFn = (comp: Comp, state: GameState) => { fit: number; missingComponents: string[] } | null
+
 export type BranchInput = {
   c: Constants
   stat: StaticData
   comps: Comp[]
   predict?: PredictFn
+  itemStatus?: ItemStatusFn
 }
 
 export function scoreBranches(input: BranchInput, state: GameState, top = 3): Branch[] {
@@ -243,7 +247,8 @@ export function scoreBranches(input: BranchInput, state: GameState, top = 3): Br
     const r = reach.value ?? 0
     const expected = r * pred.p + (1 - r) * floor
     const fit = pathFit(comp, state, cost)
-    const itemFit: number | null = null // no per-comp core-item data in the MetaTFT capture yet
+    const items = input.itemStatus?.(comp, state) ?? null
+    const itemFit = items ? items.fit : null
     const score = expected + WEIGHTS.pathFit * fit + (itemFit === null ? 0 : WEIGHTS.itemFit * itemFit)
     const next = boardForLevel(comp, state.level + 1).filter((id) => !held.has(id))
     const nowBoard = boardForLevel(comp, state.level).filter((id) => !held.has(id))
@@ -262,7 +267,7 @@ export function scoreBranches(input: BranchInput, state: GameState, top = 3): Br
       reach,
       missing: next,
       buyNext,
-      buildNext: [],
+      buildNext: items ? [...new Set(items.missingComponents)] : [],
       conflicts: pred.conflict ? [pred.conflict] : [],
       why: {
         summary:
@@ -278,6 +283,8 @@ export function scoreBranches(input: BranchInput, state: GameState, top = 3): Br
           copiesPerChampion: carryCopies(c, comp, units),
           comp_top4: comp.stats.top4,
           comp_win: comp.stats.win,
+          ...(pred.place !== undefined ? { expectedPlace: pred.place } : {}),
+          ...(itemFit !== null ? { itemFit } : {}),
         },
         n: pred.n,
         fallback: pred.fallbackLevel,
