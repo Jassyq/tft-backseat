@@ -61,7 +61,7 @@
   </div>
   <p class="dim">No login, no install, no server. It runs in your browser and nothing you type leaves your device. Built for patch 19.1b. DSC 190 final project.</p>
   <figure class="hero">
-    <img src="screenshots/plan.png" width="480" height="807" alt="The app mid-game: a status strip, the units entered, the next action 'Roll at level 8 for Vayne', and three ranked comps with Top 4 chances.">
+    <img src="screenshots/plan.png" width="480" height="896" alt="The app mid-game: a status strip, the units entered, the next action 'Roll at level 8 for Vayne', and three ranked comps with Top 4 chances.">
     <figcaption>A worked example from stage 4-2. Everything on screen comes from the numbers described below.</figcaption>
   </figure>
   <nav aria-label="Sections">
@@ -93,7 +93,7 @@
   <p>Item components are added with the <strong>+</strong> button or <kbd>c</kbd> for the palette.</p>
 
   <figure style="max-width: 380px">
-    <img src="screenshots/empty.png" width="480" height="748" loading="lazy" alt="The app at the start of a game, with nothing entered yet.">
+    <img src="screenshots/empty.png" width="480" height="837" loading="lazy" alt="The app at the start of a game, with nothing entered yet.">
     <figcaption>A fresh game. State is saved in your browser, and <em>New game</em> clears it.</figcaption>
   </figure>
 
@@ -114,11 +114,11 @@
 
   <div class="shots">
     <figure>
-      <img src="screenshots/why.png" width="480" height="972" loading="lazy" alt="The same plan with the reasoning panel open under the headline, showing the sources and numbers used.">
+      <img src="screenshots/why.png" width="480" height="1061" loading="lazy" alt="The same plan with the reasoning panel open under the headline, showing the sources and numbers used.">
       <figcaption>Click the headline to see why: the rule or odds used, the sources (<code>metatft:levelling</code>, <code>data/constants.json:shop_odds_pct</code>) and the key numbers.</figcaption>
     </figure>
     <figure>
-      <img src="screenshots/goal-first.png" width="480" height="807" loading="lazy" alt="The same board with the goal switched to 1st place, showing Win percentages instead of Top 4.">
+      <img src="screenshots/goal-first.png" width="480" height="896" loading="lazy" alt="The same board with the goal switched to 1st place, showing Win percentages instead of Top 4.">
       <figcaption>Switch the goal to 1st and the same board is scored on win chance instead.</figcaption>
     </figure>
   </div>
@@ -133,6 +133,17 @@
   <figure style="max-width: 380px">
     <img src="screenshots/augments.png" width="480" height="1108" loading="lazy" alt="Augment mode with three augments offered: All That Shimmers (tier S), Advanced Loan (tier B, plus 2.6 points to the best branch, flagged as lower tier but helping more), and Slayer Crown (tier B, trait fit for Slayer Viego).">
     <figcaption>Three augments at stage 2-1 with 8 gold. All That Shimmers leads on MetaTFT's tier; Advanced Loan's 24 gold adds 2.6 points to the best branch, which the app flags rather than hides.</figcaption>
+  </figure>
+
+  <h3>5. Follow a plan, pivots and checkpoints</h3>
+  <p>Press <strong>follow</strong> on a comp and the advice, the checkpoints and the pivot alerts are about that comp. Without a followed plan the app simply shows whichever comps rank best right now.</p>
+  <ul>
+    <li><strong>Checkpoints</strong> (under the headline) are the moments ahead on the followed comp's path: the next augment offer (read from the augment list: 2-1, 3-2, 4-2), its level-ups from MetaTFT's path with the XP gold to get there, and its rolling window with the gold projected for it. Carousels are not listed because there is no source for their rounds in the data.</li>
+    <li><strong>Pivot?</strong> appears when another comp scores clearly above your plan (3 points, a setting) on two updates in a row, where an update is a new round or a change to your units or components. Editing gold or HP does not count, and one lucky shop does not flip the plan. It says what to buy, keep and sell. <em>Switch</em> follows the new comp; <em>Not now</em> hides it until the lead disappears. The score includes a bonus for how much of the board you hold, so leaving a built board has to be worth it.</li>
+  </ul>
+  <figure style="max-width: 380px">
+    <img src="screenshots/pivot.png" width="480" height="1081" loading="lazy" alt="The app following Slayer Viego while the board is Vayne units, with a PIVOT? panel suggesting Trickshot Vayne and listing what to buy and keep.">
+    <figcaption>Following Slayer Viego with a Vayne board: after a second update, the app suggests switching and lists what to buy and keep.</figcaption>
   </figure>
 
   <h3>Worked example</h3>
@@ -207,6 +218,7 @@
     <li><strong>You enter everything by hand.</strong> It does not read the game, and it knows only what you tell it. Opponents' boards are not modelled.</li>
     <li><strong>The data are final boards.</strong> Carry stars and items on a final board are partly a result of surviving, so the model measures association with placement, not the effect of a decision. Final level is left out for the same reason.</li>
     <li><strong>Augment advice is thin.</strong> Riot's Set 19 data has no augments, so the order is MetaTFT's expert tier list, and the plan effect covers only gold and named free units. 15 augments on MetaTFT's list are missing from the set data, so they cannot be entered, and 3 "Blind Box" entries share a name on the list and get no tier.</li>
+    <li><strong>Pivot settings are not tuned.</strong> The 3-point margin and the two-update rule are engine settings; the scenarios that would tune them are not written yet.</li>
     <li><strong>Ten comps, one patch.</strong> Boards that match none of the ten (47%) are not used for comp numbers. The data are from 19.1b and the first days of the set, from Platinum to Diamond ladders, and will go stale at the next patch.</li>
     <li><strong>Some constants are unverified.</strong> Shop odds, pool sizes, XP and economy values were checked against several sources. The rounds per stage and which units must be unlocked are not confirmed for Set 19, so any output that depends on them is tagged unverified. Odds for unlockable carries assume a normal draw once unlocked.</li>
     <li><strong>Gold forecasts leave out win and streak gold</strong>, so they run conservative. Item fit is not scored yet.</li>

@@ -591,3 +591,22 @@ Question: the two sources disagree on comp top-4 rates; can they be combined? Fi
   "expert tier only ... no outcome sample (n)".
 - **Open:** recurring income (Royalties, Money Monsoon) could be added to projected gold; the 15 missing names
   need a source with ids; the Blind Box rows need the stage filter (not captured).
+
+### Pivot and checkpoints (Sat Dec 5, evening)
+- **Follow a plan.** A pivot is a departure from a commitment, so `GameState.plan` (a comp id) is set by the
+  player (`follow` on a branch card). Without it there is no pivot, and advice and checkpoints use the top branch.
+  Advice, checkpoints and pivots are about the followed comp even when it is not in the top three (it is pinned).
+- **Detector (`pivot.ts`):** another branch's score must exceed the plan's by `PIVOT_MARGIN` (0.03) on
+  `PIVOT_UPDATES` (2) consecutive updates. An update is a change of stage, units or components
+  (`boardSignature`); edits to gold or HP re-check the margin without adding to the count. A different challenger
+  restarts the count, losing the lead resets it, and "Not now" holds until the lead disappears. Using `score`
+  (which includes the path-fit bonus) puts the cost of leaving a built board into the comparison. Output: buy
+  (challenger's `buyNext`), keep (held units on its final board), sell (held units only on the old plan's final
+  board). The memory lives in the saved game state; `session.ts` runs the detector after every action.
+- **Both numbers are untuned.** The margin and update count are hyperparameters with no data behind them. The
+  golden scenarios that would tune them are still unwritten.
+- **Checkpoints (`checkpoints.ts`):** augment offers (stages read from the static augment list, slots already
+  taken skipped), level-ups from MetaTFT's path still ahead of the stage and level (XP gold to buy by then, free XP
+  counted), and the rolling window (reach numbers from the branch). No carousels: `constants.json` has no source.
+- **Open:** the 16.9-point margin in the demo shows how lopsided an empty followed plan looks; a "plan is dead"
+  state (carry copies contested, from `seenElsewhere`) is not wired into the pivot.
