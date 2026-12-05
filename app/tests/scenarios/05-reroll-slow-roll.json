@@ -1,0 +1,32 @@
+{
+  "id": "05-reroll-slow-roll",
+  "title": "Reroll comp with 72 gold: spend only what is above 50",
+  "status": "proposed",
+  "player_says": "Sett reroll at level 5 with a 2-star Sett: I keep 50 and roll the gold above it, every round.",
+  "basis": [
+    "rules.yaml:slow_roll_above_fifty",
+    "MetaTFT path: level 5 at 3-2"
+  ],
+  "follow": "Heartsteel Sett",
+  "state": {
+    "stage": "3-2",
+    "level": 5,
+    "gold": 72,
+    "hp": 85,
+    "streak": 1,
+    "units": [
+      "Kayn",
+      "Sett 2",
+      "Ezreal",
+      "Elise",
+      "K'Sante"
+    ]
+  },
+  "expect": {
+    "action": "roll",
+    "top_branch_in": [
+      "Heartsteel Sett"
+    ]
+  },
+  "known_gap": "A near tie that the data decides against the player: Slayer Viego scores 0.607 and Heartsteel Sett 0.602 (Sett has the higher reach, 80% against 68%, and full path fit, but a lower expected Top 4 when built). The action advice agrees once Sett is followed. Jason: if Sett should lead here, that is a weight call (pathFit weight 0.1), not a data one."
+}

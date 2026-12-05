@@ -1,0 +1,39 @@
+{
+  "id": "07-vayne-roll-at-eight",
+  "title": "4-2, level 8, 40 gold, 2 Vayne short of 2-star: roll",
+  "status": "proposed",
+  "player_says": "I am at my level, I have the board around the carry and 40 gold. I roll for Vayne here; this is the window.",
+  "basis": [
+    "rules.yaml:comp_levelling_overrides_generic",
+    "MetaTFT path: Trickshot Vayne rolls from 4-3",
+    "odds model"
+  ],
+  "state": {
+    "stage": "4-2",
+    "level": 8,
+    "xp": 12,
+    "gold": 40,
+    "hp": 60,
+    "streak": 2,
+    "units": [
+      "Gnar 2",
+      "Olaf",
+      "Braum",
+      "Draven 2",
+      "Vayne",
+      "Yorick",
+      "Zac 2"
+    ],
+    "components": [
+      "B.F. Sword",
+      "Recurve Bow"
+    ]
+  },
+  "expect": {
+    "action": "roll",
+    "top_branch_in": [
+      "Trickshot Vayne"
+    ],
+    "first_checkpoint": "augment"
+  }
+}

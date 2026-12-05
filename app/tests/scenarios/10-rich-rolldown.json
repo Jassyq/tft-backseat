@@ -1,0 +1,34 @@
+{
+  "id": "10-rich-rolldown",
+  "title": "6-1, level 9, 130 gold, healthy: spend it on the shop",
+  "status": "proposed",
+  "player_says": "A hundred and thirty gold at 9 with a healthy HP bar is a rolldown, not a bank.",
+  "basis": [
+    "rules.yaml:comp_levelling_overrides_generic",
+    "odds model"
+  ],
+  "follow": "Trickshot Vayne",
+  "state": {
+    "stage": "6-1",
+    "level": 9,
+    "xp": 0,
+    "gold": 130,
+    "hp": 55,
+    "streak": 0,
+    "units": [
+      "Vayne 2",
+      "Zac 2",
+      "Yorick 2",
+      "Twisted Fate 2",
+      "Pyke 2",
+      "Braum 2",
+      "Draven 2",
+      "Gnar 2",
+      "Olaf 2"
+    ]
+  },
+  "expect": {
+    "action": "roll"
+  },
+  "known_gap": "Same as 09: with the carry done, the engine has no model for what extra gold buys (upgrades, a level past the path), so it saves 130 gold. Saving this much at 6-1 looks wrong to the player."
+}

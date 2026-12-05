@@ -1,0 +1,27 @@
+{
+  "id": "12-pivot-one-update-only",
+  "title": "Only one update with the lead: no pivot yet",
+  "status": "proposed",
+  "player_says": "One round is not a trend. A single round where another comp looks better should not flip my plan.",
+  "basis": [
+    "PLAN 6.6: hysteresis so the plan does not flip-flop"
+  ],
+  "follow": "Slayer Viego",
+  "state": {
+    "stage": "4-2",
+    "level": 8,
+    "xp": 12,
+    "gold": 40,
+    "hp": 70,
+    "units": [
+      "Vayne 2",
+      "Draven 2",
+      "Gnar 2",
+      "Olaf",
+      "Braum"
+    ]
+  },
+  "expect": {
+    "pivot": "none"
+  }
+}

@@ -30,8 +30,8 @@ export const MIN_CELL_N = 30
 export const MIN_SHOWN_DELTA = 0.01
 
 /**
- * Pivot hysteresis. These are tunable engine parameters, not game facts, and are not tuned yet (the golden scenarios
- * that would tune them are not written): another branch must beat the followed plan's score by this much...
+ * Pivot hysteresis. These are tunable engine parameters, not game facts, and are not fitted to data (the golden
+ * scenarios in tests/scenarios only bracket the margin: 0.01 to 0.12 keeps all of them, see PLAN 8.2): another branch must beat the followed plan's score by this much...
  */
 export const PIVOT_MARGIN = 0.03
 /** ...on this many consecutive updates (updates that change the stage, units or components) before a pivot is suggested. */

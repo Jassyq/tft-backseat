@@ -1,0 +1,33 @@
+{
+  "id": "04-fast8-level-now",
+  "title": "Fast 8 comp, 4-2 at level 7 with 62 gold: level to 8",
+  "status": "proposed",
+  "player_says": "4-2 is my fast 8 spot and I have 62 gold, well over what it costs. I level now and roll at 8.",
+  "basis": [
+    "rules.yaml:fast8_push_threshold",
+    "MetaTFT path: level 8 at 4-2",
+    "constants.json shop odds (4-cost 10% at 7, 30% at 8)"
+  ],
+  "state": {
+    "stage": "4-2",
+    "level": 7,
+    "xp": 20,
+    "gold": 62,
+    "hp": 65,
+    "units": [
+      "Lucian",
+      "Nasus",
+      "Renata Glasc",
+      "Samira",
+      "Galio",
+      "K'Sante",
+      "Thresh"
+    ]
+  },
+  "expect": {
+    "action": "level",
+    "top_branch_in": [
+      "Classical Jhin"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "06-reroll-below-fifty",
+  "title": "Reroll comp with 34 gold: bank, do not roll",
+  "status": "proposed",
+  "player_says": "Same Sett board but with 34 gold. Reroll comps stay on the 50; I do not touch the shop until I am above it.",
+  "basis": [
+    "rules.yaml:slow_roll_above_fifty",
+    "rules.yaml:interest_stay_on_the_ten"
+  ],
+  "follow": "Heartsteel Sett",
+  "state": {
+    "stage": "3-2",
+    "level": 5,
+    "gold": 34,
+    "hp": 85,
+    "streak": 1,
+    "units": [
+      "Kayn",
+      "Sett 2",
+      "Ezreal",
+      "Elise",
+      "K'Sante"
+    ]
+  },
+  "expect": {
+    "action": "save",
+    "top_branch_in": [
+      "Heartsteel Sett"
+    ]
+  }
+}

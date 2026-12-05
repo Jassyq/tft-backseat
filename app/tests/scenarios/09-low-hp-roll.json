@@ -1,0 +1,34 @@
+{
+  "id": "09-low-hp-roll",
+  "title": "5-1, 22 HP on a four-loss streak: roll now",
+  "status": "proposed",
+  "player_says": "At 22 HP and losing, gold I do not live to use is worth nothing. I roll down at 8.",
+  "basis": [
+    "rules.yaml:low_hp_roll_earlier",
+    "rules.yaml:losses_nearly_out_roll_now"
+  ],
+  "follow": "Trickshot Vayne",
+  "low_hp_at": 30,
+  "state": {
+    "stage": "5-1",
+    "level": 8,
+    "xp": 10,
+    "gold": 55,
+    "hp": 22,
+    "streak": -4,
+    "units": [
+      "Vayne 2",
+      "Zac 2",
+      "Yorick",
+      "Twisted Fate",
+      "Pyke",
+      "Braum 2",
+      "Draven 2",
+      "Gnar 2"
+    ]
+  },
+  "expect": {
+    "action": "roll"
+  },
+  "known_gap": "With the carry at its target star there is no copy count to roll for, and the engine has no model for rolling to upgrade the rest of the board, so the low-HP rule cannot fire. The player rolls down anyway."
+}

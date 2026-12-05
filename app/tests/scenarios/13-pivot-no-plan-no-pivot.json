@@ -1,0 +1,34 @@
+{
+  "id": "13-pivot-no-plan-no-pivot",
+  "title": "Not following anything: there is nothing to pivot from",
+  "status": "proposed",
+  "player_says": "If I have not committed to a comp, the app should just show the best comps, not tell me to pivot.",
+  "basis": [
+    "pivot.ts: a pivot is measured against a followed plan"
+  ],
+  "history": [
+    {
+      "stage": "4-2"
+    }
+  ],
+  "state": {
+    "stage": "4-3",
+    "level": 8,
+    "xp": 12,
+    "gold": 40,
+    "hp": 70,
+    "units": [
+      "Vayne 2",
+      "Draven 2",
+      "Gnar 2",
+      "Olaf",
+      "Braum"
+    ]
+  },
+  "expect": {
+    "pivot": "none",
+    "top_branch_in": [
+      "Trickshot Vayne"
+    ]
+  }
+}

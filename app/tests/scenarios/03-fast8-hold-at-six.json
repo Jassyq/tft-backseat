@@ -1,0 +1,32 @@
+{
+  "id": "03-fast8-hold-at-six",
+  "title": "Fast 8 comp at level 6, 3-2, 52 gold: hold, do not roll at 6",
+  "status": "proposed",
+  "player_says": "I am on the Jhin fast 8. At 6 on 3-2 I do not roll; I bank for level 8 on 4-2.",
+  "basis": [
+    "rules.yaml:fast8_push_threshold",
+    "rules.yaml:fast8_short_of_threshold_hold",
+    "MetaTFT path: level 8 at 4-2"
+  ],
+  "state": {
+    "stage": "3-2",
+    "level": 6,
+    "xp": 10,
+    "gold": 52,
+    "hp": 80,
+    "units": [
+      "Katarina",
+      "Lucian",
+      "Nasus",
+      "Renata Glasc",
+      "Samira",
+      "Galio"
+    ]
+  },
+  "expect": {
+    "action": "save",
+    "top_branch_in": [
+      "Classical Jhin"
+    ]
+  }
+}

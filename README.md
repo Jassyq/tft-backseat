@@ -23,7 +23,7 @@ Riot Games, Inc.
   odds model.
 - **Plan, pivots, checkpoints.** Follow a comp and the app tracks it: the next augment offer, level-ups and
   rolling window on its path, and a pivot suggestion (what to buy, keep, sell) when another comp beats it by a
-  margin on two updates in a row. The margin is an untuned engine setting (`config.ts`).
+  margin on two updates in a row. The margin is an engine setting (`config.ts`) that the golden scenarios bracket (1 to 12 points) but do not fit.
 - **Augment advisor.** Ranks the augments you are offered by MetaTFT's expert tier list (an opinion with no
   sample size, since Riot's Set 19 match data has no augment field), breaks ties by what the augment's
   text does to your plan (gold and named free units, re-scored by the odds model), and lists everything
@@ -80,7 +80,7 @@ or committed.
 app/                  Vite + React + TypeScript app (base path /tft-backseat/app/)
   src/engine/         pure TypeScript engine: odds, comps, branch scoring, advisor, trained model
   src/ui/             React components and the tested pure logic behind them (logic.ts)
-  tests/              Vitest tests for engine and UI logic
+  tests/              Vitest tests for engine and UI logic; tests/scenarios = golden game states (REVIEW.md)
   scripts/screenshots.mjs   regenerates docs/screenshots with headless Chrome
 pipeline/             Python (uv): collect, features, comp labels, tables, reconciliation, model, export
   src/tft_pipeline/
@@ -116,7 +116,7 @@ decision. Nothing here has been tested against games played by following the adv
 
 ## Known gaps
 
-Augment advice has no outcome data behind it (expert tier plus gold and free-unit effects only), pivot margin is untuned, item fit is not scored, ten comps only, constants for rounds
+Augment advice has no outcome data behind it (expert tier plus gold and free-unit effects only), pivot margin is only bracketed by 19 draft scenarios, item fit is not scored, ten comps only, constants for rounds
 per stage and unlockable units are unverified for Set 19, and the written terms of the MetaTFT permission
 are still to be recorded in `docs/credits.md`. See the Limits section of the project page and `PLAN.md`.
 

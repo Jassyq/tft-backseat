@@ -1,0 +1,33 @@
+{
+  "id": "11-pivot-board-is-another-comp",
+  "title": "Following Slayer Viego but the board is Vayne for two rounds: pivot",
+  "status": "proposed",
+  "player_says": "I said Viego at 2-1, but two rounds in a row my board is all Vayne units and none of Viego's. I should switch and stop pretending.",
+  "basis": [
+    "PLAN 6.6: pivot after two consecutive updates",
+    "pivot.ts hysteresis"
+  ],
+  "follow": "Slayer Viego",
+  "history": [
+    {
+      "stage": "4-2"
+    }
+  ],
+  "state": {
+    "stage": "4-3",
+    "level": 8,
+    "xp": 12,
+    "gold": 40,
+    "hp": 70,
+    "units": [
+      "Vayne 2",
+      "Draven 2",
+      "Gnar 2",
+      "Olaf",
+      "Braum"
+    ]
+  },
+  "expect": {
+    "pivot": "Trickshot Vayne"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "08-push-nine-when-winning",
+  "title": "5-2, level 8, 85 gold on a four-win streak with a strong board: level to 9",
+  "status": "proposed",
+  "player_says": "I am winning, my board is complete and I have 85 gold. I push to 9 and look for the 5-costs.",
+  "basis": [
+    "rules.yaml:push_when_winning_with_spare_gold",
+    "rules.yaml:fast9_conditions",
+    "MetaTFT path: level 9 at 5-3"
+  ],
+  "follow": "Trickshot Vayne",
+  "state": {
+    "stage": "5-2",
+    "level": 8,
+    "xp": 30,
+    "gold": 85,
+    "hp": 72,
+    "streak": 4,
+    "units": [
+      "Vayne 2",
+      "Zac 2",
+      "Yorick 2",
+      "Twisted Fate 2",
+      "Pyke 2",
+      "Braum 2",
+      "Draven 2",
+      "Gnar 2"
+    ]
+  },
+  "expect": {
+    "action": "level"
+  },
+  "known_gap": "The engine follows MetaTFT's median level timing (level 9 at 5-3) and does not implement push_when_winning_with_spare_gold (an unverified guideline), so at 5-2 it saves. The player pushes a round early when winning with spare gold."
+}

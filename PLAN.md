@@ -403,6 +403,27 @@ weak; high and low HP; reroll and fast 8) with the recommendation Jason (as the 
 with. The engine must match these or the test explains the difference. Use them to tune 6.2
 weights.
 
+**Status (Dec 5): 19 scenarios drafted, all `"status": "proposed"`.** Each has `player_says` (the call in the
+player's words), `basis` (rule ids or data it rests on), a state, and `expect`. `tests/golden.test.ts` runs them
+and writes `tests/scenarios/REVIEW.md`, one row per scenario with the engine's answer next to the expectation.
+Jason approves or changes each one (flip `status` to `approved`, or edit `expect`); until then they are drafts, not
+ground truth.
+- 15 agree with the engine. 4 differ and are recorded as `known_gap` (the test fails if the engine starts to agree,
+  so the note cannot go stale): 05 (a 0.5-point ranking tie between Viego and Sett that the data decides against the
+  player), 08 (the player pushes a round before MetaTFT's median level time; `push_when_winning_with_spare_gold` is an
+  unverified guideline and is not implemented), 09 and 10 (with the carry at its target star the engine has no model
+  for what extra gold buys, so it saves at 22 HP and at 130 gold).
+- The scenarios found one engine bug, fixed in `advisor.ts`: with the carry done, the advice said "follow the path"
+  but never levelled, and ignored `reroll_three_star_hit_level_up`.
+- **Sensitivity** (`tests/sweep.test.ts`, run with `SWEEP=1`; moves one setting and counts scenarios that change):
+  `PIVOT_MARGIN` keeps all 19 scenarios from 0.01 to 0.12 (0 and 0.005 break the near-tie scenario 19, 0.2 breaks 11),
+  so 0.03 sits inside the range the scenarios allow, but they do not narrow it. `PIVOT_UPDATES`: 1 breaks 12 (one
+  round flips the plan) and 3 or more break 11, but both scenarios were built with exactly one extra round, so that
+  is by construction, not evidence. `WEIGHTS.pathFit`: 0 breaks 6 scenarios and 0.05 breaks 4, so the path-fit term is
+  needed (lower bound about 0.1); from 0.15 up only scenario 05 changes, in the player's favour, which is one
+  near-tie and not enough to move the weight. **No setting was changed.** With 19 drafts by one author and none
+  approved, the weights stay at their reasoned values until Jason has approved the scenarios.
+
 ### 8.3 Pipeline tests
 pytest for feature extraction and labeling on a few saved sample matches (anonymized fixtures
 committed; raw data stays gitignored).
@@ -603,8 +624,9 @@ Question: the two sources disagree on comp top-4 rates; can they be combined? Fi
   (which includes the path-fit bonus) puts the cost of leaving a built board into the comparison. Output: buy
   (challenger's `buyNext`), keep (held units on its final board), sell (held units only on the old plan's final
   board). The memory lives in the saved game state; `session.ts` runs the detector after every action.
-- **Both numbers are untuned.** The margin and update count are hyperparameters with no data behind them. The
-  golden scenarios that would tune them are still unwritten.
+- **Both numbers are only bracketed.** The margin and update count are hyperparameters with no outcome data behind
+  them. The golden scenarios (8.2) allow a margin from 0.01 to 0.12 and do not choose within it; 0.03 stays. The
+  update count of 2 is the simplest value that does not flip on one round, not a fitted one.
 - **Checkpoints (`checkpoints.ts`):** augment offers (stages read from the static augment list, slots already
   taken skipped), level-ups from MetaTFT's path still ahead of the stage and level (XP gold to buy by then, free XP
   counted), and the rolling window (reach numbers from the branch). No carousels: `constants.json` has no source.

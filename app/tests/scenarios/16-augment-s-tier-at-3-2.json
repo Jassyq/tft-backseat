@@ -1,0 +1,36 @@
+{
+  "id": "16-augment-s-tier-at-3-2",
+  "title": "3-2 offer: Rolling For Days leads Advanced Loan+",
+  "status": "proposed",
+  "player_says": "I would take the S-tier econ augment over a plain 33 gold.",
+  "basis": [
+    "data/metatft/augment_tiers.json"
+  ],
+  "state": {
+    "stage": "3-2",
+    "level": 6,
+    "gold": 30,
+    "hp": 80,
+    "augments": [
+      "Advanced Loan"
+    ],
+    "offered": [
+      "Rolling For Days",
+      "Advanced Loan+",
+      "Heartsteel Circlet"
+    ],
+    "units": [
+      "Gnar",
+      "Olaf",
+      "Braum",
+      "Draven",
+      "Taric",
+      "Annie"
+    ]
+  },
+  "expect": {
+    "first_augment_in": [
+      "Rolling For Days"
+    ]
+  }
+}

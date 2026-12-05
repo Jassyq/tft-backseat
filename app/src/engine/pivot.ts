@@ -96,7 +96,7 @@ export function pivotSuggestion(state: GameState, branches: Branch[], comps: Com
         planReach: from.reach.value ?? 0,
         challengerReach: to.reach.value ?? 0,
       },
-      fallback: 'margin and update count are engine parameters, not yet tuned on golden scenarios',
+      fallback: 'margin and update count are engine parameters: the golden scenarios allow margins from 0.01 to 0.12 but do not choose within it',
       unverified: true,
     },
   }

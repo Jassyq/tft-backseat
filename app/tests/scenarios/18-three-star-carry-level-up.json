@@ -1,0 +1,30 @@
+{
+  "id": "18-three-star-carry-level-up",
+  "title": "Reroll carry is 3-star: stop rolling and level",
+  "status": "proposed",
+  "player_says": "The Sett is 3-star. I stop rolling, level up and spend on the rest of the board.",
+  "basis": [
+    "rules.yaml:reroll_three_star_hit_level_up"
+  ],
+  "follow": "Heartsteel Sett",
+  "state": {
+    "stage": "3-6",
+    "level": 5,
+    "xp": 0,
+    "gold": 60,
+    "hp": 90,
+    "units": [
+      "Kayn",
+      "Sett 3",
+      "Ezreal",
+      "Elise",
+      "K'Sante"
+    ]
+  },
+  "expect": {
+    "action": "level",
+    "top_branch_in": [
+      "Heartsteel Sett"
+    ]
+  }
+}

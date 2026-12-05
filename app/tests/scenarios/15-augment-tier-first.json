@@ -1,0 +1,28 @@
+{
+  "id": "15-augment-tier-first",
+  "title": "2-1 offer: the S-tier augment leads, a Slayer crown does not",
+  "status": "proposed",
+  "player_says": "Of Advanced Loan, Slayer Crown and All That Shimmers at 2-1 with no board yet, I take All That Shimmers.",
+  "basis": [
+    "data/metatft/augment_tiers.json (expert tier S)"
+  ],
+  "state": {
+    "stage": "2-1",
+    "level": 4,
+    "gold": 8,
+    "hp": 100,
+    "offered": [
+      "All That Shimmers",
+      "Advanced Loan",
+      "Slayer Crown"
+    ]
+  },
+  "expect": {
+    "first_augment_in": [
+      "All That Shimmers"
+    ],
+    "first_augment_not": [
+      "Slayer Crown"
+    ]
+  }
+}

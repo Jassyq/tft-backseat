@@ -1,0 +1,33 @@
+{
+  "id": "19-pivot-near-tie-no-pivot",
+  "title": "Following Heartsteel Sett while Viego is a hair ahead for two rounds: no pivot",
+  "status": "proposed",
+  "player_says": "Half a point of difference is noise. I am not switching comps because another one is 0.5 points ahead; I stay on Sett.",
+  "basis": [
+    "PLAN 6.6: pivot only when the lead is a margin, not a tie",
+    "the model's own error on Top 4 is far larger than half a point (data/processed/backtest.json)"
+  ],
+  "follow": "Heartsteel Sett",
+  "history": [
+    {
+      "stage": "3-1"
+    }
+  ],
+  "state": {
+    "stage": "3-2",
+    "level": 5,
+    "gold": 72,
+    "hp": 85,
+    "streak": 1,
+    "units": [
+      "Kayn",
+      "Sett 2",
+      "Ezreal",
+      "Elise",
+      "K'Sante"
+    ]
+  },
+  "expect": {
+    "pivot": "none"
+  }
+}

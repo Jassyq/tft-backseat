@@ -1,0 +1,32 @@
+{
+  "id": "14-pivot-keep-the-plan-it-fits",
+  "title": "Following Trickshot Vayne with a Vayne board over two rounds: no pivot",
+  "status": "proposed",
+  "player_says": "My plan matches my board. No reason for the app to talk me out of it.",
+  "basis": [
+    "PLAN 6.6"
+  ],
+  "follow": "Trickshot Vayne",
+  "history": [
+    {
+      "stage": "4-2"
+    }
+  ],
+  "state": {
+    "stage": "4-3",
+    "level": 8,
+    "xp": 12,
+    "gold": 40,
+    "hp": 70,
+    "units": [
+      "Vayne 2",
+      "Draven 2",
+      "Gnar 2",
+      "Olaf",
+      "Braum"
+    ]
+  },
+  "expect": {
+    "pivot": "none"
+  }
+}
