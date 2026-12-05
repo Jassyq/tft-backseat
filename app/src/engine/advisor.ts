@@ -83,8 +83,20 @@ export function advise(input: AdvisorInput, state: GameState, branch: Branch, op
   }
 
   if (reach.copiesNeeded === 0) {
-    headline = `${comp.carryName} is already at ${reach.targetStar}-star. Save gold and follow the path.`
     reasons.push({ text: `You hold ${reach.copiesHeld} copies, enough for ${reach.targetStar}-star.` })
+    const canLevel = levelCost !== null && state.gold >= levelCost
+    if (comp.plan === 'reroll' && reach.targetStar === 3 && canLevel) {
+      // The reroll is done: stop rolling and put the gold into levels (rule reroll_three_star_hit_level_up).
+      action = 'level'
+      headline = `${comp.carryName} is 3-star. Stop rolling and level to ${state.level + 1}.`
+      reasons.push({ text: why('reroll_three_star_hit_level_up'), ruleId: 'reroll_three_star_hit_level_up' })
+    } else if (atOrPastNext && canLevel) {
+      action = 'level'
+      headline = `${comp.carryName} is already at ${reach.targetStar}-star. Level to ${state.level + 1}: path says level ${state.level + 1} at ${nextLevelAt}.`
+      reasons.push({ text: `MetaTFT median for ${comp.name}: level ${state.level + 1} at ${nextLevelAt}; it costs ${levelCost} gold.` })
+    } else {
+      headline = `${comp.carryName} is already at ${reach.targetStar}-star. Save gold and follow the path.`
+    }
   } else if (comp.plan === 'reroll' && atRollLevel) {
     // Reroll: stay at the level, spend only the gold above the interest cap.
     const keep = c.economy.interest.max * 10

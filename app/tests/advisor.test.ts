@@ -65,6 +65,22 @@ describe('level, roll or save', () => {
     expect(a.action).toBe('save')
     expect(a.headline).toMatch(/already at 2-star/)
   })
+  it('levels, citing the reroll rule, once a reroll carry is 3-star and the level is affordable', () => {
+    const st = { ...base, stage: '3-6', level: 5, gold: 60, units: [{ id: id('Sett'), star: 3 as const, items: [] }] }
+    const a = adviseFor(st, 'Heartsteel Sett')
+    expect(a.action).toBe('level')
+    expect(a.reasons.some((r) => r.ruleId === 'reroll_three_star_hit_level_up')).toBe(true)
+  })
+  it('keeps saving a 3-star reroll carry when the level is not affordable', () => {
+    const st = { ...base, stage: '3-6', level: 5, gold: 2, units: [{ id: id('Sett'), star: 3 as const, items: [] }] }
+    expect(adviseFor(st, 'Heartsteel Sett').action).toBe('save')
+  })
+  it('follows the path to the next level even when the carry is done (no more copies to find)', () => {
+    // Jhin is 2-star at level 7; the MetaTFT path says level 8 at 4-2 and 100 gold pays for it.
+    const a = adviseFor({ ...base, gold: 100, units: [{ id: id('Jhin'), star: 2, items: [] }] }, 'Classical Jhin')
+    expect(a.action).toBe('level')
+    expect(a.headline).toMatch(/path says level 8 at 4-2/)
+  })
   it('slow rolls only the gold above 50 for a reroll comp at its level', () => {
     const st = { ...base, stage: '3-2', level: 5, gold: 80 }
     const a = adviseFor(st, 'Heartsteel Sett')
