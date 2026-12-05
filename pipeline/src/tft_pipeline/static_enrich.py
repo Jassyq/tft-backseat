@@ -123,6 +123,46 @@ def parse_trait_page(page: str) -> dict[str, Any]:
     return {"desc": " ".join(desc), "effects": effects}
 
 
+_STAGE = re.compile(r"\d-\d")
+_AUG_TAGS = {"Econ", "Item", "Trait", "Emblem", "Combat"}
+
+
+def parse_augment_page(page: str) -> dict[str, Any]:
+    """Description text from a TFT Flow augment page (used when Data Dragon lacks the augment)."""
+    lines = _text_lines(page)
+    i = lines.index("Return to Set 19 Augments")
+    stops = ("Result:", "Other Versions", "Recommended Comps", "Leave a Reply")
+    j = min(lines.index(s, i) for s in stops if s in lines[i:])
+    seg = lines[i + 1 : j]
+    k = 0
+    while k < len(seg) and (seg[k] == seg[0] or seg[k] == "Offered on:" or _STAGE.fullmatch(seg[k]) or seg[k] in _AUG_TAGS):
+        k += 1
+    return {"desc": " ".join(seg[k:])}
+
+
+_TIERS = {"Silver", "Gold", "Prismatic"}
+
+
+def second_source_tiers(lines: list[str], names: list[str]) -> dict[str, list[str]]:
+    """From the tftactics.gg augment page text: tiers listed right after each augment name.
+    Names containing '/' are rendered on two lines there, so they are matched as two lines."""
+    found: dict[str, list[str]] = {}
+    for name in names:
+        parts = name.split("/")
+        hits = []
+        for k in range(len(lines) - len(parts)):
+            if lines[k : k + len(parts)] == parts and lines[k + len(parts)] in _TIERS:
+                hits.append(lines[k + len(parts)])
+        if hits:
+            found[name] = hits
+    return found
+
+
+# Pyramid Scheme hands opponents a weaker copy of itself ("Level 2".."Level 8"); these are never
+# offered in an augment choice (TFT Flow page text: "give them a weaker copy of this augment").
+_NOT_OFFERABLE = re.compile(r"Pyramid Scheme, Level \d+")
+
+
 # ------------------------------------------------------------- Riot cross-check
 
 
@@ -342,20 +382,39 @@ def build(
     augments: list[dict[str, Any]] = []
     no_dd: list[str] = []
     used: dict[str, int] = defaultdict(int)
+    aug_pages = flow.get("augment_pages", {})
+    second = second_source_tiers(flow["tftactics_lines"], [e["name"] for e in flow["augments"]]) if flow.get("tftactics_lines") else {}
+    tier_cmp = {"agree": 0, "disagree": 0, "not_listed": 0}
     for e in flow["augments"]:
         cands = da_by_name.get(e["name"], [])
         pick = cands[used[e["name"]]] if used[e["name"]] < len(cands) else None
         used[e["name"]] += 1
+        tier = e["facets"]["category"][0]
+        desc, desc_source = (pick.get("description"), "data_dragon") if pick else (None, None)
         if not pick:
             no_dd.append(e["name"])
+            slug = e["id"].rsplit("/", 1)[1]
+            if slug in aug_pages:
+                desc, desc_source = parse_augment_page(aug_pages[slug])["desc"], "tft_flow"
+        st = second.get(e["name"])
+        if st is None:
+            tier_cmp["not_listed"] += 1
+        elif tier in st:
+            tier_cmp["agree"] += 1
+        else:
+            tier_cmp["disagree"] += 1
+            problems.append(f"augment {e['name']}: tier {tier} vs tftactics {st}")
         augments.append(
             {
                 "id": pick["id"] if pick else None,
                 "name": e["name"],
-                "tier": e["facets"]["category"][0].lower(),
+                "tier": tier.lower(),
+                "tier_confirmed_by_second_source": st is not None and tier in st,
                 "stages": e["facets"]["stage"],
-                "tags": [t.lower() for t in e["facets"]["tag"]],
-                "desc": pick.get("description") if pick else None,
+                "tags": [x.lower() for x in e["facets"]["tag"]],
+                "desc": desc,
+                "desc_source": desc_source,
+                "offerable": not _NOT_OFFERABLE.fullmatch(e["name"]),
                 "icon": _dd_icon(version, pick["image"]) if pick else None,
             }
         )
@@ -364,15 +423,12 @@ def build(
         "tft_flow": len(flow["augments"]),
         "data_dragon": len(dd["augments"]["data"]),
         "tft_flow_without_data_dragon_id": no_dd,
-        "by_tier": {t: sum(1 for a in augments if a["tier"] == t) for t in ("silver", "gold", "prismatic")},
+        "without_description": [a["name"] for a in augments if not a["desc"]],
+        "not_offerable": [a["name"] for a in augments if not a["offerable"]],
+        "by_tier": {k: sum(1 for a in augments if a["tier"] == k) for k in ("silver", "gold", "prismatic")},
     }
-
-    report["checks"]["augment_tiers_vs_tftactics_gg"] = {
-        "method": "one-off comparison of tier by augment name on 2026-12-04; not part of this script",
-        "names_compared": 337,
-        "conflicts": 0,
-        "names_not_covered_by_tftactics": 17,
-    }
+    report["checks"]["augment_tiers_tft_flow_vs_tftactics_gg"] = tier_cmp
+    report["checks"]["augment_tiers_not_listed_on_tftactics"] = [a["name"] for a in augments if not a["tier_confirmed_by_second_source"]]
 
     # --- Riot id coverage
     if seen:
@@ -410,8 +466,9 @@ def build(
                 "(shown on TFT Flow after 'Quest completed/obtained').",
                 "unique traits: breakpoints [1] is inferred from Riot (tier_total 1, min units 1).",
                 "True Damage has A-side and B-side effects; effects[] lists both.",
-                "augment tiers come from TFT Flow; 337 names cross-checked against tftactics.gg "
-                "with 0 conflicts (see set19_validation.json); 17 names not covered there.",
+                "augment tiers come from TFT Flow; each augment carries tier_confirmed_by_second_source "
+                "(tftactics.gg). Augments Data Dragon lacks (it is an older build) take their text from TFT Flow.",
+                "offerable false: Pyramid Scheme levels 2-8 are copies handed to opponents, not shop choices.",
                 "see set19_validation.json for every cross-check and any remaining problems",
             ],
         },
@@ -444,6 +501,7 @@ def fetch_flow(cache: Path, client: httpx.Client, sleep=time.sleep) -> dict[str,
     flow["trait_pages"] = {
         e["id"].rsplit("/", 1)[1]: get(e["id"]) for e in flow["traits"]
     }
+    flow["_get"] = get
     return flow
 
 
@@ -458,6 +516,17 @@ def main(argv: list[str] | None = None) -> int:
     with httpx.Client(timeout=60, follow_redirects=True, headers=headers) as client:
         champ, trait, item, aug = fetch_ddragon(client)
         flow = fetch_flow(RAW_CACHE, client)
+        get = flow.pop("_get")
+        dd_aug_names = {a["name"] for a in aug["data"].values()}
+        flow["augment_pages"] = {
+            e["id"].rsplit("/", 1)[1]: get(e["id"]) for e in flow["augments"] if e["name"] not in dd_aug_names
+        }
+        tga = RAW_CACHE / "tftactics_augments.html"
+        if not tga.exists():
+            r = client.get("https://tftactics.gg/db/augments")
+            r.raise_for_status()
+            tga.write_text(r.text)
+        flow["tftactics_lines"] = _text_lines(tga.read_text(errors="ignore"))
         cd = None
         if args.cdragon_input:
             cd = json.loads(args.cdragon_input.read_text())

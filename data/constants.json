@@ -3,13 +3,26 @@
   "set": 19,
   "patch": "19.1b",
   "collected": "2026-12-04",
-  "note": "No Riot primary source was reachable (official 19.1 notes URL 404s; Community Dragon has no Set 19). Values come from third-party tables that cite the live game. 'verified' means >=2 independent sources agree, NOT that Riot published it. Check in-game before trusting anything marked false."
+  "note": "No Riot primary source for Set 19 was reachable (official 19.1 notes URL 404s; Community Dragon has no Set 19). Values come from third-party tables that cite the live game, plus Riot's own older patch notes where a rule has not changed. 'verified' means at least 3 independent sources agree (or 2 plus Riot's own notes) and none credible disagrees; see each 'basis'. Re-verified 2026-12-04.",
+  "unchanged_in_19_1": {
+   "claim": "The 19.1 notes list no shop-odds, streak, interest or income change; only level 8 XP (56 to 60).",
+   "sources": [
+    "https://riftdaily.com/tft-patch-19-1/",
+    "https://esports.gg/news/teamfight-tactics/teamfight-tactics-set-19-patch-notes-now-live-tft-patch-19-1-details/"
+   ],
+   "note": "esports.gg's patch summary mentions no shop or economy change; Rift Daily lists only the level 8 XP change."
+  }
  },
  "shop_odds_pct": {
   "slots_per_shop": {
    "value": 5,
-   "source": "https://tftanalytics.com/en/tools/roll-odds",
-   "verified": false
+   "source": [
+    "https://lum.gg/tft/guides/beginner-guide",
+    "https://tftschool.com/guide",
+    "https://tftanalytics.com/en/tools/roll-odds"
+   ],
+   "verified": true,
+   "basis": "LUM.GG, TFT School and TFT Analytics: each round (and each reroll) shows 5 champions"
   },
   "by_level": {
    "1": {
@@ -24,6 +37,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -39,6 +54,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -54,6 +71,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -69,6 +88,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -84,6 +105,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -99,6 +122,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -110,12 +135,15 @@
      10,
      1
     ],
-    "verified": false,
+    "verified": true,
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
-     "https://tftanalytics.com/en/tools/roll-odds"
-    ]
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
+     "https://tftflow.com/tables/set18/shop-odds-pool-size-xp-table"
+    ],
+    "basis": "4 Set 19 sites agree (TFT Flow, TFT Academy, TFTips, Esports Tales) and TFT Flow's Set 18 table has the same row; 19.1 notes list no shop-odds change."
    },
    "8": {
     "cost_1_to_5": [
@@ -129,6 +157,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -144,6 +174,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -159,6 +191,8 @@
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
      "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
      "https://tftanalytics.com/en/tools/roll-odds"
     ]
    },
@@ -173,13 +207,16 @@
     "verified": true,
     "source": [
      "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
-     "https://tftacademy.com/tools/tables/shop-odds"
+     "https://tftacademy.com/tools/tables/shop-odds",
+     "https://tftips.app/en/tables/shop-odds",
+     "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances"
     ]
    }
   },
   "conflicts": [
    {
     "level": 7,
+    "resolved": true,
     "used": [
      16,
      30,
@@ -187,21 +224,23 @@
      10,
      1
     ],
-    "alternative": [
-     19,
-     30,
-     40,
-     10,
-     1
-    ],
-    "used_by": [
-     "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
-     "https://tftacademy.com/tools/tables/shop-odds"
-    ],
-    "alternative_by": [
-     "https://tftanalytics.com/en/tools/roll-odds"
-    ],
-    "note": "tftflow and tftacademy say 16/30/43/10/1; tftanalytics says 19/30/40/10/1 (the older standard). Verify in game."
+    "outvoted": {
+     "values": [
+      19,
+      30,
+      40,
+      10,
+      1
+     ],
+     "by": [
+      "https://tftanalytics.com/en/tools/roll-odds"
+     ],
+     "why_ignored": "single dissenting site, matches no Set 18/19 table; likely stale"
+    },
+    "also_ignored": {
+     "source": "https://tftactics.gg/db/rolling",
+     "why": "page is labelled Set 14 (7: 19/30/35/10/1)"
+    }
    }
   ],
   "level_11": {
@@ -238,6 +277,7 @@
   "source": [
    "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
    "https://tftanalytics.com/en/tools/roll-odds",
+   "https://www.esportstales.com/teamfighttactics/champion-pool-size-and-draw-chances",
    "https://riftdaily.com/tft-patch-19-1/"
   ],
   "note": "Champion counts per cost match data/static/set19.json (94 total). 7-cost units are treated as Legendary with 9 copies (riftdaily summary of the 19.1 notes). Unlockable units share the same pool."
@@ -259,35 +299,54 @@
    5,
    6,
    7,
-   8
+   8,
+   9,
+   10
   ],
-  "unverified_levels": {
-   "9": "68 per both sources, but both look copied from one table",
-   "10": "same"
-  },
-  "level_8_note": "19.1 notes: level 7 to 8 costs 60 XP, four more than the previous set.",
+  "unverified_levels": {},
+  "level_8_note": "19.1 notes: level 7 to 8 costs 60 XP, four more than Set 18's 56 (Set 18 lowered it for Wisps); TFT Flow's Set 18 table shows 56.",
   "buy_xp": {
    "gold": 4,
    "xp": 4,
-   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Experience",
-   "verified": false
+   "source": [
+    "https://lum.gg/tft/guides/beginner-guide",
+    "https://tftschool.com/guide",
+    "https://tftsense.gg/study-hall/tft-fundamentals/",
+    "https://noxutft.com/tft-shop-odds",
+    "https://wiki.leagueoflegends.com/en-us/TFT:Experience"
+   ],
+   "verified": true,
+   "basis": "5 sources agree: 4 gold buys 4 XP"
   },
   "free_xp_per_round": {
    "value": 2,
-   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Experience",
-   "verified": false
+   "source": [
+    "https://tftschool.com/guide",
+    "https://noxutft.com/tft-shop-odds",
+    "https://wiki.leagueoflegends.com/en-us/TFT:Experience"
+   ],
+   "verified": true,
+   "basis": "3 sources agree: 2 XP free each round"
   },
   "source": [
    "https://wiki.leagueoflegends.com/en-us/TFT:Experience",
    "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+   "https://tftflow.com/tables/set18/shop-odds-pool-size-xp-table",
    "https://riftdaily.com/tft-patch-19-1/"
-  ]
+  ],
+  "level_9_10_basis": "68 and 68 appear in TFT Flow's Set 18 table and Set 19 table and the LoL wiki; the 19.1 notes (via Rift Daily) change only level 8 (56 -> 60), so 9 and 10 carry over unchanged. Level 11: shop odds exist but no source lists an XP cost, so it is not modelled."
  },
  "economy": {
   "reroll_cost": {
    "value": 2,
-   "source": "https://tftanalytics.com/en/tools/roll-odds",
-   "verified": false
+   "source": [
+    "https://lum.gg/tft/guides/beginner-guide",
+    "https://tftschool.com/guide",
+    "https://tftsense.gg/study-hall/tft-fundamentals/",
+    "https://noxutft.com/tft-shop-odds"
+   ],
+   "verified": true,
+   "basis": "4 guides agree: 2 gold per reroll"
   },
   "base_income": {
    "value": 5,
@@ -297,15 +356,27 @@
     "1-4": 3,
     "2-1": 4
    },
-   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
-   "verified": false
+   "source": [
+    "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
+    "https://tft.ninja/guides/game-mechanics/economy",
+    "https://lum.gg/tft/guides/economy",
+    "https://spacex.tapin.gg/blogs/tft-economy-guide-2026"
+   ],
+   "verified": true,
+   "basis": "wiki, TFT Ninja, LUM.GG and Tapin (Sept 2026, Set 18) give 2/2/3/4 on 1-2/1-3/1-4/2-1 then 5; no 19.1 economy change in the notes"
   },
   "interest": {
    "gold_per_10_held": 1,
    "max": 5,
-   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
-   "verified": false,
-   "note": "Computed before passive income. Some augments change the cap."
+   "source": [
+    "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
+    "https://tft.ninja/guides/game-mechanics/economy",
+    "https://lum.gg/tft/guides/economy",
+    "https://spacex.tapin.gg/blogs/tft-economy-guide-2026"
+   ],
+   "verified": true,
+   "note": "Computed before passive income. Some augments change the cap.",
+   "basis": "1 gold per 10 held, max 5 (at 50): same four sources"
   },
   "streak_gold": {
    "win_or_loss_streak": {
@@ -313,14 +384,25 @@
     "5": 2,
     "6+": 3
    },
-   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
-   "verified": false,
-   "note": "Wiki page is stale (patch history stops at V10) so treat as unverified until checked in game."
+   "source": [
+    "https://teamfighttactics.leagueoflegends.com/en-au/news/game-updates/teamfight-tactics-patch-14-1-notes/",
+    "https://spacex.tapin.gg/blogs/tft-economy-guide-2026",
+    "https://tft.ninja/guides/game-mechanics/economy",
+    "https://wiki.leagueoflegends.com/en-us/TFT:Gold"
+   ],
+   "verified": true,
+   "note": "Applies to win and loss streaks alike.",
+   "basis": "Riot patch 14.1 notes set 1g at 3-4, 2g at 5, 3g at 6 wins or losses; Tapin (Sept 2026) and TFT Ninja still list the same table. A search summary claimed patch 14.8 changed it, but the official 14.8 notes contain no streak-gold text, so that claim was discarded."
   },
   "win_bonus_gold": {
    "value": 1,
-   "source": "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
-   "verified": false
+   "source": [
+    "https://wiki.leagueoflegends.com/en-us/TFT:Gold",
+    "https://tft.ninja/guides/game-mechanics/economy",
+    "https://spacex.tapin.gg/blogs/tft-economy-guide-2026"
+   ],
+   "verified": true,
+   "basis": "+1 gold for winning a PvP round, stacks with streak gold"
   }
  },
  "mechanics": {
@@ -332,7 +414,8 @@
     "After unlocking it appears in the rightmost shop slot on your next roll.",
     "If you ignore an unlocked unit its appearance weight drops to a floor of 20% of normal.",
     "For 4 and 5-cost unlockables, the weight drops after you own 3 copies when few players have unlocked it."
-   ]
+   ],
+   "note": "single detailed source (Rift Daily summary of the 19.1 notes); esports.gg confirms only that the unlock mechanic returns. The engine does not use these numbers."
   }
  }
 }

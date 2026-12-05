@@ -123,3 +123,22 @@ def test_build_flags_ids_seen_on_riot_boards_but_missing():
     dd, flow = _fixture()
     _, rep = build(dd, flow, None, None, {"units": {"DA_Zed19", "DA_Ghost19"}, "items": set()})
     assert any("DA_Ghost19" in p for p in rep["problems"])
+
+
+def test_second_source_tiers_handles_slash_names():
+    from tft_pipeline.static_enrich import second_source_tiers
+
+    lines = ["x", "3", "4 Time", "Silver", "Rich", "Gold", "Rich", "Prismatic"]
+    got = second_source_tiers(lines, ["3/4 Time", "Rich", "Missing"])
+    assert got == {"3/4 Time": ["Silver"], "Rich": ["Gold", "Prismatic"]}
+
+
+def test_parse_augment_page_description():
+    from tft_pipeline.static_enrich import parse_augment_page
+
+    p = (
+        "<div>Return to Set 19 Augments</div><div>Crit Rune</div><div>Crit Rune</div><div>Offered on:</div>"
+        "<div>2-1</div><div>3-2</div><div>Econ</div><div>Gain 8 gold.</div><div>Your team gains 1% crit.</div>"
+        "<div>Other Versions</div>"
+    )
+    assert parse_augment_page(p)["desc"] == "Gain 8 gold. Your team gains 1% crit."

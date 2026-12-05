@@ -46,18 +46,48 @@
     "Pyramid Scheme, Level 7",
     "Pyramid Scheme, Level 8"
    ],
+   "without_description": [],
+   "not_offerable": [
+    "Pyramid Scheme, Level 2",
+    "Pyramid Scheme, Level 3",
+    "Pyramid Scheme, Level 4",
+    "Pyramid Scheme, Level 5",
+    "Pyramid Scheme, Level 6",
+    "Pyramid Scheme, Level 7",
+    "Pyramid Scheme, Level 8"
+   ],
    "by_tier": {
     "silver": 96,
     "gold": 142,
     "prismatic": 119
    }
   },
-  "augment_tiers_vs_tftactics_gg": {
-   "method": "one-off comparison of tier by augment name on 2026-12-04; not part of this script",
-   "names_compared": 337,
-   "conflicts": 0,
-   "names_not_covered_by_tftactics": 17
+  "augment_tiers_tft_flow_vs_tftactics_gg": {
+   "agree": 338,
+   "disagree": 0,
+   "not_listed": 19
   },
+  "augment_tiers_not_listed_on_tftactics": [
+   "Bundle o' Shrooms II",
+   "Gain 28 Gold",
+   "Jeweled Lotus",
+   "Pandora's Items II++",
+   "K/DA Circlet",
+   "K/DA Crown",
+   "K/DA Prismatic Tour",
+   "K/DA Prismatic Tour+",
+   "Management Track+",
+   "Pyramid Scheme",
+   "3/4 Time",
+   "4/4 Time",
+   "Pyramid Scheme, Level 2",
+   "Pyramid Scheme, Level 3",
+   "Pyramid Scheme, Level 4",
+   "Pyramid Scheme, Level 5",
+   "Pyramid Scheme, Level 6",
+   "Pyramid Scheme, Level 7",
+   "Pyramid Scheme, Level 8"
+  ],
   "riot_ids_missing_from_snapshot": {
    "units": [],
    "items": [],

@@ -496,5 +496,20 @@ model. **Never cut:** explanations with sources, odds model, deployed app, Pages
       non-emblem recipes match an independent Community Dragon source, and every unit, item and
       trait id seen on Riot boards exists in the snapshot. Remaining soft spots: 12 augments and 3
       non-combat items have no Data Dragon id (names and tiers only), Mystical Instrument has no
-      Riot data, and augment tiers rest on TFT Flow (337 names also match tftactics.gg).
+      Riot data (it cannot be fielded), 3 combat-irrelevant items have no id, and 12 augments
+      Data Dragon lacks take their text from TFT Flow (7 of them, Pyramid Scheme levels 2-8,
+      are copies handed to opponents and flagged `offerable: false`). Augment tiers: 338 names
+      match tftactics.gg, 0 conflict, 19 are not listed there (flagged per augment).
       Re-run `uv run tft-static` when Community Dragon publishes Set 19.
+
+### Soft spots re-verified (Fri Dec 4, evening)
+
+- Level 7 shop odds are **16/30/43/10/1**: four Set 19 sites and TFT Flow's Set 18 table agree;
+  the lone 19/30/40/10/1 (TFT Analytics) and tftactics.gg's 19/30/35/10/1 (labelled Set 14) were outvoted.
+- XP: level 8 is 60 (19.1 notes: +4 over Set 18's 56); levels 9 and 10 stay 68 (unchanged in the notes,
+  same in Set 18's table and the wiki). Level 11 has shop odds but no XP source, so it is not modelled.
+- Economy (income 2/2/3/4 then 5, interest 1 per 10 up to 5, streak 1/2/3 at 3-4/5/6+, win +1, reroll 2,
+  buy XP 4 for 4, free 2 XP, 5-slot shop) is confirmed by several independent guides, and the streak table
+  by Riot's own patch 14.1 notes. The 19.1 notes list no change to any of it.
+- Still unverified: the unlockable-unit shop weighting (single detailed source; the engine does not use it).
+

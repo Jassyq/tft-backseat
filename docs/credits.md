@@ -29,4 +29,5 @@ data. If TFT Flow asks for removal or attribution changes, regenerate from anoth
 ## Set 19 constants (data/constants.json)
 Shop odds, pool sizes and XP costs were cross-checked on 2026-12-04 against TFT Flow, TFT
 Academy, TFT Analytics and the League of Legends Wiki; patch 19.1 changes via Rift Daily.
-Each value lists its sources and a `verified` flag.
+Re-verified later the same day with more guides (TFTips, Esports Tales, LUM.GG, TFT Ninja, TFT School, TFT Sense,
+Noxu, Tapin) and Riot's patch 14.1 notes. Each value lists its sources, a `verified` flag and the basis for it.

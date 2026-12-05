@@ -18,7 +18,8 @@
    "breakpoints = normal tiers; prismatic_breakpoints = quest-gated Prismatic tiers (shown on TFT Flow after 'Quest completed/obtained').",
    "unique traits: breakpoints [1] is inferred from Riot (tier_total 1, min units 1).",
    "True Damage has A-side and B-side effects; effects[] lists both.",
-   "augment tiers come from TFT Flow; 337 names cross-checked against tftactics.gg with 0 conflicts (see set19_validation.json); 17 names not covered there.",
+   "augment tiers come from TFT Flow; each augment carries tier_confirmed_by_second_source (tftactics.gg). Augments Data Dragon lacks (it is an older build) take their text from TFT Flow.",
+   "offerable false: Pyramid Scheme levels 2-8 are copies handed to opponents, not shop choices.",
    "see set19_validation.json for every cross-check and any remaining problems"
   ]
  },
@@ -1171,7 +1172,7 @@
     "DA_MissFortune19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 278,
+   "riot_n": 409,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_MissFortune19_UniqueTrait.png"
   },
   {
@@ -1212,7 +1213,7 @@
     "DA_Zoe19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2863,
+   "riot_n": 4130,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Arcanist19.png"
   },
   {
@@ -1254,7 +1255,7 @@
     "DA_Zoe19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1655,
+   "riot_n": 2329,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_OceanSong19.png"
   },
   {
@@ -1271,7 +1272,7 @@
     "DA_Rell19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 916,
+   "riot_n": 1315,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Rell19_UniqueTrait.png"
   },
   {
@@ -1312,7 +1313,7 @@
     "DA_Tibbers19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 3340,
+   "riot_n": 4786,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Bodyguard19.png"
   },
   {
@@ -1329,7 +1330,7 @@
     "DA_Rakan19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 312,
+   "riot_n": 448,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Rakan19_UniqueTrait.png"
   },
   {
@@ -1377,7 +1378,7 @@
     "DA_Viego19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2375,
+   "riot_n": 3380,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Choreographer19.png"
   },
   {
@@ -1418,7 +1419,7 @@
     "DA_Vladimir19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1396,
+   "riot_n": 2014,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Virtuosos19.png"
   },
   {
@@ -1447,7 +1448,7 @@
     "DA_Sona19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2780,
+   "riot_n": 4008,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Collab19.png"
   },
   {
@@ -1464,7 +1465,7 @@
     "DA_Malzahar19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 846,
+   "riot_n": 1214,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Malzahar19_UniqueTrait.png"
   },
   {
@@ -1481,7 +1482,7 @@
     "DA_Alistar19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 209,
+   "riot_n": 298,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Alistar19_UniqueTrait.png"
   },
   {
@@ -1498,7 +1499,7 @@
     "DA_Nunu19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 673,
+   "riot_n": 943,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Nunu19_UniqueTrait.png"
   },
   {
@@ -1522,7 +1523,7 @@
     "DA_Vi19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 746,
+   "riot_n": 1089,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_EDM19.png"
   },
   {
@@ -1539,7 +1540,7 @@
     "DA_Amumu19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 205,
+   "riot_n": 311,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Amumu19_UniqueTrait.png"
   },
   {
@@ -1574,7 +1575,7 @@
     "DA_Yuumi19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2190,
+   "riot_n": 3169,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Encore19.png"
   },
   {
@@ -1591,7 +1592,7 @@
     "DA_Akali_TrueDamage19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 90,
+   "riot_n": 125,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Akali_TrueDamage19_UniqueTrait.png"
   },
   {
@@ -1635,7 +1636,7 @@
     "DA_Thresh19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 3556,
+   "riot_n": 5120,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Frontman19.png"
   },
   {
@@ -1652,7 +1653,7 @@
     "DA_Zeri19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 552,
+   "riot_n": 780,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Zeri19_UniqueTrait.png"
   },
   {
@@ -1690,7 +1691,7 @@
     "DA_Xayah19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 209,
+   "riot_n": 286,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Heavenscale19.png"
   },
   {
@@ -1744,7 +1745,7 @@
     "DA_Yone19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2965,
+   "riot_n": 4235,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Heartsteel19.png"
   },
   {
@@ -1778,7 +1779,7 @@
     "DA_Xayah19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1905,
+   "riot_n": 2769,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Hitmaker19.png"
   },
   {
@@ -1795,7 +1796,7 @@
     "DA_Teemo19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 202,
+   "riot_n": 292,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Teemo19_UniqueTrait.png"
   },
   {
@@ -1840,7 +1841,7 @@
     "DA_Ziggs19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 295,
+   "riot_n": 422,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_GlitterBomb19.png"
   },
   {
@@ -1878,7 +1879,7 @@
     "DA_Yuumi19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1577,
+   "riot_n": 2285,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Illbeats19.png"
   },
   {
@@ -1895,7 +1896,7 @@
     "DA_Seraphine19_Indie"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 3,
+   "riot_n": 4,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Seraphine19_IndieTrait.png"
   },
   {
@@ -1946,7 +1947,7 @@
     "DA_Yunara19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1582,
+   "riot_n": 2301,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_IonicSpark19.png"
   },
   {
@@ -1984,7 +1985,7 @@
     "DA_Smeech19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2518,
+   "riot_n": 3622,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Jazz19.png"
   },
   {
@@ -2027,7 +2028,7 @@
     "DA_Zac19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 3484,
+   "riot_n": 4987,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Juggernaut19.png"
   },
   {
@@ -2094,7 +2095,7 @@
     "DA_Neeko19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2694,
+   "riot_n": 3828,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_KDA19.png"
   },
   {
@@ -2131,7 +2132,7 @@
     "DA_Leona19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2376,
+   "riot_n": 3368,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Manager19.png"
   },
   {
@@ -2148,7 +2149,7 @@
     "DA_Nidalee19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 605,
+   "riot_n": 860,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Nidalee19_UniqueTrait.png"
   },
   {
@@ -2165,7 +2166,7 @@
     "DA_Gwen19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 124,
+   "riot_n": 193,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Gwen19_UniqueTrait.png"
   },
   {
@@ -2195,7 +2196,7 @@
     "DA_BaronNashor19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 31,
+   "riot_n": 47,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_BaronNashor19_UniqueTrait.png"
   },
   {
@@ -2243,7 +2244,7 @@
     "DA_Yorick19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2266,
+   "riot_n": 3219,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Pentakill19.png"
   },
   {
@@ -2289,7 +2290,7 @@
     "DA_Neeko19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1784,
+   "riot_n": 2523,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Prodigy19.png"
   },
   {
@@ -2306,7 +2307,7 @@
     "DA_Sona19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 268,
+   "riot_n": 360,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Sona19_UniqueTrait.png"
   },
   {
@@ -2336,7 +2337,7 @@
     "DA_Rell19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2412,
+   "riot_n": 3462,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_RnB19.png"
   },
   {
@@ -2353,7 +2354,7 @@
     "DA_DrMundo19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1005,
+   "riot_n": 1449,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_DrMundo19_UniqueTrait.png"
   },
   {
@@ -2399,7 +2400,7 @@
     "DA_Samira19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2076,
+   "riot_n": 2950,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Renegade19.png"
   },
   {
@@ -2414,7 +2415,7 @@
    "effects": [],
    "members": [],
    "checked_against_riot": "agree",
-   "riot_n": 58,
+   "riot_n": 87,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Seraphine19_RisingStarTrait.png"
   },
   {
@@ -2461,7 +2462,7 @@
     "DA_Vayne19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2731,
+   "riot_n": 3873,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_DemonVision19.png"
   },
   {
@@ -2503,7 +2504,7 @@
     "DA_Yone19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 2396,
+   "riot_n": 3419,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Mosher19.png"
   },
   {
@@ -2518,7 +2519,7 @@
    "effects": [],
    "members": [],
    "checked_against_riot": "agree",
-   "riot_n": 456,
+   "riot_n": 643,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png"
   },
   {
@@ -2566,7 +2567,7 @@
     "DA_Ziggs19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1690,
+   "riot_n": 2404,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Swiftstriker19.png"
   },
   {
@@ -2583,7 +2584,7 @@
     "DA_Garen19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1426,
+   "riot_n": 2030,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Garen19_UniqueTrait.png"
   },
   {
@@ -2600,7 +2601,7 @@
     "DA_TwistedFate19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 854,
+   "riot_n": 1230,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_TwistedFate19_UniqueTrait.png"
   },
   {
@@ -2640,7 +2641,7 @@
     "DA_Vayne19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1552,
+   "riot_n": 2235,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Trickshot19.png"
   },
   {
@@ -2696,7 +2697,7 @@
     "DA_Yasuo19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 1018,
+   "riot_n": 1438,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_TrueDamage19.png"
   },
   {
@@ -2713,7 +2714,7 @@
     "DA_Janna19"
    ],
    "checked_against_riot": "agree",
-   "riot_n": 134,
+   "riot_n": 189,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-trait/DA_Janna19_UniqueTrait.png"
   }
  ],
@@ -4639,6 +4640,7 @@
    "id": "DA_AdvancedLoan",
    "name": "Advanced Loan",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -4646,12 +4648,15 @@
     "econ"
    ],
    "desc": "Gain 24 Gold. Your next augment is one tier lower.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_AdvancedLoan.png"
   },
   {
    "id": "DA_AdvancedLoanPlus",
    "name": "Advanced Loan+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -4659,57 +4664,72 @@
     "econ"
    ],
    "desc": "Gain 33 Gold. Your next augment is one tier lower.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_AdvancedLoanPlus.png"
   },
   {
    "id": "DA_19_AimHigh",
    "name": "Aim High",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "The first 2 times you purchase a unique unlockable 5-cost champion, gain a recommended item for them.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_AimHigh.png"
   },
   {
    "id": "DA_AllThatShimmers",
    "name": "All That Shimmers",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Choose a gold-generating Artifact. Gain a Magnetic Remover.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_AllThatShimmers.png"
   },
   {
    "id": "DA_AllThatShimmers+",
    "name": "All That Shimmers+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Choose a gold-generating Artifact. Gain a Magnetic Remover and 4 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_AllThatShimmers+.png"
   },
   {
    "id": "DA_ArcaneViktory",
    "name": "Arcane Viktor-y",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "After 8 seconds of combat, stun the enemy team for 1.5 seconds. Repeat this after 18 seconds of combat.\r\n\r\n<Rules>TFT Macao Open, 2024</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ArcaneViktory.png"
   },
   {
    "id": "DA_ArmedAndGenerous",
    "name": "Armed and Generous",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -4719,59 +4739,74 @@
     "item"
    ],
    "desc": "Gain a Hextech Gunblade. Your Gunblades' ally heal is now granted to a second target at 75% effectiveness.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ArmedAndGenerous.png"
   },
   {
    "id": "DA_ArmorStand",
    "name": "Armor Stand",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a Training Dummy with a Thief's Gloves. It always rolls Tank items.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ArmorStand.png"
   },
   {
    "id": "DA_Ascension",
    "name": "Ascension",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "After 12 seconds of combat, your units gain 35% Damage Amp.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Ascension.png"
   },
   {
    "id": "DA_BacklineBlueprint",
    "name": "Backline Blueprint",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a 3-cost non-Tank champion and an Emblem that matches their class.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BacklineBlueprint.png"
   },
   {
    "id": "DA_BattleOfTheBands",
    "name": "Battle of the Bands",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "If you have 2 or more active Bands, your team gains 18% Attack Damage and Ability Power.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BattleOfTheBands.png"
   },
   {
    "id": "DA_BeltSmith2",
    "name": "Beltsmith II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -4779,12 +4814,15 @@
     "item"
    ],
    "desc": "Gain 1 random completed item that builds from Giant's Belt now and another in 1 round.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BeltSmith2.png"
   },
   {
    "id": "DA_BigGrabBag",
    "name": "Big Grab Bag",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -4793,12 +4831,15 @@
     "item"
    ],
    "desc": "Gain 3 random components, 2 gold, and 1 Reforger.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BigGrabBag.png"
   },
   {
    "id": "DA_Augment19_Heartsteel_BigSolo",
    "name": "Big Solo",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -4808,56 +4849,71 @@
     "trait"
    ],
    "desc": "Your Heartsteel Biases gain 150% more of all active Heartsteel bonuses. Gain a Sett, a Kayn, and an Ezreal.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Augment19_Heartsteel_BigSolo.png"
   },
   {
    "id": "DA_BirthdayReunion",
    "name": "Birthday Reunion",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random 2-star 2-cost champion. At Level 6, gain a random item component. At Level 9, gain a random 2-star 5-cost champion.\r\n\r\n<Rules>Inkborn Fables Tactician's Crown, 2024</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BirthdayReunion.png"
   },
   {
    "id": "DA_VIPAccessII",
    "name": "Blind Box II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random Prismatic Augment, but lose 8 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_VIPAccessII.png"
   },
   {
    "id": "DA_VIPAccessIIPlus",
    "name": "Blind Box II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a random Prismatic Augment, but lose 12 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_VIPAccessIIPlus.png"
   },
   {
    "id": "DA_BodyguardTraining",
    "name": "Bodyguard Training",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Allies gain 15 Armor and Magic Resist, increased by 2 per player level.\r\n\r\n<Rules>Gizmos & Gadgets Championship, 2022</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BodyguardTraining.png"
   },
   {
    "id": "DA_BonusGift",
    "name": "Bonus Gifts",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -4865,12 +4921,15 @@
     "econ"
    ],
    "desc": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 1 gray loot orbs.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BonusGift.png"
   },
   {
    "id": "DA_BonusGiftPlus",
    "name": "Bonus Gifts+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -4878,12 +4937,15 @@
     "econ"
    ],
    "desc": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 2 gray loot orbs.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BonusGiftPlus.png"
   },
   {
    "id": "DA_BoosterPack",
    "name": "Booster Pack",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -4891,12 +4953,15 @@
     "econ"
    ],
    "desc": "Gain 12 gold of random champions. (At least one 3-cost guaranteed!)",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BoosterPack.png"
   },
   {
    "id": "DA_BoosterPackPlus",
    "name": "Booster Pack+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -4904,12 +4969,15 @@
     "econ"
    ],
    "desc": "Gain 18 gold of random champions. (At least one 4-cost guaranteed!)",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BoosterPackPlus.png"
   },
   {
    "id": "DA_BoosterPackPlusPlus",
    "name": "Booster Pack++",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -4917,12 +4985,15 @@
     "econ"
    ],
    "desc": "Gain 26 gold of random champions. (At least one 5-cost guaranteed!)",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BoosterPackPlusPlus.png"
   },
   {
    "id": "DA_BundleOShrooms",
    "name": "Bundle o' Shrooms II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1"
    ],
@@ -4930,12 +5001,15 @@
     "econ"
    ],
    "desc": "Gain 11 mushrooms, which each grant either 1 reroll, 2 XP, or 3 Tactician Health.\r\n\r\n<rules>Mushrooms have a small chance to be HUGE and grant double loot.</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BundleOShrooms.png"
   },
   {
    "id": "DA_CalculatedLoss",
    "name": "Calculated Loss",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -4943,12 +5017,15 @@
     "econ"
    ],
    "desc": "After losing your combat, gain 2 gold and a free Shop reroll.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CalculatedLoss.png"
   },
   {
    "id": "DA_CapitalGainsII",
    "name": "Capital Gains II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -4956,12 +5033,15 @@
     "econ"
    ],
    "desc": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 125% of the stored gold. Gain 3 gold now.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CapitalGainsII.png"
   },
   {
    "id": "DA_CaretakersFavor",
    "name": "Caretaker's Favor",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -4969,58 +5049,73 @@
     "item"
    ],
    "desc": "Gain a component anvil when you reach level 5, 6, 7, and 8.\r\n\r\n<Rules>Component anvils offer 4 choices.</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CaretakersFavor.png"
   },
   {
    "id": "DA_CelestialBlessingII",
    "name": "Celestial Blessing II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 18% Omnivamp. Excess healing is converted to a shield up to 400 Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CelestialBlessingII.png"
   },
   {
    "id": "DA_ChaliceOfPowerAugment",
    "name": "Chalice of Power",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a Chalice of Power, an item which grants 25% Ability Power and 1 Mana Regen to the holder and allies within 2 hexes in the same row.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ChaliceOfPowerAugment.png"
   },
   {
    "id": "DA_ChampionAirdrop",
    "name": "Champion Airdrop",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain 3 2-cost champions now and 3 more after 5 rounds. After each airdrop, increase the round delay and the number of champions by 1.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ChampionAirdrop.png"
   },
   {
    "id": "DA_CheatCodeGold",
    "name": "Cheat Code II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CheatCodeGold.png"
   },
   {
    "id": "DA_ClearMind",
    "name": "Clear Mind",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5028,12 +5123,15 @@
     "econ"
    ],
    "desc": "If there are no champions on your bench at the end of player combat, gain 3 XP.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ClearMind.png"
   },
   {
    "id": "DA_ClutteredMind",
    "name": "Cluttered Mind",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5041,12 +5139,15 @@
     "econ"
    ],
    "desc": "Gain 4 1-cost champions now. If your bench is full at the end of player combat, gain 3 XP.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ClutteredMind.png"
   },
   {
    "id": "DA_CognitiveOverload",
    "name": "Cognitive Overload",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -5054,23 +5155,29 @@
     "econ"
    ],
    "desc": "Gain 7 gold, 1 2-star 1-cost champion, 1 2-cost champion, 2 3-cost champions, 1 XP, and 1 Shop reroll.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CognitiveOverload.png"
   },
   {
    "id": "DA_ConstructACompanion",
    "name": "Construct a Companion",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "The next 1-cost champion you buy is 3-star. Gain 2 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ConstructACompanion.png"
   },
   {
    "id": "DA_CookingPot",
    "name": "Cooking Pot",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5078,12 +5185,15 @@
     "item"
    ],
    "desc": "At the start of each round, all allies holding a Frying Pan or Spatula item grant the nearest champion 70 permanent Health. Gain a Frying Pan.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CookingPot.png"
   },
   {
    "id": "DA_CryMeARiver",
    "name": "Cry Me A River",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -5092,36 +5202,45 @@
     "item"
    ],
    "desc": "Gain a Tear of the Goddess. Your team gains 1 Mana Regen. After 12 seconds in combat, increase this to 3.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CryMeARiver.png"
   },
   {
    "id": "DA_CyberneticImplants_Gold",
    "name": "Cybernetic Implants",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your champions holding an item gain 100 Health and 15% Attack Damage. Gain a B.F. Sword.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CyberneticImplants_Gold.png"
   },
   {
    "id": "DA_CyberneticUplink_Gold",
    "name": "Cybernetic Uplink",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your champions holding an item gain 100 Health and 2 Mana Regen. Gain a Tear of the Goddess.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CyberneticUplink_Gold.png"
   },
   {
    "id": "DA_Choreographer19_DanceParty",
    "name": "Dance Party",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -5129,12 +5248,15 @@
     "trait"
    ],
    "desc": "When you win combat, each surviving champion has a 5% chance to drop 1 gold. The chance increases by 15% for each Choreographer you're fielding. Gain 2 Choreographers.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Choreographer19_DanceParty.png"
   },
   {
    "id": "DA_Swiftstriker19_DeathByAThousandCuts",
    "name": "Death by a Thousand Cuts",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5142,12 +5264,15 @@
     "trait"
    ],
    "desc": "After 250 and 1000 Swiftstriker attacks, gain a Completed Item Anvil and 12 Gold. Gain a Ziggs and a Yunara.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Swiftstriker19_DeathByAThousandCuts.png"
   },
   {
    "id": "DA_DemonVision19_Deathbringer",
    "name": "Deathbringer",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5155,12 +5280,15 @@
     "trait"
    ],
    "desc": "Every 2 takedowns by Rock champions or the Infernal Idol permanently grants him 15 Health and 2% Attack Damage and Ability Power. Gain a Varus, an Olaf, and a Camille.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DemonVision19_Deathbringer.png"
   },
   {
    "id": "DA_Jazz19_DigOnThis",
    "name": "Dig on This",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -5169,46 +5297,58 @@
     "trait"
    ],
    "desc": "Your Jazz champions gain 150% increased Health and Damage Amp from the Jazz trait. Gain a Lucian and a Galio.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Jazz19_DigOnThis.png"
   },
   {
    "id": "DA_DoubleTrouble",
    "name": "Double Trouble",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
    ],
    "tags": [],
    "desc": "When you field exactly 2 copies of a champion, they both gain 30% Attack Damage and Ability Power and 30 Armor, and Magic Resist. When you 3-star, gain a 2-star copy.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DoubleTrouble.png"
   },
   {
    "id": "DA_DuoQueue",
    "name": "Duo Queue",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain 2 random 5-cost champions and 2 copies of a random component.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DuoQueue.png"
   },
   {
    "id": "DA_EarlyLearnings",
    "name": "Early Learnings",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Your team gains 3% Attack Damage & Ability Power. This increases by 1% after each player combat. 1-cost champions gain double.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_EarlyLearnings.png"
   },
   {
    "id": "DA_ElectrochargeII",
    "name": "Electrocharge II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -5216,12 +5356,15 @@
    ],
    "tags": [],
    "desc": "Every 4 attacks an ally takes, they deal 55-110 (based on current Stage) magic damage to nearby enemies (1 second cooldown).",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ElectrochargeII.png"
   },
   {
    "id": "DA_EpicRolldown",
    "name": "Epic Rolldown",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -5229,12 +5372,15 @@
     "econ"
    ],
    "desc": "When you reach Level 8, gain 20 Shop rerolls.\r\n\r\n<Rules>Runeterra Reforged Championship, 2023</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_EpicRolldown.png"
   },
   {
    "id": "DA_Epoch",
    "name": "Epoch",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5242,12 +5388,15 @@
     "econ"
    ],
    "desc": "Now, and at the start of every stage, gain 4 XP and 2 free rerolls.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Epoch.png"
   },
   {
    "id": "DA_EpochPlus",
    "name": "Epoch+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -5255,12 +5404,15 @@
     "econ"
    ],
    "desc": "Now, and at the start of every stage, gain 8 XP and 2 free rerolls.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_EpochPlus.png"
   },
   {
    "id": "DA_ThatsThatEspresso",
    "name": "Espresso",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -5270,12 +5422,15 @@
     "item"
    ],
    "desc": "Gain a Recurve Bow. Your team gains 10% Attack Speed. After 12 seconds of combat, increase this to 30%.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ThatsThatEspresso.png"
   },
   {
    "id": "DA_ExclusiveCustomization",
    "name": "Exclusive Customization",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -5284,35 +5439,44 @@
     "item"
    ],
    "desc": "Gain a Lucky Item Chest, a Magnetic Remover and 7 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ExclusiveCustomization.png"
   },
   {
    "id": "DA_18_FOURcing",
    "name": "FOURcing",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a random 4-cost champion. For each item equipped to that champion, your team gains 100 health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_18_FOURcing.png"
   },
   {
    "id": "DA_FighterFlightII",
    "name": "Fighter Flight II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your Fighters and Assassins move faster and gain 18% Attack Speed. These bonuses are doubled while below 50% Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FighterFlightII.png"
   },
   {
    "id": "DA_IonicSpark19_ForeverBurningBrighter",
    "name": "Forever Burning Brighter",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5320,49 +5484,61 @@
     "trait"
    ],
    "desc": "Your Ionic Spark champions gain 5% Attack Damage and Ability Power, increased permanently by 1% for every 50 gifts given by fans. Gain an Elise, a Yunara, and an Annie.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_IonicSpark19_ForeverBurningBrighter.png"
   },
   {
    "id": "DA_FrontlineFoundation",
    "name": "Frontline Foundation",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a 2-star 1-cost Tank champion and an Emblem that matches their class.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FrontlineFoundation.png"
   },
   {
    "id": null,
    "name": "Gain 21 Gold",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [
     "econ"
    ],
-   "desc": null,
+   "desc": "Gain 21 gold.",
+   "desc_source": "tft_flow",
+   "offerable": true,
    "icon": null
   },
   {
    "id": null,
    "name": "Gain 28 Gold",
    "tier": "gold",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "4-2"
    ],
    "tags": [
     "econ"
    ],
-   "desc": null,
+   "desc": "Gain 28 gold.",
+   "desc_source": "tft_flow",
+   "offerable": true,
    "icon": null
   },
   {
    "id": "DA_Pentakill19_GatheringStorm",
    "name": "Gathering Storm",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5370,57 +5546,72 @@
     "trait"
    ],
    "desc": "Your Pentakill champions gain 8 Health permanently every time the Pentakill trait executes an enemy. Gain an Olaf, a Gnar, and a Karthus.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Pentakill19_GatheringStorm.png"
   },
   {
    "id": "DA_GildedSteel",
    "name": "Gilded Steel",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain two 5-cost champions. If you field at least one 5-cost champion, your 1 to 4-cost champions gain 8% Durability.\r\n\r\n<Rules>K.O. Coliseum Tactician's Crown, 2025</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GildedSteel.png"
   },
   {
    "id": "DA_GlassCannon_Gold",
    "name": "Glass Cannon II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Allies that start combat in the back row begin combat at 80% Health but gain 25% Damage Amp.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GlassCannon_Gold.png"
   },
   {
    "id": "DA_GoldDestiny",
    "name": "Gold Destiny",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random Gold Augment and 3 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GoldDestiny.png"
   },
   {
    "id": "DA_GoldDestinyPlus",
    "name": "Gold Destiny+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a random Gold Augment and 5 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GoldDestinyPlus.png"
   },
   {
    "id": "DA_GoodFOURtune",
    "name": "Good FOURtune",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -5428,24 +5619,30 @@
     "econ"
    ],
    "desc": "Open a shop of 2-star 4-cost champions. You can only buy 1. Gain 16 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GoodFOURtune.png"
   },
   {
    "id": "DA_GroupHugII",
    "name": "Group Hug II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Combat start: Allies grant other adjacent allies 10 Armor and Magic Resist. This effect stacks.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GroupHugII.png"
   },
   {
    "id": "DA_HardBargain",
    "name": "Hard Bargain",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5453,24 +5650,30 @@
     "econ"
    ],
    "desc": "You cannot choose your Carousel rewards. Gain an additional 6 player health and 8 gold each carousel round.\r\n<Rules>When you do not pick a Carousel Reward, you are given an unpicked champion and the item it carries.</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HardBargain.png"
   },
   {
    "id": "DA_HealingOrbsII",
    "name": "Healing Orbs II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "When an enemy dies, a nearby ally is healed for 575 Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HealingOrbsII.png"
   },
   {
    "id": "DA_HeartOfSteel",
    "name": "Heart of Steel",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5478,45 +5681,57 @@
     "item"
    ],
    "desc": "Gain a Steadfast Heart. Every 10 seconds of combat its holder survives, Steadfast Heart gains additional 18 permanent max Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HeartOfSteel.png"
   },
   {
    "id": "DA_HeroicGrabBag",
    "name": "Heroic Grab Bag",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain 2 Lesser Champion Duplicators. Gain 6 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HeroicGrabBag.png"
   },
   {
    "id": "DA_HeroicGrabBagPlus",
    "name": "Heroic Grab Bag+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain 2 Lesser Champion Duplicators. Gain 8 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HeroicGrabBagPlus.png"
   },
   {
    "id": "DA_HeroicGrabBagPlusPlus",
    "name": "Heroic Grab Bag++",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain 2 Lesser Champion Duplicators. Gain 14 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HeroicGrabBagPlusPlus.png"
   },
   {
    "id": "DA_Renegade19_HighRolling",
    "name": "High Rolling",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -5525,12 +5740,15 @@
     "trait"
    ],
    "desc": "Renegade kills have a chance to drop loot, scaling with Critical Strike Chance. The value of the loot given can also critically strike, granting even more loot. Gain a Qiyana.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Renegade19_HighRolling.png"
   },
   {
    "id": "DA_Hustler",
    "name": "Hustler",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5538,12 +5756,15 @@
     "econ"
    ],
    "desc": "You no longer gain interest but gain 3 gold at the start of every player combat round. Gain 3 gold now.\r\n\r\n<Rules>Interest is extra gold you gain per</> 10<Rules>g saved.</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Hustler.png"
   },
   {
    "id": "DA_Classical19_CombatAugment",
    "name": "Immortalized in Theater",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -5553,12 +5774,15 @@
     "trait"
    ],
    "desc": "The first 3 allies to die each combat become statues. When the statues die, they Captivate adjacent enemies for 4 seconds. Gain a Katarina and a Renata Glasc.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Classical19_CombatAugment.png"
   },
   {
    "id": "DA_InfinityProtection",
    "name": "Infinity Protection",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5566,47 +5790,59 @@
     "item"
    ],
    "desc": "Gain 5 gold now. On Stage 3-7, gain an Infinity Force. Infinity Force gives allies in the same row a 15% Health shield.\r\n\r\n<Rules>Monsters Attack Championship, 2023</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_InfinityProtection.png"
   },
   {
    "id": "DA_InvestmentStrategyI",
    "name": "Investment Strategy",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Your champions gain 8 permanent max health per interest you earn. Gain 3 gold now.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_InvestmentStrategyI.png"
   },
   {
    "id": "DA_ItsMeBaby",
    "name": "It's Me, Baby",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a championship hex in the bottom right corner. The champion in it gains 15% Damage Amp and 15% Attack Speed, and drops 1 gold every 5 takedowns.\r\n\r\n<Rules>Lore & Legends Tactician's Crown, 2026</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ItsMeBaby.png"
   },
   {
    "id": "DA_JeweledLotus_I",
    "name": "Jeweled Lotus",
    "tier": "gold",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 15% Critical Strike Chance and <Keyword>Precision.</>\r\n\r\n<Rules>Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_JeweledLotus_I.png"
   },
   {
    "id": "DA_GainGold",
    "name": "Knowledge Download II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -5614,12 +5850,15 @@
     "econ"
    ],
    "desc": "Gain 30 XP.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GainGold.png"
   },
   {
    "id": "DA_LateGameScaling",
    "name": "Late Game Scaling",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5627,12 +5866,15 @@
     "econ"
    ],
    "desc": "Gain 2 XP at the start of player combat rounds. Your 5-cost champions gain 12% Health and 12% Attack Speed.\r\n\r\n<Rules>Cyber City Tactician's Crown, 2025</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LateGameScaling.png"
   },
   {
    "id": "DA_LegionOfThrees",
    "name": "Legion Of Threes",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5640,23 +5882,29 @@
     "item"
    ],
    "desc": "Gain a random Emblem. Your 3-cost champions and all allies equipped with an Emblem gain 150 Health and 12% Attack Speed.\r\n\r\n<Rules>Reckoning Championship, 2021</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LegionOfThrees.png"
   },
   {
    "id": "DA_Renekton19_HeroAugment",
    "name": "Lifeguard on Duty",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a Renekton. Your strongest Renekton becomes an Attack Fighter who starts combat sunbathing, diving into action when an ally is in danger.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Renekton19_HeroAugment.png"
   },
   {
    "id": "DA_IonicSpark19_LightUpTheSky",
    "name": "Light up the Sky",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -5666,45 +5914,57 @@
     "trait"
    ],
    "desc": "Every 3 seconds, the 3 highest Health enemies take 5% max Health magic damage + 1% for every Ionic Spark champion you have fielded. Gain an Elise, a Yunara, and an Annie.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_IonicSpark19_LightUpTheSky.png"
   },
   {
    "id": "DA_MagicRoll",
    "name": "Magic Roll",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Roll 3 dice. Gain rewards based on their total.\r\n\r\n",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MagicRoll.png"
   },
   {
    "id": "DA_MakeshiftArmorII",
    "name": "Makeshift Armor II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Champions without items equipped gain 50 Armor and Magic Resist.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MakeshiftArmorII.png"
   },
   {
    "id": "DA_MaxBuild",
    "name": "Max Build",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain 10 free Shop rerolls. When you reach level 9, gain 3 free Shop rerolls and a Champion Duplicator.\r\n\r\n<Rules>Galaxies Championship, 2020</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MaxBuild.png"
   },
   {
    "id": "DA_MoneyHungry_NotBroken",
    "name": "Money Hungry",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5712,12 +5972,15 @@
     "econ"
    ],
    "desc": "Gain 7 gold now, then 7 gold at the start of every stage. Picking up gold makes your Tactician larger.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MoneyHungry_NotBroken.png"
   },
   {
    "id": "DA_MoneyHungryPlus",
    "name": "Money Hungry+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -5725,23 +5988,29 @@
     "econ"
    ],
    "desc": "Gain 13 gold now, then 7 gold at the start of every stage. Picking up gold makes your Tactician larger.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MoneyHungryPlus.png"
   },
   {
    "id": "DA_NoScoutNoPivot",
    "name": "NO SCOUT NO PIVOT",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Champions that fight in player combat cannot be benched or sold. Your champions gain 1% Health, and 1% Attack Damage and Ability Power after player combat.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_NoScoutNoPivot.png"
   },
   {
    "id": "DA_IonicSpark19_OurHeartsAligned",
    "name": "Our Hearts Aligned",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -5750,12 +6019,15 @@
     "trait"
    ],
    "desc": "Every time Ionic Spark champions collectively spend 650 Mana, they all gain a 10% max Health Shield for 6 seconds. Gain an Elise, a Yunara, and an Annie.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_IonicSpark19_OurHeartsAligned.png"
   },
   {
    "id": "DA_PandorasItemsIIMinus",
    "name": "Pandora's Items II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5763,12 +6035,15 @@
     "item"
    ],
    "desc": "Round start: items on your bench are randomized.\r\n\r\nGain 2 random components and 1 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PandorasItemsIIMinus.png"
   },
   {
    "id": "DA_PandorasItemsIIPlus",
    "name": "Pandora's Items II+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -5776,12 +6051,15 @@
     "item"
    ],
    "desc": "Round start: items on your bench are randomized.\r\n\r\nGain 2 random components and 4 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PandorasItemsIIPlus.png"
   },
   {
    "id": "DA_PandorasItemsIIPlusPlus",
    "name": "Pandora's Items II++",
    "tier": "gold",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "4-2"
    ],
@@ -5789,12 +6067,15 @@
     "item"
    ],
    "desc": "Round start: items on your bench are randomized.\r\n\r\nGain 2 random components and 7 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PandorasItemsIIPlusPlus.png"
   },
   {
    "id": "DA_PatientStudy",
    "name": "Patient Study",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5802,12 +6083,15 @@
     "econ"
    ],
    "desc": "After player combat, gain 2 XP if you won or 3 XP if you lost.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PatientStudy.png"
   },
   {
    "id": "DA_Pilfer",
    "name": "Pilfer",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -5815,36 +6099,45 @@
     "econ"
    ],
    "desc": "Each round, gain a 1-star copy of the first champion you killed last combat. The first time you gain 21 gold worth of champions in this way, gain a Thief's Gloves.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Pilfer.png"
   },
   {
    "id": "DA_Pinata",
    "name": "Piñata",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a Training Dummy with 3 Giant's Belts. Your training dummies drop 1 gold for every 700 damage they take.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Pinata.png"
   },
   {
    "id": "DA_PlotArmor",
    "name": "Plot Armor",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 10 Armor and Magic Resist. After falling below 50% Health, increase this to 40 for the rest of combat.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PlotArmor.png"
   },
   {
    "id": "DA_PortableForge",
    "name": "Portable Forge",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -5854,12 +6147,15 @@
     "item"
    ],
    "desc": "Choose 1 of 4 Artifacts. Artifacts are more powerful items with a unique effect.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PortableForge.png"
   },
   {
    "id": "DA_PromisedProtection",
    "name": "Promised Protection",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -5868,36 +6164,45 @@
     "item"
    ],
    "desc": "Gain a Protector's Vow. Protector's Vow grants its holder 20% additional Mana from all sources and 175 max Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PromisedProtection.png"
   },
   {
    "id": "DA_RanduinsOmenAugment",
    "name": "Randuin's Omen",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a Randuin's Omen, an item which grants 33 Armor and Magic Resist to the holder and allies within 1 hex.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_RanduinsOmenAugment.png"
   },
   {
    "id": "DA_19_RareCollection",
    "name": "Rare Collection",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 40 Health and 3% Attack Speed per unique unlockable champion fielded.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_RareCollection.png"
   },
   {
    "id": "DA_Replication",
    "name": "Replication",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -5906,23 +6211,29 @@
     "item"
    ],
    "desc": "Choose 1 of 3 components. For the next 2 rounds, gain a copy of that component.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Replication.png"
   },
   {
    "id": "DA_ReunionShowII",
    "name": "Reunion Show II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain 16 gold of champions that all share a trait.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ReunionShowII.png"
   },
   {
    "id": "DA_DemonVision19_RockAllNite",
    "name": "Rock All Nite",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -5932,12 +6243,15 @@
     "trait"
    ],
    "desc": "Rock champions gain 10% Attack Damage and Ability Power. Every 2 seconds the Infernal Idol lives, they gain 1% more. Gain a Varus, an Olaf, and a Camille.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DemonVision19_RockAllNite.png"
   },
   {
    "id": "DA_KDA19_RunningWild",
    "name": "Running Wild",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -5946,12 +6260,15 @@
     "trait"
    ],
    "desc": "At Combat Start, your 2 strongest K/DA champions without 3 items get a temporary recommended item and 30 Health. Gain a Neeko and a Lillia.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_KDA19_RunningWild.png"
   },
   {
    "id": "DA_Omelas",
    "name": "Sacrificial Dummy",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -5959,12 +6276,15 @@
    ],
    "tags": [],
    "desc": "Gain a Training Dummy with 60% Durability. While it lives, all damage your champions would take is redirected to the dummy.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Omelas.png"
   },
   {
    "id": "DA_SalvageBin",
    "name": "Salvage Bin",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -5972,12 +6292,15 @@
     "item"
    ],
    "desc": "Gain 1 random completed item now, and 1 component after 8 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems).",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SalvageBin.png"
   },
   {
    "id": "DA_SalvageBinPlus",
    "name": "Salvage Bin+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -5986,12 +6309,15 @@
     "item"
    ],
    "desc": "Gain 1 random completed item now, and 1 component after 4 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems).",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SalvageBinPlus.png"
   },
   {
    "id": "DA_SeraphimsStaff",
    "name": "Seraphim's Staff",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -6000,12 +6326,15 @@
     "item"
    ],
    "desc": "Gain an Archangel's Staff. Archangel's Staff grants 2 additional Mana Regen if its holder has 110% or more Ability Power.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SeraphimsStaff.png"
   },
   {
    "id": "DA_Slammin",
    "name": "Slammin'",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6014,12 +6343,15 @@
     "item"
    ],
    "desc": "Gain 3 gold. After each player combat, if there are no items on your bench (other than consumables), gain 2 XP.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Slammin.png"
   },
   {
    "id": "DA_SlamminPlus",
    "name": "Slammin'+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -6028,12 +6360,15 @@
     "item"
    ],
    "desc": "Gain 4 gold and 10 XP now. After each player combat, if there are no items on your bench (other than consumables), gain 2 XP.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SlamminPlus.png"
   },
   {
    "id": "DA_Augment19_Heartsteel_SmallSquad",
    "name": "Small Squad",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -6041,23 +6376,29 @@
    ],
    "tags": [],
    "desc": "When you field 3 or fewer Heartsteel champions, increase their bonuses by 125%. Gain a Sett and an Ezreal.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Augment19_Heartsteel_SmallSquad.png"
   },
   {
    "id": "DA_SoloLeveling",
    "name": "Solo Leveling",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "For the next 5 combats, your team size is 1, but the champion you field has massively increased stats. Gain 1 XP for every kill they get. Afterwards, gain 2 item components.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SoloLeveling.png"
   },
   {
    "id": "DA_SoloPlate",
    "name": "Solo Plate",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -6066,12 +6407,15 @@
     "item"
    ],
    "desc": "Gain a Gargoyle Stoneplate. Allies holding Gargoyle Stoneplate gain 17% max Health if they start combat alone in their row.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SoloPlate.png"
   },
   {
    "id": "DA_SpeedyDoubleKill",
    "name": "Speedy Double Kill",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6079,12 +6423,15 @@
     "item"
    ],
    "desc": "Gain a Guinsoo's Rageblade. When 2 players are eliminated, gain 40 gold.\r\n\r\n<Rules>Fates Championship, 2021</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SpeedyDoubleKill.png"
   },
   {
    "id": "DA_SpiritOfRedemption",
    "name": "Spirit Of Redemption",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -6093,12 +6440,15 @@
     "item"
    ],
    "desc": "Gain a Spirit Visage. Every 5 seconds, Spirit Visage heals allies within 1 hex for 8% of their missing Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SpiritOfRedemption.png"
   },
   {
    "id": "DA_SpreadingRoots",
    "name": "Spreading Roots",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6107,12 +6457,15 @@
     "trait"
    ],
    "desc": "Gain a random Emblems. After 3 combats, gain another.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SpreadingRoots.png"
   },
   {
    "id": "DA_SpreadingRootsPlus",
    "name": "Spreading Roots+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -6121,12 +6474,15 @@
     "trait"
    ],
    "desc": "Gain 2 random Emblems and 2 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SpreadingRootsPlus.png"
   },
   {
    "id": "DA_Staffsmith",
    "name": "Staffsmith II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -6134,12 +6490,15 @@
     "item"
    ],
    "desc": "Gain 1 random completed item that builds from Needlessly Large Rod now and another in 1 round.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Staffsmith.png"
   },
   {
    "id": "DA_Augment19_Manager_StakeholderMeeting",
    "name": "Stakeholder Management",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -6147,23 +6506,29 @@
     "trait"
    ],
    "desc": "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. In 4 rounds gain a Leona and 2 Prodigy champions.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Augment19_Manager_StakeholderMeeting.png"
   },
   {
    "id": "DA_Augment19_Manager_StakeholderMeetingLate",
    "name": "Stakeholder Management+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. Gain a Leona and 2 Prodigy champions.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Augment19_Manager_StakeholderMeetingLate.png"
   },
   {
    "id": "DA_KDA19_StarPower",
    "name": "Star Power",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6171,47 +6536,59 @@
     "trait"
    ],
    "desc": "When you 2-star a K/DA champion, gain a free K/DA champion. Gain a Lillia and a Neeko.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_KDA19_StarPower.png"
   },
   {
    "id": "DA_StatsOnStatsII",
    "name": "Stats On Stats II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Now and after every 5 rounds, gain 3 stat boosting consumables.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_StatsOnStatsII.png"
   },
   {
    "id": "DA_DangerousDuetII",
    "name": "Strange Duet II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Allies that start combat isolated in pairs gain 5% Durability and 8% Damage Amp.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DangerousDuetII.png"
   },
   {
    "id": "DA_SubmitToThePit",
    "name": "Submit to the Pit",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your and your opponent’s front 2 rows are The Pit. Allies gain 3% Attack Damage and Ability Power for every second they are in The Pit.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SubmitToThePit.png"
   },
   {
    "id": "DA_Swordsmith",
    "name": "Swordsmith II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -6219,24 +6596,30 @@
     "item"
    ],
    "desc": "Gain 1 random completed item that builds from B.F. Sword now and another in 1 round.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Swordsmith.png"
   },
   {
    "id": "DA_TheDropGold",
    "name": "The Drop II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "After 12 seconds of combat, your team heals 16% max Health and enemies take 12% max Health true damage.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TheDropGold.png"
   },
   {
    "id": "DA_TheGoldenDragon",
    "name": "The Golden Dragon",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -6244,23 +6627,29 @@
     "item"
    ],
    "desc": "Gain a Mogul's Mail. Champions holding Mogul's Mail take up +1 team slot but gain 600 Health and 15% Durability.\r\n\r\n<Rules>Mogul's Mail gives gold as well as combat power.</>\r\n<Rules>Dragonlands Championship, 2022</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TheGoldenDragon.png"
   },
   {
    "id": "DA_Annie19_HeroAugment",
    "name": "Tibbers! I Can't See the Stage",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain an Annie and unlock Tibbers. Your strongest Annie becomes a Magic Caster that leaps onto your strongest Tibbers at the start of combat.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Annie19_HeroAugment.png"
   },
   {
    "id": "DA_TimeSkip",
    "name": "Time Skip",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6268,24 +6657,30 @@
     "econ"
    ],
    "desc": "Disable your Shop for the next 3 rounds. Then gain 32 XP.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TimeSkip.png"
   },
   {
    "id": "DA_TonsOfStatsI",
    "name": "Tons of Stats!",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 44 Health, 4% Attack Damage, 4% Ability Power, 4 Armor, 4 Magic Resist, 4% Attack Speed, and 4 Mana.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TonsOfStatsI.png"
   },
   {
    "id": "DA_TradeSector",
    "name": "Trade Sector",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6293,12 +6688,15 @@
     "econ"
    ],
    "desc": "Gain a Shop reroll every round. Gain 2 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TradeSector.png"
   },
   {
    "id": "DA_TradeSectorPlus",
    "name": "Trade Sector+",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -6306,12 +6704,15 @@
     "econ"
    ],
    "desc": "Gain a Shop reroll every round. Gain 8 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TradeSectorPlus.png"
   },
   {
    "id": "DA_URF",
    "name": "U.R.F",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -6321,57 +6722,72 @@
     "item"
    ],
    "desc": "Gain a Spatula. Spatula and Frying Pan items gain 20% Attack Speed and 3 Mana Regen.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_URF.png"
   },
   {
    "id": "DA_VerticalityII",
    "name": "Verticality II",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Champions gain 2% Attack Damage, 2% Ability Power, 2 Armor, and 2 Magic Resist for each ally that shares a trait with them.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_VerticalityII.png"
   },
   {
    "id": "DA_Warpath",
    "name": "Warpath",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a 2-star 2-cost champion. After dealing 80 player damage, gain a chest of high cost champions and items.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Warpath.png"
   },
   {
    "id": "DA_18_WeightTheWorth",
    "name": "Weight The Worth",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "The first time you 3-star a champion, gain a copy of them each round for the rest of the game. 3-starring the same champion again grants additional copies. Gain a Lesser Champion Duplicator.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_18_WeightTheWorth.png"
   },
   {
    "id": "DA_WorththeWait",
    "name": "Worth the Wait",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random 1-cost champion. Gain another copy of them at the start of each round for the rest of the game.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_WorththeWait.png"
   },
   {
    "id": "DA_WovenMagic",
    "name": "Woven Magic",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6379,24 +6795,30 @@
     "item"
    ],
    "desc": "Gain a random item component. Every 2200 Mana spent by your champions, grants an additional component (max: 0/3).",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_WovenMagic.png"
   },
   {
    "id": "DA_ZekesHeraldAugment",
    "name": "Zeke's Herald",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a Zeke's Herald, an item which grants 33% Attack Speed to the holder and allies within 2 hexes in the same row.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ZekesHeraldAugment.png"
   },
   {
    "id": "DA_ZZRotAugment",
    "name": "Zz'Rot Portal",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -6404,12 +6826,15 @@
    ],
    "tags": [],
    "desc": "Gain a Zz'Rot Portal, an item which summons a large Voidspawn.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ZZRotAugment.png"
   },
   {
    "id": "DA_Glitterbomb19_RerollExe",
    "name": "reroll.exe",
    "tier": "gold",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6417,12 +6842,15 @@
     "trait"
    ],
    "desc": "At the start of every stage, including this one, gain 2 free rerolls, plus 1 for every 250 Hyperpop Hype you have. Gain a 2-star Ziggs.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Glitterbomb19_RerollExe.png"
   },
   {
    "id": "DA_19_ArcanistCirclet",
    "name": "Arcanist Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6431,12 +6859,15 @@
     "trait"
    ],
    "desc": "Gain an Arcanist Emblem, a Tear of the Goddess, and a Swain.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_ArcanistCirclet.png"
   },
   {
    "id": "DA_19_ArcanistCrown",
    "name": "Arcanist Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6444,12 +6875,15 @@
     "trait"
    ],
    "desc": "Gain an Arcanist Emblem, a Jeweled Gauntlet, and a Swain.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_ArcanistCrown.png"
   },
   {
    "id": "DA_BandOfThievesII",
    "name": "Band of Thieves II",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6457,12 +6891,15 @@
     "item"
    ],
    "desc": "Gain 2 Thief's Gloves. After 5 player combats, gain another.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BandOfThievesII.png"
   },
   {
    "id": "DA_BandOfThievesIIPlus",
    "name": "Band of Thieves II+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -6470,12 +6907,15 @@
     "item"
    ],
    "desc": "Gain 2 Thief's Gloves. After 5 player combats, gain another.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BandOfThievesIIPlus.png"
   },
   {
    "id": "DA_BandOfThievesIIPlusPlus",
    "name": "Band of Thieves II++",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -6483,24 +6923,30 @@
     "item"
    ],
    "desc": "Gain 2 Thief's Gloves. After 3 player combats, gain another.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BandOfThievesIIPlusPlus.png"
   },
   {
    "id": "DA_BaronsLair",
    "name": "Baron's Lair",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a random Tank item. After 8 seconds of combat, your team gains 4% bonus Attack Damage and Ability Power every second for the rest of combat.\r\n\r\n<Rules>TFT Paris Open, 2025</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BaronsLair.png"
   },
   {
    "id": "DA_19_OceanSongCirclet",
    "name": "Beach Pop Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6509,12 +6955,15 @@
     "trait"
    ],
    "desc": "Gain a Beach Pop Emblem, a Sparring Gloves, and a Syndra.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_OceanSongCirclet.png"
   },
   {
    "id": "DA_19_OceanSongCrown",
    "name": "Beach Pop Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6522,12 +6971,15 @@
     "trait"
    ],
    "desc": "Gain a Beach Pop Emblem, a Blue Buff, and a Syndra.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_OceanSongCrown.png"
   },
   {
    "id": "DA_BeltOverflow",
    "name": "Belt Overflow",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6536,12 +6988,15 @@
     "item"
    ],
    "desc": "Gain 4 Giant's Belts. Your Giant's Belts grant +85 bonus Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BeltOverflow.png"
   },
   {
    "id": "DA_BirthdayPresent",
    "name": "Birthday Present",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6549,12 +7004,15 @@
     "econ"
    ],
    "desc": "Gain a 2-star champion and 1 gold each time you level up. The champion's cost tier is your level minus 4 (max: 5-cost).",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BirthdayPresent.png"
   },
   {
    "id": "DA_BoosterBox",
    "name": "Booster Box",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6562,23 +7020,29 @@
     "econ"
    ],
    "desc": "Now and at the start of the next 2 stages, gain a pack of champions. (At least one holographic guaranteed!)",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BoosterBox.png"
   },
   {
    "id": "DA_BuildABud",
    "name": "Build A Bud",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random 3-star 1-cost champion. Gain 9 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BuildABud.png"
   },
   {
    "id": "DA_BuriedTreasuresIII",
    "name": "Buried Treasures III",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6586,46 +7050,58 @@
     "item"
    ],
    "desc": "Gain a random item component now and at the start of the next 6 rounds.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BuriedTreasuresIII.png"
   },
   {
    "id": "DA_CallToChaos",
    "name": "Call To Chaos",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a powerful and random reward.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CallToChaos.png"
   },
   {
    "id": "DA_CelestialBlessingIII",
    "name": "Celestial Blessing III",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 25% Omnivamp. Excess healing is converted to a shield up to 1000 Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CelestialBlessingIII.png"
   },
   {
    "id": "DA_CheatCodePrismatic",
    "name": "Cheat Code III",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CheatCodePrismatic.png"
   },
   {
    "id": "DA_19_ChoreographerCirclet",
    "name": "Choreographer Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6634,12 +7110,15 @@
     "trait"
    ],
    "desc": "Gain a Choreographer Emblem, a Giant's Belt, and a Garen.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_ChoreographerCirclet.png"
   },
   {
    "id": "DA_19_ChoreographerCrown",
    "name": "Choreographer Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6647,12 +7126,15 @@
     "trait"
    ],
    "desc": "Gain a Choreographer Emblem, an Adaptive Helm, and a Syndra.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_ChoreographerCrown.png"
   },
   {
    "id": "DA_19_VirtuososCirclet",
    "name": "Classical Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6661,12 +7143,15 @@
     "trait"
    ],
    "desc": "Gain a Classical Emblem, a Tear of the Goddess, and a 2-star Renata.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_VirtuososCirclet.png"
   },
   {
    "id": "DA_19_VirtuososCrown",
    "name": "Classical Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6674,34 +7159,43 @@
     "trait"
    ],
    "desc": "Gain a Classical Emblem, a Gargoyle Stoneplate, and a Nasus.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_VirtuososCrown.png"
   },
   {
    "id": "DA_Cloning",
    "name": "Cloning",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "After each player combat, gain a copy of a random champion on your board.\r\n\r\n<rules>If you have fewer than</> 3 <rules>unique champions, you may instead gain gold.</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Cloning.png"
   },
   {
    "id": "DA_ComebackStory",
    "name": "Comeback Story",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Your team gains 4 Health and 0.4% Attack Speed per missing player Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ComebackStory.png"
   },
   {
    "id": "DA_CommerceCore",
    "name": "Commerce Core",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -6709,23 +7203,29 @@
     "econ"
    ],
    "desc": "Gain 16 free Shop rerolls now and 3 every round for the rest of the game.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CommerceCore.png"
   },
   {
    "id": "DA_ComponentQuest",
    "name": "Component Quest",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random component and 1 gold. The next 7 times you win a player combat, gain a different random component. Afterwards, gain 1 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ComponentQuest.png"
   },
   {
    "id": "DA_CursedCrown",
    "name": "Cursed Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -6734,12 +7234,15 @@
     "item"
    ],
    "desc": "Gain +2 max team size, but you take double player damage when you lose a player combat.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CursedCrown.png"
   },
   {
    "id": "DA_DeadlierBlades",
    "name": "Deadlier Blades",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6747,12 +7250,15 @@
     "item"
    ],
    "desc": "Gain a Deathblade. Deathblades permanently gain 1% Attack Damage whenever their holders score a takedown.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DeadlierBlades.png"
   },
   {
    "id": "DA_DeadlierCaps",
    "name": "Deadlier Caps",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6760,34 +7266,43 @@
     "item"
    ],
    "desc": "Gain a Rabadon's Deathcap. Rabadon's Deathcaps grant 1 Mana Regen and permanently gain 1% Ability Power whenever their holders score a takedown.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DeadlierCaps.png"
   },
   {
    "id": "DA_DuplicatorDeal",
    "name": "Duplicator Deal",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain 3 Champion Duplicators. You can no longer 3-star champions.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DuplicatorDeal.png"
   },
   {
    "id": "DA_ExpectedUnexpectedness",
    "name": "Expected Unexpectedness",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Now and at the start of the next 2 stages, roll 3 dice. Gain various rewards based on their total.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ExpectedUnexpectedness.png"
   },
   {
    "id": "DA_Flexible",
    "name": "Flexible",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6795,12 +7310,15 @@
     "emblem"
    ],
    "desc": "Gain 1 random Emblem. At the start of every Stage, gain a random Emblem. Your team gains 18 Health for each Emblem they are holding.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Flexible.png"
   },
   {
    "id": "DA_ForgedInStrength",
    "name": "Forged In Strength",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6808,24 +7326,30 @@
     "item"
    ],
    "desc": "Gain 1 random Artifact. When you drop below 35 Health, gain 1 more random Artifact, 1 random completed item, and 3 random components.\r\n\r\n<Rules>Remix Rumble Championship, 2023</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ForgedInStrength.png"
   },
   {
    "id": "DA_GiantAndMighty",
    "name": "Giant and Mighty",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team becomes large, gaining 225 Health and 10% max Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GiantAndMighty.png"
   },
   {
    "id": "DA_GoldenGamble",
    "name": "Golden Gamble",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6833,12 +7357,15 @@
     "item"
    ],
    "desc": "Gain 2 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GoldenGamble.png"
   },
   {
    "id": "DA_GoldenGamblePlus",
    "name": "Golden Gamble+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -6846,12 +7373,15 @@
     "item"
    ],
    "desc": "Gain 3 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GoldenGamblePlus.png"
   },
   {
    "id": "DA_GoldenGamblePlusPlus",
    "name": "Golden Gamble++",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -6859,12 +7389,15 @@
     "item"
    ],
    "desc": "Gain 6 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GoldenGamblePlusPlus.png"
   },
   {
    "id": "DA_19_HeartsteelCirclet",
    "name": "Heartsteel Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6873,12 +7406,15 @@
     "trait"
    ],
    "desc": "Gain a Heartsteel Emblem, a Sparring Gloves, and a K'Sante.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_HeartsteelCirclet.png"
   },
   {
    "id": "DA_19_HeartsteelCrown",
    "name": "Heartsteel Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6886,12 +7422,15 @@
     "trait"
    ],
    "desc": "Gain a Heartsteel Emblem, a Steadfast Heart, and a K'Sante.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_HeartsteelCrown.png"
   },
   {
    "id": "DA_19_HeartsteelPrismaticTour",
    "name": "Heartsteel Prismatic Tour",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6899,12 +7438,15 @@
     "trait"
    ],
    "desc": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold.\r\n\r\n<rules>Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_HeartsteelPrismaticTour.png"
   },
   {
    "id": "DA_19_HeartsteelPrismaticTourPlus",
    "name": "Heartsteel Prismatic Tour+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6913,12 +7455,15 @@
     "trait"
    ],
    "desc": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold.\r\n\r\n<rules>Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_HeartsteelPrismaticTourPlus.png"
   },
   {
    "id": "DA_HedgeFund",
    "name": "Hedge Fund",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6926,12 +7471,15 @@
     "econ"
    ],
    "desc": "Gain 22 gold. Your max interest is increased to 10.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HedgeFund.png"
   },
   {
    "id": "DA_19_HitmakerCirclet",
    "name": "Hitmaker Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6940,12 +7488,15 @@
     "trait"
    ],
    "desc": "Gain a Hitmaker Emblem, a B.F. Sword, and a Senna.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_HitmakerCirclet.png"
   },
   {
    "id": "DA_19_HitmakerCrown",
    "name": "Hitmaker Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6953,24 +7504,30 @@
     "trait"
    ],
    "desc": "Gain a Hitmaker Emblem, an Infinity Edge, and a Senna.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_HitmakerCrown.png"
   },
   {
    "id": "DA_HoldTheLine",
    "name": "Hold the Line",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Allies  in your back 2 rows gain 11% Ability Power and 11% Attack Damage for each ally that starts combat in your front row.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HoldTheLine.png"
   },
   {
    "id": "DA_19_IllBeatsCirclet",
    "name": "Illbeats Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -6979,12 +7536,15 @@
     "trait"
    ],
    "desc": "Gain an Illbeats Emblem, a Tear Of The Goddess, and a Draven.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_IllBeatsCirclet.png"
   },
   {
    "id": "DA_19_IllBeatsCrown",
    "name": "Illbeats Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -6992,12 +7552,15 @@
     "trait"
    ],
    "desc": "Gain an Illbeats Emblem, a Spear of Shojin, and a Draven.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_IllBeatsCrown.png"
   },
   {
    "id": "DA_InvestedPlus",
    "name": "Invested+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -7005,12 +7568,15 @@
     "econ"
    ],
    "desc": "Gain 26 gold. At the start of each round, gain 1 Shop reroll for every 10 gold above 50 (max 80 gold).",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_InvestedPlus.png"
   },
   {
    "id": "DA_InvestedPlusPlus",
    "name": "Invested++",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -7018,23 +7584,29 @@
     "econ"
    ],
    "desc": "Gain 45 gold. At the start of each round, gain 1 Shop reroll for every 10 gold above 50 (max 80 gold).",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_InvestedPlusPlus.png"
   },
   {
    "id": "DA_InvestmentStrategy",
    "name": "Investment Strategy II",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Your champions gain 10 permanent max health per interest you earn. Your max interest is increased by 2. Gain 6 gold now.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_InvestmentStrategy.png"
   },
   {
    "id": "DA_19_IonicSparkCirclet",
    "name": "Ionic Spark Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7043,12 +7615,15 @@
     "trait"
    ],
    "desc": "Gain an Ionic Spark Emblem, a Needlessly Large Rod, and a Briar.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_IonicSparkCirclet.png"
   },
   {
    "id": "DA_19_IonicSparkCrown",
    "name": "Ionic Spark Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7056,12 +7631,15 @@
     "trait"
    ],
    "desc": "Gain an Ionic Spark Emblem, a Negatron Cloak, and an Elise.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_IonicSparkCrown.png"
   },
   {
    "id": "DA_19_IonicSparkPrismaticTour",
    "name": "Ionic Spark Prismatic Tour",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7069,12 +7647,15 @@
     "trait"
    ],
    "desc": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold.\r\n\r\n<rules>With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_IonicSparkPrismaticTour.png"
   },
   {
    "id": "DA_19_IonicSparkPrismaticTourPlus",
    "name": "Ionic Spark Prismatic Tour+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7083,12 +7664,15 @@
     "trait"
    ],
    "desc": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold.\r\n\r\n<rules>With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_IonicSparkPrismaticTourPlus.png"
   },
   {
    "id": "DA_19_JazzCirclet",
    "name": "Jazz Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7097,12 +7681,15 @@
     "trait"
    ],
    "desc": "Gain a Jazz Emblem, a Recurve Bow, and a Bard.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_JazzCirclet.png"
   },
   {
    "id": "DA_19_JazzCrown",
    "name": "Jazz Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7110,24 +7697,30 @@
     "trait"
    ],
    "desc": "Gain a Jazz Emblem, a Spirit Visage, and a Galio.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_JazzCrown.png"
   },
   {
    "id": "DA_JeweledLotus_II",
    "name": "Jeweled Lotus II",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 25% Critical Strike Chance, 10% Critical Strike Damage, and <Keyword>Precision</>.\r\n\r\n<Rules>Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_JeweledLotus_II.png"
   },
   {
    "id": "DA_19_KDACirclet",
    "name": "K/DA Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "3-2",
     "4-2"
@@ -7136,12 +7729,15 @@
     "trait"
    ],
    "desc": "Gain a K/DA Emblem, a Needlessly Large Rod, and a Kai'Sa.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_KDACirclet.png"
   },
   {
    "id": "DA_19_KDACrown",
    "name": "K/DA Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1"
    ],
@@ -7149,12 +7745,15 @@
     "trait"
    ],
    "desc": "Gain a K/DA Emblem, a Needlessly Large Rod, and a Neeko.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_KDACrown.png"
   },
   {
    "id": "DA_19_KDAPrismaticTour",
    "name": "K/DA Prismatic Tour",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1"
    ],
@@ -7162,12 +7761,15 @@
     "trait"
    ],
    "desc": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold.\r\n\r\n<rules>Reach </>21 <rules>star levels of K/DA champions!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_KDAPrismaticTour.png"
   },
   {
    "id": "DA_19_KDAPrismaticTourPlus",
    "name": "K/DA Prismatic Tour+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "3-2"
    ],
@@ -7175,12 +7777,15 @@
     "trait"
    ],
    "desc": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 1 Tiny Duplicators, 1 Lesser Champion Duplicators, and 6 free rerolls.\r\n\r\n<rules>Reach </>21 <rules>star levels of K/DA champions!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_KDAPrismaticTourPlus.png"
   },
   {
    "id": "DA_LevelUp",
    "name": "Level Up!",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7188,12 +7793,15 @@
     "econ"
    ],
    "desc": "When you buy XP, gain an additional 2. Gain 10 immediately.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LevelUp.png"
   },
   {
    "id": "DA_LivingForge",
    "name": "Living Forge",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7201,12 +7809,15 @@
     "item"
    ],
    "desc": "Gain an Artifact Anvil now and after every 10 player combats.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LivingForge.png"
   },
   {
    "id": "DA_LuckyGloves",
    "name": "Lucky Gloves",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7214,12 +7825,15 @@
     "item"
    ],
    "desc": "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves and 4 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LuckyGloves.png"
   },
   {
    "id": "DA_LuckyGlovesPlus",
    "name": "Lucky Gloves+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7228,35 +7842,44 @@
     "item"
    ],
    "desc": "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves now, then another after 4 player combats.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LuckyGlovesPlus.png"
   },
   {
    "id": "DA_LuxurySubscription",
    "name": "Luxury Subscription",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a package containing a 5-cost champion, a 2-star 1-cost champion, and 5 gold.\r\n\r\nAt the start of the next 2 stages, gain the package again.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LuxurySubscription.png"
   },
   {
    "id": "DA_MadScience",
    "name": "Mad Science",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Each ally randomly becomes huge or tiny.\r\n\r\nHuge units gain 12% max Health and 20% Attack Damage and Ability Power. Tiny units gain 11% Durability and 20% Attack Speed",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MadScience.png"
   },
   {
    "id": "DA_Augment19_Manager_ManagementTrack",
    "name": "Management Track",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -7264,12 +7887,15 @@
     "trait"
    ],
    "desc": "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 50% chance to gain 1 gold. \r\n\r\nAfter collecting 35 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Augment19_Manager_ManagementTrack.png"
   },
   {
    "id": "DA_Augment19_Manager_ManagementTrackPlus",
    "name": "Management Track+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "4-2"
    ],
@@ -7277,12 +7903,15 @@
     "trait"
    ],
    "desc": "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 50% chance to gain 1 gold. \r\n\r\nAfter collecting 25 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Augment19_Manager_ManagementTrackPlus.png"
   },
   {
    "id": "DA_Min_Max",
    "name": "Min-Max",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -7290,12 +7919,15 @@
     "item"
    ],
    "desc": "Gain a Golden Item Remover, 4 random components, and 4 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Min_Max.png"
   },
   {
    "id": "DA_MoneyMonsoon",
    "name": "Money Monsoon",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -7303,12 +7935,15 @@
     "econ"
    ],
    "desc": "Gain 7 gold now and every round for the rest of the game.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MoneyMonsoon.png"
   },
   {
    "id": "DA_NestingAnvils",
    "name": "Nesting Anvils",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -7316,12 +7951,15 @@
     "item"
    ],
    "desc": "Gain an Artifact Anvil. After you open it, gain a Component Anvil. After you open that, gain 6 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_NestingAnvils.png"
   },
   {
    "id": "DA_NestingAnvilsPlus",
    "name": "Nesting Anvils+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -7329,12 +7967,15 @@
     "item"
    ],
    "desc": "Gain an Artifact Anvil. After you open it, gain a Component Anvil. After you open that, gain 8 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_NestingAnvilsPlus.png"
   },
   {
    "id": "DA_OneBuffTwoBuff",
    "name": "One Buff Two Buff",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7343,12 +7984,15 @@
     "item"
    ],
    "desc": "Gain a Red Buff, a Blue Buff, and a Champion Duplicator.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_OneBuffTwoBuff.png"
   },
   {
    "id": "DA_TrueDamage19_PainIntoPassion",
    "name": "Pain into Passion",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7356,23 +8000,29 @@
     "trait"
    ],
    "desc": "On the A-Side, True Damage champions gain 1% Attack Speed and 10 Health for every 30 Bling collected. On the B-Side, gain 3 Gold after losing combat. \r\n\r\nGain a Kennen, a Qiyana, and a Senna.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TrueDamage19_PainIntoPassion.png"
   },
   {
    "id": "DA_PandorasBox",
    "name": "Pandora's Box",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Then reforge all of your items, gain a random gold augment, and gain a random completed item.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PandorasBox.png"
   },
   {
    "id": "DA_PandorasItemsIII",
    "name": "Pandora's Items III",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -7381,12 +8031,15 @@
     "item"
    ],
    "desc": "Round start: items on your bench are randomized.\r\n\r\nGain 1 Radiant item.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PandorasItemsIII.png"
   },
   {
    "id": "DA_19_PentakillCirclet",
    "name": "Pentakill Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7395,12 +8048,15 @@
     "trait"
    ],
    "desc": "Gain a Pentakill Emblem, a Negatron Cloak, and a Viego.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_PentakillCirclet.png"
   },
   {
    "id": "DA_19_PentakillCrown",
    "name": "Pentakill Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7408,12 +8064,15 @@
     "trait"
    ],
    "desc": "Gain a Pentakill Emblem, a Recurve Bow, and a Gnar.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_PentakillCrown.png"
   },
   {
    "id": "DA_19_PentakillPrismaticTour",
    "name": "Pentakill Prismatic Tour",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7421,12 +8080,15 @@
     "trait"
    ],
    "desc": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold.\r\n\r\n<rules>With 7 Pentakill active, have the Lightbringer get kills and reach level 10!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_PentakillPrismaticTour.png"
   },
   {
    "id": "DA_19_PentakillPrismaticTourPlus",
    "name": "Pentakill Prismatic Tour+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7435,34 +8097,43 @@
     "trait"
    ],
    "desc": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 10 gold.\r\n\r\n<rules>With 7 Pentakill active, have the Lightbringer get kills and reach level 10!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_PentakillPrismaticTourPlus.png"
   },
   {
    "id": "DA_PrismaticDestiny",
    "name": "Prismatic Destiny",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random Prismatic Augment and 2 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PrismaticDestiny.png"
   },
   {
    "id": "DA_PrismaticDestinyPlus",
    "name": "Prismatic Destiny+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a random Prismatic Augment and 7 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PrismaticDestinyPlus.png"
   },
   {
    "id": "DA_PrismaticTicket",
    "name": "Prismatic Ticket",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -7471,12 +8142,15 @@
     "econ"
    ],
    "desc": "Each time your shop is rerolled you have a 45% chance to gain a free reroll.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PrismaticTicket.png"
   },
   {
    "id": "DA_19_PyramidScheme",
    "name": "Pyramid Scheme",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "4-2"
    ],
@@ -7484,12 +8158,15 @@
     "econ"
    ],
    "desc": "After fighting a player who isn't in the Pyramid Scheme, steal 3 gold from them and give them a weaker copy of this augment. \r\n\r\nRound Start: Gain 1 gold per player in the Scheme, or 10 gold if all players are in the Scheme",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_PyramidScheme.png"
   },
   {
    "id": "DA_RadiantRascal",
    "name": "Radiant Rascal",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7498,12 +8175,15 @@
     "item"
    ],
    "desc": "Gain a Radiant Thief's Gloves item. This equips 2 random Radiant items every round.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_RadiantRascal.png"
   },
   {
    "id": "DA_RadiantRelic",
    "name": "Radiant Relics",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -7513,12 +8193,15 @@
     "item"
    ],
    "desc": "Choose 1 of 5 Radiant Items. Gain a Magnetic Remover.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_RadiantRelic.png"
   },
   {
    "id": "DA_19_RenegadeCirclet",
    "name": "Renegade Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7527,12 +8210,15 @@
     "trait"
    ],
    "desc": "Gain a Renegade Emblem, a Sparring Gloves, and a 2-star Qiyana.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_RenegadeCirclet.png"
   },
   {
    "id": "DA_19_RenegadeCrown",
    "name": "Renegade Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7540,12 +8226,15 @@
     "trait"
    ],
    "desc": "Gain a Renegade Emblem, a Hand of Justice, and a Qiyana.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_RenegadeCrown.png"
   },
   {
    "id": "DA_19_DemonVisionCirclet",
    "name": "Rock Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7554,12 +8243,15 @@
     "trait"
    ],
    "desc": "Gain a Rock Emblem, a Needlessly Large Rod, and a Swain.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_DemonVisionCirclet.png"
   },
   {
    "id": "DA_19_DemonVisionCrown",
    "name": "Rock Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7567,23 +8259,29 @@
     "trait"
    ],
    "desc": "Gain a Rock Emblem, a Hand Of Justice, and a Camille.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_DemonVisionCrown.png"
   },
   {
    "id": "DA_Royalties",
    "name": "Royalties",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a Tactician’s Crown and 2 gold. Every round for the rest of the game, gain 2 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Royalties.png"
   },
   {
    "id": "DA_ShimmerscaleEssence",
    "name": "Shimmerscale Essence",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7591,12 +8289,15 @@
     "item"
    ],
    "desc": "Gain a Gambler's Blade. After 6 player combats, gain a Mogul's Mail.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ShimmerscaleEssence.png"
   },
   {
    "id": "DA_ShoppingSpree",
    "name": "Shopping Spree",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7604,12 +8305,15 @@
     "econ"
    ],
    "desc": "When you level up, gain a number of Shop refreshes equal to your level +1. Gain 7 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ShoppingSpree.png"
   },
   {
    "id": "DA_19_MosherCirclet",
    "name": "Slayer Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7618,12 +8322,15 @@
     "trait"
    ],
    "desc": "Gain a Slayer Emblem, a Chain Vest, and a Briar.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_MosherCirclet.png"
   },
   {
    "id": "DA_19_MosherCrown",
    "name": "Slayer Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7631,24 +8338,30 @@
     "trait"
    ],
    "desc": "Gain a Slayer Emblem, a Titan's Resolve, and a Camille.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_MosherCrown.png"
   },
   {
    "id": "DA_SoulAwakening",
    "name": "Soul Awakening",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Combat start: Your team gains 1.5% Attack Damage and Ability Power per second for 10 seconds. At max stacks, deal 10% bonus true damage.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SoulAwakening.png"
   },
   {
    "id": "DA_StarOfTheShow",
    "name": "Star of the Show",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7657,24 +8370,30 @@
     "emblem"
    ],
    "desc": "Gain a 2-star 1-cost non-Tank champion and an Emblem for one of their traits. On Stage 3-1, gain 6 more copies of that champion.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_StarOfTheShow.png"
   },
   {
    "id": "DA_DangerousDuetIII",
    "name": "Strange Duet III",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Allies that start combat isolated in pairs gain 8% Durability and 14% Damage Amp.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DangerousDuetIII.png"
   },
   {
    "id": "DA_SweetTreats",
    "name": "Sweet Treats",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7683,12 +8402,15 @@
     "item"
    ],
    "desc": "Gain an Artifact anvil. Your team gains 16 Health for each item equipped on champions.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SweetTreats.png"
   },
   {
    "id": "DA_19_SwiftstrikerCirclet",
    "name": "Swiftstriker Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7697,12 +8419,15 @@
     "trait"
    ],
    "desc": "Gain a Swiftstriker Emblem, a Recurve Bow, and a Bard.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_SwiftstrikerCirclet.png"
   },
   {
    "id": "DA_19_SwiftstrikerCrown",
    "name": "Swiftstriker Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7710,12 +8435,15 @@
     "trait"
    ],
    "desc": "Gain a Swiftstriker Emblem, a Rabadon's Deathcap, and a Bard.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_SwiftstrikerCrown.png"
   },
   {
    "id": "DA_SwordOverflow",
    "name": "Sword Overflow",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7724,24 +8452,30 @@
     "item"
    ],
    "desc": "Gain 4 BF Swords. Your BF Swords grant +4% Attack Speed.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SwordOverflow.png"
   },
   {
    "id": "DA_TonsOfStatsII",
    "name": "TONS of Stats!",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 88 Health, 8% Attack Damage, 8% Ability Power, 8 Armor, 8 Magic Resist, 8% Attack Speed, and 8 Mana.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TonsOfStatsII.png"
   },
   {
    "id": "DA_TacticiansKitchen",
    "name": "Tactician's Kitchen",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7749,12 +8483,15 @@
     "item"
    ],
    "desc": "Gain a random Emblem. After 3 rounds, gain a Tactician's Cape.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TacticiansKitchen.png"
   },
   {
    "id": "DA_GoldenEgg",
    "name": "The Golden Egg",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -7762,12 +8499,15 @@
     "econ"
    ],
    "desc": "Gain a golden egg that hatches in 11 rounds for a huge amount of loot. Winning player combat speeds up the hatch timer by an extra round.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GoldenEgg.png"
   },
   {
    "id": "DA_Heavenscale19_TheImmortalJourney",
    "name": "The Immortal Journey",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -7775,12 +8515,15 @@
     "trait"
    ],
    "desc": "Gain a Xayah, a Spear of Shojin and 10 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Heavenscale19_TheImmortalJourney.png"
   },
   {
    "id": "DA_TheTraitTree",
    "name": "The Trait Tree",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7788,12 +8531,15 @@
     "item"
    ],
    "desc": "Gain 3 random Emblems and 2 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TheTraitTree.png"
   },
   {
    "id": "DA_TheTraitTreePlus",
    "name": "The Trait Tree+",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -7801,12 +8547,15 @@
     "item"
    ],
    "desc": "Gain 3 random Emblems, a Reforger, and 4 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TheTraitTreePlus.png"
   },
   {
    "id": "DA_ThreeStepsAhead",
    "name": "Three Steps Ahead",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -7814,23 +8563,29 @@
     "item"
    ],
    "desc": "The next 3 times you lose a player combat, gain a 5-cost champion and 2 components.\r\n\r\n<rules>Space Gods Tactician's Crown, 2026</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ThreeStepsAhead.png"
   },
   {
    "id": "DA_TraitLadder",
    "name": "Trait Ladder",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random emblem. After fielding 2 non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TraitLadder.png"
   },
   {
    "id": "DA_19_TrueDamageCirclet",
    "name": "True Damage Circlet",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7839,12 +8594,15 @@
     "trait"
    ],
    "desc": "Gain a True Damage Emblem, a Giant's Belt, and an Ekko.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_TrueDamageCirclet.png"
   },
   {
    "id": "DA_19_TrueDamageCrown",
    "name": "True Damage Crown",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7852,12 +8610,15 @@
     "trait"
    ],
    "desc": "Gain a True Damage Emblem, an Infinity Edge, and a Senna.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_TrueDamageCrown.png"
   },
   {
    "id": "DA_19_TrueDamagePrismaticTour",
    "name": "True Damage Prismatic Tour",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -7865,12 +8626,15 @@
     "trait"
    ],
    "desc": "Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold.\r\n\r\n<rules>Hit the right sequence of wins and losses with 5 True Damage active!</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_19_TrueDamagePrismaticTour.png"
   },
   {
    "id": "DA_Oceansong19_EconAugment",
    "name": "Unearthed Treasure",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7878,12 +8642,15 @@
     "trait"
    ],
    "desc": "After player combat, each unique Beach Pop champion empowered by a Beach Pop instrument has a chance to uncover some loot! Gain a Taric, a Zoe, and a Renekton.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Oceansong19_EconAugment.png"
   },
   {
    "id": "DA_UpwardMobility",
    "name": "Upward Mobility",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7891,12 +8658,15 @@
     "econ"
    ],
    "desc": "Buying XP costs 1 less. Gain 2 Health and 2 Shop rerolls whenever you level up.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_UpwardMobility.png"
   },
   {
    "id": "DA_UrfsGrabBag",
    "name": "Urf's Grab Bag",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7906,24 +8676,30 @@
     "trait"
    ],
    "desc": "Gain 1 Spatula, 3 random components, and 5 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_UrfsGrabBag.png"
   },
   {
    "id": "DA_VerticalityIII",
    "name": "Verticality III",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Champions gain 3.5% Attack Damage, 3.5% Ability Power, 3 Armor, and 3 Magic Resist for each ally that shares a trait with them.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_VerticalityIII.png"
   },
   {
    "id": "DA_WandOverflow",
    "name": "Wand Overflow",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -7932,12 +8708,15 @@
     "item"
    ],
    "desc": "Gain 4 Needlessly Large Rods. Your Needlessly Large Rods grant +5% Attack Speed.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_WandOverflow.png"
   },
   {
    "id": "DA_WeStickTogether",
    "name": "We Stick Together",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -7945,67 +8724,85 @@
     "item"
    ],
    "desc": "Gain an Emblem of a random trait and a completed item anvil. Allies with that trait gain 25% Attack Speed.\r\n \r\n\r\n<Rules>Into The Arcane Tactician's Crown, 2025</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_WeStickTogether.png"
   },
   {
    "id": "DA_WorththeWaitII",
    "name": "Worth the Wait II",
    "tier": "prismatic",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain 2 copies of a random 2-cost champion. Gain another copy of them at the start of each round for the rest of the game.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_WorththeWaitII.png"
   },
   {
    "id": "DA_ThreeFourTime",
    "name": "3/4 Time",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain 3 gold, 3 player Health, and 3 rerolls now, and a random 3-cost champion in 4 rounds.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ThreeFourTime.png"
   },
   {
    "id": "DA_FourFourTime",
    "name": "4/4 Time",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain 4 gold, 4 player Health, and 4 rerolls now, and a random 4-cost champion in 4 rounds.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FourFourTime.png"
   },
   {
    "id": "DA_AugmentedPower",
    "name": "Augmented Power",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Your next augment is one tier higher.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_AugmentedPower.png"
   },
   {
    "id": "DA_Olaf19_HeroAugment",
    "name": "Axe Crescendo",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain an Olaf. Your strongest Olaf becomes a ranged Attack Marksman with a single target Ability that gets stronger with each cast.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Olaf19_HeroAugment.png"
   },
   {
    "id": "DA_BackupBows",
    "name": "Backup Bows",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8013,12 +8810,15 @@
     "item"
    ],
    "desc": "Gain a Recurve Bow. After your champions attack 1000 times, get 2 more.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BackupBows.png"
   },
   {
    "id": "DA_BandOfThieves",
    "name": "Band of Thieves",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -8028,12 +8828,15 @@
     "item"
    ],
    "desc": "Gain 1 Thief's Gloves.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BandOfThieves.png"
   },
   {
    "id": "DA_BeltSmith1",
    "name": "Beltsmith",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -8041,68 +8844,86 @@
     "item"
    ],
    "desc": "Gain 1 random completed item that builds from Giant's Belt.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BeltSmith1.png"
   },
   {
    "id": "DA_Elise19_HeroAugment",
    "name": "Bite Marks",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain an Elise. Your strongest Elise becomes a Magic Assassin with a bite that she recasts on low Health enemies on kill.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Elise19_HeroAugment.png"
   },
   {
    "id": "DA_VIPAccess",
    "name": "Blind Box",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random Gold Augment, but lose 5 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_VIPAccess.png"
   },
   {
    "id": "DA_VIPAccessPlus",
    "name": "Blind Box",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a random Gold Augment, but lose 8 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_VIPAccessPlus.png"
   },
   {
    "id": "DA_VIPAccessPlusPlus",
    "name": "Blind Box",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a random Gold Augment, but lose 14 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_VIPAccessPlusPlus.png"
   },
   {
    "id": "DA_BoxingLessons",
    "name": "Boxing Lessons",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 30 Health for each ally that starts combat in the front row.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BoxingLessons.png"
   },
   {
    "id": "DA_BranchingOut",
    "name": "Branching Out",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8110,12 +8931,15 @@
     "emblem"
    ],
    "desc": "Gain a random Emblem.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BranchingOut.png"
   },
   {
    "id": "DA_BranchingOutPlus",
    "name": "Branching Out+",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -8123,25 +8947,31 @@
     "emblem"
    ],
    "desc": "Gain a random Emblem and a Reforger.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_BranchingOutPlus.png"
   },
   {
    "id": null,
    "name": "Bundle o' Shrooms",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [
     "econ"
    ],
-   "desc": null,
+   "desc": "Gain 6 mushrooms, which each grant either 1 reroll, 2 XP, or 3 Tactician Health. Mushrooms have a small chance to be HUGE and grant double loot.",
+   "desc_source": "tft_flow",
+   "offerable": true,
    "icon": null
   },
   {
    "id": "DA_CalledShot",
    "name": "Called Shot",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8149,12 +8979,15 @@
     "econ"
    ],
    "desc": "Set your win streak to +4. Gain 4 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CalledShot.png"
   },
   {
    "id": "DA_CapitalGainsI",
    "name": "Capital Gains",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8162,23 +8995,29 @@
     "econ"
    ],
    "desc": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 100% of the stored gold. Gain 1 gold now.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CapitalGainsI.png"
   },
   {
    "id": "DA_CaretakersAlly",
    "name": "Caretaker's Ally",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random 2-cost champion now. Gain the same one again every time you level up.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CaretakersAlly.png"
   },
   {
    "id": "DA_CarveAPath",
    "name": "Carve a Path",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8186,12 +9025,15 @@
     "item"
    ],
    "desc": "Gain a B.F. Sword. After your champions deal 65000 physical damage, gain 2 more.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CarveAPath.png"
   },
   {
    "id": "DA_CasterApprentice",
    "name": "Caster Apprentice",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -8199,24 +9041,30 @@
     "item"
    ],
    "desc": "Gain a Tear Of The Goddess. After 3 player combats, gain a Needlessly Large Rod.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CasterApprentice.png"
   },
   {
    "id": "DA_CelestialBlessingI",
    "name": "Celestial Blessing",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 12% Omnivamp. Excess healing is converted to a shield up to 200 Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CelestialBlessingI.png"
   },
   {
    "id": "DA_ChampDelivery",
    "name": "Champ Delivery",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8224,12 +9072,15 @@
     "econ"
    ],
    "desc": "Gain 3 2-cost champions. After 6 rounds, gain 3 more.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ChampDelivery.png"
   },
   {
    "id": "DA_ChampDeliveryPlus",
    "name": "Champ Delivery+",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -8237,12 +9088,15 @@
     "econ"
    ],
    "desc": "Gain 3 3-cost champions. After 6 rounds, gain 3 more.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ChampDeliveryPlus.png"
   },
   {
    "id": "DA_ChampDeliveryPlusPlus",
    "name": "Champ Delivery++",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -8250,35 +9104,44 @@
     "econ"
    ],
    "desc": "Gain 3 4-cost champions. After 6 rounds, gain 3 more.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ChampDeliveryPlusPlus.png"
   },
   {
    "id": "DA_CheatCode",
    "name": "Cheat Code",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CheatCode.png"
   },
   {
    "id": "DA_Corrosion",
    "name": "Corrosion",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Enemies in the first two rows lose 3 Armor and Magic Resist every 2 seconds.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Corrosion.png"
   },
   {
    "id": "DA_CraftedCrafting",
    "name": "Crafted Crafting",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8286,25 +9149,31 @@
     "econ"
    ],
    "desc": "Whenever you craft a completed item, gain 2 rerolls.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CraftedCrafting.png"
   },
   {
    "id": null,
    "name": "Crit Rune",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [
     "econ"
    ],
-   "desc": null,
+   "desc": "Gain 8 gold. Your team gains 1% Critical Strike Chance.",
+   "desc_source": "tft_flow",
+   "offerable": true,
    "icon": null
   },
   {
    "id": "DA_CritQuintessence",
    "name": "Crit Rune+",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -8312,34 +9181,43 @@
     "econ"
    ],
    "desc": "Gain 14 gold. Your team gains 1% Critical Strike Chance.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_CritQuintessence.png"
   },
   {
    "id": "DA_Lillia19_HeroAugment",
    "name": "Dancin' n' Prancin'",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a Lillia. Your strongest Lillia becomes a Magic Fighter that prances around the board and deals stacking magic damage over time.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Lillia19_HeroAugment.png"
   },
   {
    "id": "DA_Dummify",
    "name": "Dummify",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Lose all champions on your board and bench. Gain a Training Dummy with 60% of their combined health. The dummy gains 1150 Health per stage. Gain a random non-tank 2-star 2 cost champion.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Dummify.png"
   },
   {
    "id": "DA_ElectrochargeI",
    "name": "Electrocharge",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -8347,23 +9225,29 @@
    ],
    "tags": [],
    "desc": "Every 4 attacks an ally takes, they deal 25-80 (based on current Stage) magic damage to nearby enemies (1 second cooldown).",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ElectrochargeI.png"
   },
   {
    "id": "DA_Expedition",
    "name": "Expedition",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "At the start of every round, lose the champion in the rightmost bench slot. After losing 33 gold of champions in this way, gain a powerful reward. Gain a 3-cost champion now.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Expedition.png"
   },
   {
    "id": "DA_ExtraBuckles",
    "name": "Extra Buckles",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8371,25 +9255,31 @@
     "item"
    ],
    "desc": "Gain a Giant's Belt. After your champions take 75000 damage, get 2 more.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ExtraBuckles.png"
   },
   {
    "id": null,
    "name": "Feeling Lucky",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [
     "econ"
    ],
-   "desc": null,
+   "desc": "Gain 12 gold, then flip a coin. If heads, gain 4 more gold.",
+   "desc_source": "tft_flow",
+   "offerable": true,
    "icon": null
   },
   {
    "id": "DA_FeelingLucky",
    "name": "Feeling Lucky+",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -8397,12 +9287,15 @@
     "econ"
    ],
    "desc": "Gain 18 gold, then flip a coin. If heads, gain 6 more gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FeelingLucky.png"
   },
   {
    "id": "DA_FighterApprentice",
    "name": "Fighter Apprentice",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -8410,36 +9303,45 @@
     "item"
    ],
    "desc": "Gain Sparring Gloves. After 3 player combats, gain a Chain Vest.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FighterApprentice.png"
   },
   {
    "id": "DA_FighterFlight",
    "name": "Fighter Flight",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your Fighters and Assassins move faster and gain 10% Attack Speed. These bonuses are doubled while below 50% Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FighterFlight.png"
   },
   {
    "id": "DA_FindYourCenter",
    "name": "Find Your Center",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your champion that starts combat in the center of the front row gains 15% Damage Amp and 25% max Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FindYourCenter.png"
   },
   {
    "id": "DA_FlowingTears",
    "name": "Flowing Tears",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8447,35 +9349,44 @@
     "item"
    ],
    "desc": "Gain a Tear of the Goddess. After your champions spend 7000 Mana, gain 2 more.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FlowingTears.png"
   },
   {
    "id": "DA_FocusedFire",
    "name": "Focused Fire",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Your team gains 10% Attack Damage. Every 5 seconds, they gain 4% more.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FocusedFire.png"
   },
   {
    "id": "DA_ForgeAFriend",
    "name": "Forge A Friend",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "The next 1-cost champion you buy is 3-star. Gain 5 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ForgeAFriend.png"
   },
   {
    "id": "DA_FutureFocused",
    "name": "Future Focused",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8483,70 +9394,88 @@
     "econ"
    ],
    "desc": "Your Tactician loses 20 Health, but after 5 player combats, gain 3 4-cost champions and 5 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_FutureFocused.png"
   },
   {
    "id": "DA_GlassCannon_Silver",
    "name": "Glass Cannon",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Allies that start combat in the back row begin combat at 80% Health but gain 16% Damage Amp.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GlassCannon_Silver.png"
   },
   {
    "id": "DA_GoodForSomethingI",
    "name": "Good For Something",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Champions that aren't holding items have a 45% chance to drop 1 gold on death.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GoodForSomethingI.png"
   },
   {
    "id": "DA_GroupHugI",
    "name": "Group Hug",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Combat start: Allies grant other adjacent allies 7 Armor and Magic Resist. This effect stacks.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_GroupHugI.png"
   },
   {
    "id": "DA_Kennen19_HeroAugment",
    "name": "He's Electric",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a Kennen. Your strongest Kennen becomes a Magic Assassin who permanently adds True Damage to his Ability on kills.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Kennen19_HeroAugment.png"
   },
   {
    "id": "DA_HealingOrbsI",
    "name": "Healing Orbs",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "When an enemy dies, a nearby ally is healed for 250 Health.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_HealingOrbsI.png"
   },
   {
    "id": "DA_IronAssets",
    "name": "Iron Assets",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8554,12 +9483,15 @@
     "item"
    ],
    "desc": "Gain a component anvil and 3 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_IronAssets.png"
   },
   {
    "id": "DA_ItemGrabBag",
    "name": "Item Grab Bag",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8567,12 +9499,15 @@
     "item"
    ],
    "desc": "Gain 1 random completed item.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ItemGrabBag.png"
   },
   {
    "id": "DA_Steamroll",
    "name": "Keeping Tempo",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8580,12 +9515,15 @@
     "econ"
    ],
    "desc": "After winning player combat, gain a free Shop reroll.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Steamroll.png"
   },
   {
    "id": "DA_KickStart",
    "name": "Kick Start",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8593,12 +9531,15 @@
     "econ"
    ],
    "desc": "Gain a random 2-star 2-cost champion and 1 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_KickStart.png"
   },
   {
    "id": "DA_Kingslayer",
    "name": "Kingslayer",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
@@ -8607,12 +9548,15 @@
     "econ"
    ],
    "desc": "After winning player combat, gain 1 gold. If they had more health than you, gain 6 Gold instead. Gain 1 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Kingslayer.png"
   },
   {
    "id": "DA_KnowledgeDownload",
    "name": "Knowledge Download",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -8620,12 +9564,15 @@
     "econ"
    ],
    "desc": "Gain 20 XP.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_KnowledgeDownload.png"
   },
   {
    "id": "DA_LateGameSpecialist",
    "name": "Late Game Specialist",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -8633,12 +9580,15 @@
     "econ"
    ],
    "desc": "When you reach Level 9, gain 27 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LateGameSpecialist.png"
   },
   {
    "id": "DA_LatentForge",
    "name": "Latent Forge",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8646,23 +9596,29 @@
     "item"
    ],
    "desc": "After 8 player combats, gain an Artifact Anvil.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_LatentForge.png"
   },
   {
    "id": "DA_MakeshiftArmorI",
    "name": "Makeshift Armor",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Champions without items equipped gain 30 Armor and Magic Resist.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MakeshiftArmorI.png"
   },
   {
    "id": "DA_MarksmanApprentice",
    "name": "Marksman Apprentice",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -8670,58 +9626,73 @@
     "item"
    ],
    "desc": "Gain a Recurve Bow. After 3 player combats, gain a B.F. Sword.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MarksmanApprentice.png"
   },
   {
    "id": "DA_MissedConnections",
    "name": "Missed Connections",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a copy of each 1-cost champion.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_MissedConnections.png"
   },
   {
    "id": "DA_OneTwosThree",
    "name": "One Twos Three",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain 2 1-cost champions, 2 2-cost champions, and 1 3-cost champion.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_OneTwosThree.png"
   },
   {
    "id": "DA_OneTwoFive",
    "name": "One, Two, Five!",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain 1 random component, 2 gold, and 1 random 5-cost champion.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_OneTwoFive.png"
   },
   {
    "id": "DA_PandorasBench",
    "name": "Pandora's Bench",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
    ],
    "tags": [],
    "desc": "At the start of every round, champions on the 3 rightmost bench slots transform into random champions of the same cost. Gain 1 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PandorasBench.png"
   },
   {
    "id": "DA_PandorasItemsI",
    "name": "Pandora's Items",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -8731,24 +9702,30 @@
     "item"
    ],
    "desc": "Round start: items on your bench are randomized.\r\n\r\nGain 1 random component.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PandorasItemsI.png"
   },
   {
    "id": "DA_PartialAscension",
    "name": "Partial Ascension",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "After 12 seconds of combat, your units gain 20% Damage Amp.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PartialAscension.png"
   },
   {
    "id": "DA_PatienceIsAVirtue",
    "name": "Patience Is A Virtue",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8756,114 +9733,141 @@
     "econ"
    ],
    "desc": "Gain 5 rerolls now. Each round, gain 1 free reroll if you did not buy a champion last round.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_PatienceIsAVirtue.png"
   },
   {
    "id": "DA_Sett19_HeroAugment",
    "name": "Punch Line",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a Sett. Your strongest Sett becomes an Attack Fighter with a punch that can execute enemies, making them fly away.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Sett19_HeroAugment.png"
   },
   {
    "id": null,
    "name": "Pyramid Scheme, Level 2",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1",
     "3-2",
     "4-2"
    ],
    "tags": [],
-   "desc": null,
+   "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 2 gold from them and give them a weaker copy of this augment. It's basically free money!",
+   "desc_source": "tft_flow",
+   "offerable": false,
    "icon": null
   },
   {
    "id": null,
    "name": "Pyramid Scheme, Level 3",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1",
     "3-2",
     "4-2"
    ],
    "tags": [],
-   "desc": null,
+   "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment. Just invite a few friends",
+   "desc_source": "tft_flow",
+   "offerable": false,
    "icon": null
   },
   {
    "id": null,
    "name": "Pyramid Scheme, Level 4",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1",
     "3-2",
     "4-2"
    ],
    "tags": [],
-   "desc": null,
+   "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment. Maybe try reaching out to some old college friends?",
+   "desc_source": "tft_flow",
+   "offerable": false,
    "icon": null
   },
   {
    "id": null,
    "name": "Pyramid Scheme, Level 5",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1",
     "3-2",
     "4-2"
    ],
    "tags": [],
-   "desc": null,
+   "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment. This is really starting to look more like a line scheme.",
+   "desc_source": "tft_flow",
+   "offerable": false,
    "icon": null
   },
   {
    "id": null,
    "name": "Pyramid Scheme, Level 6",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1",
     "3-2",
     "4-2"
    ],
    "tags": [],
-   "desc": null,
+   "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment. Fun fact: We added this augment to this set specifically because the set lead loves pyramid schemes.",
+   "desc_source": "tft_flow",
+   "offerable": false,
    "icon": null
   },
   {
    "id": null,
    "name": "Pyramid Scheme, Level 7",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1",
     "3-2",
     "4-2"
    ],
    "tags": [],
-   "desc": null,
+   "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal gold from them and give them a weaker copy of this augment. Please stop.",
+   "desc_source": "tft_flow",
+   "offerable": false,
    "icon": null
   },
   {
    "id": null,
    "name": "Pyramid Scheme, Level 8",
    "tier": "silver",
+   "tier_confirmed_by_second_source": false,
    "stages": [
     "2-1",
     "3-2",
     "4-2"
    ],
    "tags": [],
-   "desc": null,
+   "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment. No joke, please actually reach out to Riot. I want to know how you got here.",
+   "desc_source": "tft_flow",
+   "offerable": false,
    "icon": null
   },
   {
    "id": "DA_QuickStreaks",
    "name": "Quick Streaks",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8871,34 +9875,43 @@
     "econ"
    ],
    "desc": "You gain twice as much progress towards win and loss streaks. Gain 2 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_QuickStreaks.png"
   },
   {
    "id": "DA_Recombobulator",
    "name": "Recombobulator",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Gain 2 Magnetic Removers and 3 free rerolls.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_Recombobulator.png"
   },
   {
    "id": "DA_ReunionShowI",
    "name": "Reunion Show",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain 10 gold of champions that all share a trait.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_ReunionShowI.png"
   },
   {
    "id": "DA_RollingForDays",
    "name": "Rolling For Days",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -8907,45 +9920,57 @@
     "econ"
    ],
    "desc": "Gain 10 free Shop rerolls.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_RollingForDays.png"
   },
   {
    "id": "DA_SilverDestiny",
    "name": "Silver Destiny",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Gain a random Silver Augment and 2 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SilverDestiny.png"
   },
   {
    "id": "DA_SilverDestinyPlus",
    "name": "Silver Destiny+",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a random Silver Augment and 4 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SilverDestinyPlus.png"
   },
   {
    "id": "DA_SilverDestinyPlusPlus",
    "name": "Silver Destiny++",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
    "tags": [],
    "desc": "Gain a random Silver Augment and 7 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SilverDestinyPlusPlus.png"
   },
   {
    "id": "DA_SilverSpoon",
    "name": "Silver Spoon",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8953,12 +9978,15 @@
     "econ"
    ],
    "desc": "Gain 10 XP.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SilverSpoon.png"
   },
   {
    "id": "DA_SliceOfLife",
    "name": "Slice of Life",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -8966,23 +9994,29 @@
     "econ"
    ],
    "desc": "Twice per stage, gain a random champion. Its cost increases by Stage. This effect ends after receiving 1 5-cost champion.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SliceOfLife.png"
   },
   {
    "id": "DA_SlightlyMagicRoll",
    "name": "Slightly Magic Roll",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Roll a die. Gain rewards based on the number rolled.\r\n\r\n",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SlightlyMagicRoll.png"
   },
   {
    "id": "DA_SmallGrabBag",
    "name": "Small Grab Bag",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
@@ -8991,12 +10025,15 @@
     "item"
    ],
    "desc": "Gain 2 random item components.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SmallGrabBag.png"
   },
   {
    "id": "DA_StaffSmith1",
    "name": "Staffsmith",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -9004,35 +10041,44 @@
     "item"
    ],
    "desc": "Gain 1 random completed item that builds from Needlessly Large Rod.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_StaffSmith1.png"
   },
   {
    "id": "DA_StatsOnStats",
    "name": "Stats On Stats",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "Now and after every 5 rounds, gain 2 stat boosting consumables.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_StatsOnStats.png"
   },
   {
    "id": "DA_DangerousDuet",
    "name": "Strange Duet",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Allies that start combat isolated in pairs gain 3% Durability and 5% Damage Amp.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_DangerousDuet.png"
   },
   {
    "id": "DA_SwordSmith1",
    "name": "Swordsmith",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "4-2"
    ],
@@ -9040,12 +10086,15 @@
     "item"
    ],
    "desc": "Gain 1 random completed item that builds from B.F. Sword.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_SwordSmith1.png"
   },
   {
    "id": "DA_TankApprentice",
    "name": "Tank Apprentice",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2"
    ],
@@ -9053,36 +10102,45 @@
     "item"
    ],
    "desc": "Gain a Giant's Belt. After 3 player combats, gain a Negatron Cloak.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TankApprentice.png"
   },
   {
    "id": "DA_TeamBuilding",
    "name": "Team Building",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2"
    ],
    "tags": [],
    "desc": "Gain a Lesser Champion Duplicator. Gain another after 5 player combats.\r\n\r\n<Rules>This item allows you to copy a 3-cost or less champion.</>",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TeamBuilding.png"
   },
   {
    "id": "DA_TheDrop",
    "name": "The Drop",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "After 12 seconds of combat, your team heals 12% max Health and enemies take 8% max Health true damage.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TheDrop.png"
   },
   {
    "id": "DA_TheTower",
    "name": "The Tower",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1",
     "3-2",
@@ -9090,36 +10148,45 @@
    ],
    "tags": [],
    "desc": "Gain a giant Training Dummy. Every 4 seconds, it zaps the 3 nearest enemies dealing 5% max Health true damage.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TheTower.png"
   },
   {
    "id": "DA_TwinGuardians",
    "name": "Twin Guardians",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "If you have exactly 2 allies in your first row, grant them 100 Health, 35 Armor, and 35 Magic Resist.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_TwinGuardians.png"
   },
   {
    "id": "DA_VerticalityI",
    "name": "Verticality",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "3-2",
     "4-2"
    ],
    "tags": [],
    "desc": "Champions gain 1% Attack Damage, 1% Ability Power, 1.5 Armor, and 1.5 Magic Resist for each ally that shares a trait with them.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_VerticalityI.png"
   },
   {
    "id": "DA_WorldTour",
    "name": "World Tour",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
@@ -9127,17 +10194,22 @@
     "item"
    ],
    "desc": "After every 7 player combats, gain a completed item anvil.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_WorldTour.png"
   },
   {
    "id": "DA_YoungAndWildAndFree",
    "name": "Young and Wild and Free",
    "tier": "silver",
+   "tier_confirmed_by_second_source": true,
    "stages": [
     "2-1"
    ],
    "tags": [],
    "desc": "You can always move freely on Carousel rounds. Gain 5 gold.",
+   "desc_source": "data_dragon",
+   "offerable": true,
    "icon": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-augment/DA_YoungAndWildAndFree.png"
   }
  ]
