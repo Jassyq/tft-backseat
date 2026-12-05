@@ -1,0 +1,68 @@
+{
+ "generated": "2026-12-04",
+ "checks": {
+  "units": {
+   "data_dragon": 94,
+   "tft_flow": 94,
+   "matched_with_equal_cost": 94
+  },
+  "trait_membership_champion_pages_vs_trait_pages": {
+   "agree": 50,
+   "disagree": 0
+  },
+  "trait_breakpoints_vs_riot_match_data": {
+   "agree": 49,
+   "disagree": 0,
+   "no_riot_data": 1
+  },
+  "recipes_tft_flow_vs_community_dragon_set17_by_name": {
+   "agree": 36,
+   "disagree": 0,
+   "no_cdragon_recipe": 0
+  },
+  "items": {
+   "tft_flow": 175,
+   "with_id": 172,
+   "without_id": [
+    "Dr. Mundo's Record Contract",
+    "Bias Selector #1",
+    "Bias Selector #2"
+   ]
+  },
+  "augments": {
+   "tft_flow": 357,
+   "data_dragon": 345,
+   "tft_flow_without_data_dragon_id": [
+    "Bundle o' Shrooms",
+    "Crit Rune",
+    "Feeling Lucky",
+    "Gain 21 Gold",
+    "Gain 28 Gold",
+    "Pyramid Scheme, Level 2",
+    "Pyramid Scheme, Level 3",
+    "Pyramid Scheme, Level 4",
+    "Pyramid Scheme, Level 5",
+    "Pyramid Scheme, Level 6",
+    "Pyramid Scheme, Level 7",
+    "Pyramid Scheme, Level 8"
+   ],
+   "by_tier": {
+    "silver": 96,
+    "gold": 142,
+    "prismatic": 119
+   }
+  },
+  "augment_tiers_vs_tftactics_gg": {
+   "method": "one-off comparison of tier by augment name on 2026-12-04; not part of this script",
+   "names_compared": 337,
+   "conflicts": 0,
+   "names_not_covered_by_tftactics": 17
+  },
+  "riot_ids_missing_from_snapshot": {
+   "units": [],
+   "items": [],
+   "traits": []
+  }
+ },
+ "problems": []
+}

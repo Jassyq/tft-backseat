@@ -19,6 +19,13 @@ and all associated properties are trademarks or registered trademarks of Riot Ga
 Match data comes from the Riot Games API (development key, ranked TFT, Set 19). Static set data
 comes from Riot's Data Dragon; recipes from Community Dragon.
 
+## Set 19 static data (data/static/set19.json)
+Ids, names, costs and augment descriptions: Riot Data Dragon. Trait membership, breakpoints,
+item recipes and augment tiers: [TFT Flow](https://tftflow.com) public Set 19 pages (read once,
+54 pages, cached, 1.5 s apart). Augment tiers also spot-checked against
+[tftactics.gg](https://tftactics.gg/db/augments). Breakpoints are validated against Riot match
+data. If TFT Flow asks for removal or attribution changes, regenerate from another source.
+
 ## Set 19 constants (data/constants.json)
 Shop odds, pool sizes and XP costs were cross-checked on 2026-12-04 against TFT Flow, TFT
 Academy, TFT Analytics and the League of Legends Wiki; patch 19.1 changes via Rift Daily.

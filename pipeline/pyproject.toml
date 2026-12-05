@@ -12,6 +12,7 @@ dependencies = [
 [project.scripts]
 tft-static = "tft_pipeline.static_data:main"
 tft-collect = "tft_pipeline.riot_collect:main"
+tft-enrich = "tft_pipeline.static_enrich:main"
 
 [build-system]
 requires = ["uv_build>=0.11.28,<0.12.0"]

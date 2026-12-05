@@ -487,9 +487,14 @@ model. **Never cut:** explanations with sources, odds model, deployed app, Pages
 - [x] Apex ladders (challenger/grandmaster/master) are empty after the Dec 2 reset. The collector
       seeds from `tft-league-v1/entries/{DIAMOND,EMERALD,PLATINUM}/{I..IV}` instead (Platinum+
       matches MetaTFT's rank filter). Match samples therefore skew lower than the plan's Master+.
-- [x] Community Dragon `latest`/`pbe` had no Set 19 on Dec 4. Riot Data Dragon (`16.23.1` files)
-      does, with ids matching Riot match ids (`DA_Gnar19`, `DA_19_*` augments). It has no trait
-      membership or breakpoints, no item recipes and no augment tiers. `data/static/set19.json`
-      is built from it, with recipes joined by item name from an older Community Dragon set
-      (`recipes_verified: false`). Re-run `uv run tft-static` when Community Dragon publishes Set 19.
-
+- [x] Community Dragon `latest`/`pbe` had no Set 19 on Dec 4, and Riot Data Dragon (`16.23.1`)
+      has ids, names, costs and augment text but no trait membership/breakpoints, recipes or
+      augment tiers. `uv run tft-enrich` merges Data Dragon with TFT Flow's public Set 19 pages and
+      cross-checks the result (see `data/static/set19_validation.json`): 94/94 units agree on
+      name and cost, 50/50 traits agree between champion pages and trait pages, 49/49 traits with
+      Riot data have breakpoints that match Riot's `tier_total` and per-tier unit counts, all 36
+      non-emblem recipes match an independent Community Dragon source, and every unit, item and
+      trait id seen on Riot boards exists in the snapshot. Remaining soft spots: 12 augments and 3
+      non-combat items have no Data Dragon id (names and tiers only), Mystical Instrument has no
+      Riot data, and augment tiers rest on TFT Flow (337 names also match tftactics.gg).
+      Re-run `uv run tft-static` when Community Dragon publishes Set 19.
