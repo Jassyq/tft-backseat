@@ -30,7 +30,8 @@ export type GameState = {
 /** The slice of data/static/set19.json the engine reads. */
 export type StaticUnit = { id: string; name: string; cost: number; traits: string[]; unlockable: boolean }
 export type StaticItem = { id: string; name?: string; kind?: string; recipe: string[] | null }
-export type StaticData = { units: StaticUnit[]; items?: StaticItem[] }
+export type StaticTrait = { id: string; name: string; type?: string; breakpoints?: number[]; members?: string[] }
+export type StaticData = { units: StaticUnit[]; items?: StaticItem[]; traits?: StaticTrait[] }
 
 /** data/metatft/comp_paths.json */
 export type MetaComp = {

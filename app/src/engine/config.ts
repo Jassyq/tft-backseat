@@ -22,3 +22,9 @@ export const MAX_BUY_NEXT = 4
 
 /** A (comp, star, items) cell needs at least this many Riot boards before the model's effect is trusted; below it the ladder drops a condition. */
 export const MIN_CELL_N = 30
+
+/**
+ * An augment that is lower in MetaTFT's tiers is flagged when it adds at least this much (a probability, so 0.01 = one
+ * point) more to the player's top branch than the leading augment. A display threshold, not a model parameter.
+ */
+export const MIN_SHOWN_DELTA = 0.01
