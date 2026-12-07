@@ -408,11 +408,13 @@ player's words), `basis` (rule ids or data it rests on), a state, and `expect`. 
 and writes `tests/scenarios/REVIEW.md`, one row per scenario with the engine's answer next to the expectation.
 Jason approves or changes each one (flip `status` to `approved`, or edit `expect`); until then they are drafts, not
 ground truth.
-- 15 agree with the engine. 4 differ and are recorded as `known_gap` (the test fails if the engine starts to agree,
+- 17 agree with the engine. 2 differ and are recorded as `known_gap` (the test fails if the engine starts to agree,
   so the note cannot go stale): 05 (a 0.5-point ranking tie between Viego and Sett that the data decides against the
-  player), 08 (the player pushes a round before MetaTFT's median level time; `push_when_winning_with_spare_gold` is an
-  unverified guideline and is not implemented), 09 and 10 (with the carry at its target star the engine has no model
-  for what extra gold buys, so it saves at 22 HP and at 130 gold).
+  player) and 08 (the player pushes a round before MetaTFT's median level time; `push_when_winning_with_spare_gold` is
+  an unverified guideline and is not implemented).
+- Scenarios 09 and 10 used to differ: with the carry done the engine saved even at 22 HP or 130 gold. It now keeps only
+  what interest (50) or the next level on the path needs and spends the rest, or all of it at the low-HP line. It
+  gives no roll odds there, because the odds model only counts copies of the carry.
 - The scenarios found one engine bug, fixed in `advisor.ts`: with the carry done, the advice said "follow the path"
   but never levelled, and ignored `reroll_three_star_hit_level_up`.
 - **Sensitivity** (`tests/sweep.test.ts`, run with `SWEEP=1`; moves one setting and counts scenarios that change):

@@ -95,7 +95,30 @@ export function advise(input: AdvisorInput, state: GameState, branch: Branch, op
       headline = `${comp.carryName} is already at ${reach.targetStar}-star. Level to ${state.level + 1}: path says level ${state.level + 1} at ${nextLevelAt}.`
       reasons.push({ text: `MetaTFT median for ${comp.name}: level ${state.level + 1} at ${nextLevelAt}; it costs ${levelCost} gold.` })
     } else {
-      headline = `${comp.carryName} is already at ${reach.targetStar}-star. Save gold and follow the path.`
+      // Nothing left to buy for the carry. Gold only needs holding for interest or for a level still ahead on the path.
+      const done = `${comp.carryName} is already at ${reach.targetStar}-star.`
+      const cap = c.economy.interest.max * 10
+      const lowHp = opts.lowHpAt !== undefined && state.hp <= opts.lowHpAt
+      const levelAhead = !!nextLevelAt && !atOrPastNext
+      const keep = levelAhead && levelCost !== null ? Math.max(cap, levelCost) : cap
+      const spare = lowHp ? state.gold : Math.max(0, state.gold - keep)
+      if (spare >= reroll) {
+        action = 'roll'
+        if (lowHp) {
+          headline = `Roll now: HP ${state.hp} is low. Spend gold upgrading the rest of your board.`
+          reasons.push({ text: why('low_hp_roll_earlier'), ruleId: 'low_hp_roll_earlier' })
+        } else {
+          headline = `${done} Spend ${spare} gold on upgrades and keep ${keep}.`
+          reasons.push({
+            text:
+              `Interest stops growing at ${cap} gold` +
+              (levelAhead ? `, and level ${state.level + 1} (due ${nextLevelAt}) costs ${levelCost}.` : ', and the path has no later level-up to save for.'),
+          })
+        }
+        reasons.push({ text: 'No roll odds here: the odds model only counts copies of the carry.' })
+      } else {
+        headline = levelAhead ? `${done} Save for level ${state.level + 1} at ${nextLevelAt}.` : `${done} Save gold and follow the path.`
+      }
     }
   } else if (comp.plan === 'reroll' && atRollLevel) {
     // Reroll: stay at the level, spend only the gold above the interest cap.

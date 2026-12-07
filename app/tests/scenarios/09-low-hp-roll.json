@@ -29,6 +29,5 @@
   },
   "expect": {
     "action": "roll"
-  },
-  "known_gap": "With the carry at its target star there is no copy count to roll for, and the engine has no model for rolling to upgrade the rest of the board, so the low-HP rule cannot fire. The player rolls down anyway."
+  }
 }

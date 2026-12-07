@@ -61,7 +61,7 @@ describe('level, roll or save', () => {
     expect(a.reasons.map((r) => r.text).join(' ')).toMatch(/80% would take about/)
   })
   it('saves when the carry is already 2-star', () => {
-    const a = adviseFor({ ...base, level: 8, units: [{ id: id('Jhin'), star: 2, items: [] }] }, 'Classical Jhin')
+    const a = adviseFor({ ...base, level: 8, gold: 50, units: [{ id: id('Jhin'), star: 2, items: [] }] }, 'Classical Jhin')
     expect(a.action).toBe('save')
     expect(a.headline).toMatch(/already at 2-star/)
   })
@@ -80,6 +80,23 @@ describe('level, roll or save', () => {
     const a = adviseFor({ ...base, gold: 100, units: [{ id: id('Jhin'), star: 2, items: [] }] }, 'Classical Jhin')
     expect(a.action).toBe('level')
     expect(a.headline).toMatch(/path says level 8 at 4-2/)
+  })
+  describe('spare gold once the carry is done', () => {
+    const jhin = [{ id: id('Jhin'), star: 2 as const, items: [] }]
+    it('rolls the gold above 50 when the path has no later level-up', () => {
+      const a = adviseFor({ ...base, stage: '6-1', level: 9, gold: 130, units: jhin }, 'Classical Jhin')
+      expect(a.action).toBe('roll')
+      expect(a.headline).toMatch(/Spend 80 gold on upgrades and keep 50/)
+      expect(a.roll).toBeUndefined()
+    })
+    it('rolls at the low-HP line even though there are no carry copies left to find', () => {
+      const a = adviseFor({ ...base, level: 8, hp: 20, gold: 40, units: jhin }, 'Classical Jhin', { lowHpAt: 30 })
+      expect(a.action).toBe('roll')
+      expect(a.reasons.some((r) => r.ruleId === 'low_hp_roll_earlier')).toBe(true)
+    })
+    it('still saves at 50 gold or less', () => {
+      expect(adviseFor({ ...base, stage: '6-1', level: 9, gold: 50, units: jhin }, 'Classical Jhin').action).toBe('save')
+    })
   })
   it('slow rolls only the gold above 50 for a reroll comp at its level', () => {
     const st = { ...base, stage: '3-2', level: 5, gold: 80 }

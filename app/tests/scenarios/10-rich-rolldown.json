@@ -29,6 +29,5 @@
   },
   "expect": {
     "action": "roll"
-  },
-  "known_gap": "Same as 09: with the carry done, the engine has no model for what extra gold buys (upgrades, a level past the path), so it saves 130 gold. Saving this much at 6-1 looks wrong to the player."
+  }
 }

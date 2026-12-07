@@ -30,5 +30,5 @@
   "expect": {
     "action": "level"
   },
-  "known_gap": "The engine follows MetaTFT's median level timing (level 9 at 5-3) and does not implement push_when_winning_with_spare_gold (an unverified guideline), so at 5-2 it saves. The player pushes a round early when winning with spare gold."
+  "known_gap": "The player levels a round before MetaTFT's median timing (level 9 at 5-3). The engine instead keeps 50 gold, enough for that level next round, and spends the rest on upgrades. push_when_winning_with_spare_gold is an unverified guideline and is not implemented."
 }
