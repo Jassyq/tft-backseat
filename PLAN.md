@@ -415,8 +415,11 @@ ground truth.
 - **Dec 7 refresh.** MetaTFT's comps were re-read (2.37M analysed, up from 373k; patch still 19.1b): now every S and A
   tier comp, 15 after dropping K/DA Lillia, which shares K/DA Gragas's board. K/DA Neeko is gone and Classical Jhin is
   now named Classical Thresh. Same 4,215 Riot matches relabelled: coverage 53% to 70%, held-out Top 4 AUC 0.597 to
-  0.614, win AUC 0.589 to 0.636. Two more scenarios differ since (02, 03: Slayer Viego now ranks first). The
-  sensitivity figures below were measured before the refresh.
+  0.614, win AUC 0.589 to 0.636. Two more scenarios differ since (02, 03: Slayer Viego now ranks first).
+- **Sweep re-run after the refresh:** the margin range (0.01 to 0.12) and the update count are unchanged.
+  `WEIGHTS.pathFit` below 0.1 still breaks 3 to 4 scenarios; at 0.15 and above the three ranking gaps (02, 03, 05) would
+  all agree and nothing else changes. The weight stays 0.1 until the player has approved those three. This replaces the
+  pathFit figures in the sensitivity note below.
 - Scenarios 09 and 10 used to differ: with the carry done the engine saved even at 22 HP or 130 gold. It now keeps only
   what interest (50) or the next level on the path needs and spends the rest, or all of it at the low-HP line. It
   gives no roll odds there, because the odds model only counts copies of the carry.
