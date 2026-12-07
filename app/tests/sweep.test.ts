@@ -24,7 +24,7 @@ async function score(set: Setting) {
 
 describe.skipIf(!process.env.SWEEP)('sweep', () => {
   it('writes the sweep table', async () => {
-    const base: Setting = { pathFit: 0.1, margin: 0.03, updates: 2 }
+    const base: Setting = { pathFit: 0.15, margin: 0.03, updates: 2 }
     const grids: Record<string, Setting[]> = {
       pathFit: [0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5].map((v) => ({ ...base, pathFit: v })),
       margin: [0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12, 0.2].map((v) => ({ ...base, margin: v })),

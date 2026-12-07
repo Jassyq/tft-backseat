@@ -418,8 +418,8 @@ ground truth.
   0.614, win AUC 0.589 to 0.636. Two more scenarios differ since (02, 03: Slayer Viego now ranks first).
 - **Sweep re-run after the refresh:** the margin range (0.01 to 0.12) and the update count are unchanged.
   `WEIGHTS.pathFit` below 0.1 still breaks 3 to 4 scenarios; at 0.15 and above the three ranking gaps (02, 03, 05) would
-  all agree and nothing else changes. The weight stays 0.1 until the player has approved those three. This replaces the
-  pathFit figures in the sensitivity note below.
+  all agree and nothing else changes. Jason chose 0.15 on Dec 7, so 02, 03 and 05 now agree and 18 of the 19
+  scenarios match the engine (08 still differs). This replaces the pathFit figures and gap counts around it.
 - Scenarios 09 and 10 used to differ: with the carry done the engine saved even at 22 HP or 130 gold. It now keeps only
   what interest (50) or the next level on the path needs and spends the rest, or all of it at the low-HP line. It
   gives no roll odds there, because the odds model only counts copies of the carry.

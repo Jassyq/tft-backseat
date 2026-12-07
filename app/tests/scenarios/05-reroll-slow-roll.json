@@ -27,6 +27,5 @@
     "top_branch_in": [
       "Heartsteel Sett"
     ]
-  },
-  "known_gap": "A near tie that the data decides against the player: Slayer Viego scores 0.607 and Heartsteel Sett 0.602 (Sett has the higher reach, 80% against 68%, and full path fit, but a lower expected Top 4 when built). The action advice agrees once Sett is followed. Jason: if Sett should lead here, that is a weight call (pathFit weight 0.1), not a data one."
+  }
 }

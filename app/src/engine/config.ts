@@ -3,7 +3,7 @@
 
 export const WEIGHTS = {
   /** Added to the expected outcome per unit of path fit (0..1). */
-  pathFit: 0.1,
+  pathFit: 0.15,
   /**
    * Item fit is reported (buildNext) but not scored: on held-out Riot boards the carry's popular items do not
    * improve the placement model, and their fitted effect is slightly negative. See train.py ITEM_MODE.
