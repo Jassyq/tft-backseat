@@ -172,8 +172,8 @@
 
   <h3>Data</h3>
   <ul>
-    <li><strong>Riot match data.</strong> 4,215 ranked Set 19 matches (33,720 final boards) from the NA, KR and EUW servers, 2 to 5 December 2026, collected through the Riot API from Platinum to Diamond ladders. Each board is matched to one of ten comps by a weighted overlap of units, with the carry required; 53% of boards match.</li>
-    <li><strong>MetaTFT.</strong> Comp definitions, level-up timing ("lvl 6", "Fast 8") and published rates for the ten comps, from <a href="https://www.metatft.com">MetaTFT</a>'s public comp pages (patch 19.1b, Platinum+), and the augment tier list from their <a href="https://www.metatft.com/augments">augments page</a>.</li>
+    <li><strong>Riot match data.</strong> 4,215 ranked Set 19 matches (33,720 final boards) from the NA, KR and EUW servers, 2 to 5 December 2026, collected through the Riot API from Platinum to Diamond ladders. Each board is matched to one of 15 comps by a weighted overlap of units, with the carry required; 70% of boards match.</li>
+    <li><strong>MetaTFT.</strong> Comp definitions, level-up timing ("lvl 6", "Fast 8") and published rates for 15 comps (every S and A tier comp on 7 December, keeping one of two that share a board), from <a href="https://www.metatft.com">MetaTFT</a>'s public comp pages (patch 19.1b, Platinum+), and the augment tier list from their <a href="https://www.metatft.com/augments">augments page</a>.</li>
     <li><strong>Set data.</strong> Units, traits, item recipes and augments from Riot's Data Dragon and TFT Flow, cross-checked against each other and against the boards (94 of 94 units agree on name and cost; all 36 non-emblem recipes match a second source).</li>
     <li><strong>Game constants</strong> (shop odds by level, pool sizes, XP costs, economy) and <strong>rules</strong> (23 rules) live in data files, each with its sources and a <code>verified</code> flag, so a balance patch is a data change and not a code change.</li>
   </ul>
@@ -194,16 +194,16 @@
   <p>The model was trained on 3,362 matches and tested on 853 others, split by match so no game appears on both sides.</p>
   <div class="plots">
     <figure>
-      <img src="img/model-vs-baselines.svg" width="520" height="210" loading="lazy" alt="Bar chart of held-out Top 4 log loss: 0.6932 for a constant guess, 0.6912 for the comp's average, 0.6662 for the model.">
-      <figcaption>The model beats both baselines. Its Top 4 AUC is 0.597 (0.5 is a coin flip), and 0.589 for winning. Predicted placement is off by 1.91 places on average against 2.00 for always guessing the mean.</figcaption>
+      <img src="img/model-vs-baselines.svg" width="520" height="210" loading="lazy" alt="Bar chart of held-out Top 4 log loss: 0.6932 for a constant guess, 0.6908 for the comp's average, 0.6633 for the model.">
+      <figcaption>The model beats both baselines. Its Top 4 AUC is 0.614 (0.5 is a coin flip), and 0.636 for winning. Predicted placement is off by 1.89 places on average against 2.00 for always guessing the mean.</figcaption>
     </figure>
     <figure>
       <img src="img/calibration.svg" width="520" height="420" loading="lazy" alt="Predicted versus observed Top 4 rate, with dots close to the diagonal.">
-      <figcaption>Where the model says 48% or 57%, the observed rates are 48% and 57% on thousands of boards. It over-states the highest bin (65% predicted, 61% observed) and the lowest (15% predicted, 12% observed).</figcaption>
+      <figcaption>Where the model says 48% or 55%, the observed rates are 48% and 55% on thousands of boards. It is worst at the bottom: boards it gives 9% made Top 4 20% of the time (98 boards).</figcaption>
     </figure>
     <figure>
-      <img src="img/sources.svg" width="520" height="396" loading="lazy" alt="Dumbbell chart comparing Riot and MetaTFT Top 4 rates for ten comps.">
-      <figcaption>The sources disagree on Top 4: the ranking of the ten comps correlates between Riot's NA and KR boards (Spearman 0.88) but not between MetaTFT and either (−0.27 and −0.30). On win rate they agree (0.88 with NA, 0.77 with KR). The app uses that: Riot leads on Top 4, both count on wins.</figcaption>
+      <img src="img/sources.svg" width="520" height="546" loading="lazy" alt="Dumbbell chart comparing Riot and MetaTFT Top 4 rates for 15 comps.">
+      <figcaption>The sources disagree on Top 4: Riot's NA and KR boards rank the 15 comps moderately alike (Spearman 0.60), but MetaTFT's ranking is unrelated to either (0.08 and −0.09). On win rate they agree (0.89 with NA, 0.85 with KR). The app uses that: Riot leads on Top 4, both count on wins.</figcaption>
     </figure>
   </div>
   <p>The model is modest. Top 4 is hard to predict from a comp: the lift over a constant guess is real but small.</p>
@@ -218,8 +218,8 @@
     <li><strong>You enter everything by hand.</strong> It does not read the game, and it knows only what you tell it. Opponents' boards are not modelled.</li>
     <li><strong>The data are final boards.</strong> Carry stars and items on a final board are partly a result of surviving, so the model measures association with placement, not the effect of a decision. Final level is left out for the same reason.</li>
     <li><strong>Augment advice is thin.</strong> Riot's Set 19 data has no augments, so the order is MetaTFT's expert tier list, and the plan effect covers only gold and named free units. 15 augments on MetaTFT's list are missing from the set data, so they cannot be entered, and 3 "Blind Box" entries share a name on the list and get no tier.</li>
-    <li><strong>Pivot settings are only bracketed.</strong> The 3-point margin and the two-update rule are engine settings with no outcome data behind them. 19 hand-made game states (<a href="https://github.com/Jassyq/tft-backseat/tree/main/app/tests/scenarios">drafts awaiting the player's approval</a>) keep their answers for margins from 1 to 12 points, so 3 is inside that range, but they do not pick a value. Two of the 19 show where the engine and the player disagree, and those are listed rather than tuned away.</li>
-    <li><strong>Ten comps, one patch.</strong> Boards that match none of the ten (47%) are not used for comp numbers. The data are from 19.1b and the first days of the set, from Platinum to Diamond ladders, and will go stale at the next patch.</li>
+    <li><strong>Pivot settings are only bracketed.</strong> The 3-point margin and the two-update rule are engine settings with no outcome data behind them. 19 hand-made game states (<a href="https://github.com/Jassyq/tft-backseat/tree/main/app/tests/scenarios">drafts awaiting the player's approval</a>) keep their answers for margins from 1 to 12 points, so 3 is inside that range, but they do not pick a value. Four of the 19 show where the engine and the player disagree, and those are listed rather than tuned away.</li>
+    <li><strong>15 comps, one patch.</strong> Boards that match none of the 15 (30%) are not used for comp numbers. The data are from 19.1b and the first days of the set, from Platinum to Diamond ladders, and will go stale at the next patch.</li>
     <li><strong>Some constants are unverified.</strong> Shop odds, pool sizes, XP and economy values were checked against several sources. The rounds per stage and which units must be unlocked are not confirmed for Set 19, so any output that depends on them is tagged unverified. Odds for unlockable carries assume a normal draw once unlocked.</li>
     <li><strong>Gold forecasts leave out win and streak gold</strong>, so they run conservative. Item fit is not scored yet.</li>
   </ul>

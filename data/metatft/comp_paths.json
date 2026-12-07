@@ -5,28 +5,28 @@
  "rank_filter": "Platinum+",
  "window": "Last 3 Days",
  "queue": "Ranked",
- "collected": "2026-12-04",
- "comps_analyzed": 373072,
+ "collected": "2026-12-07",
+ "comps_analyzed": 2368256,
  "situational_comps_included": true,
  "notes": [
-  "Read from the public /comps page by expanding each comp (10 page loads, low volume).",
+  "Read from the public /comps page by expanding each comp (one page load, low volume).",
+  "Included: every S and A tier comp; where two share the same final board, only the more played one.",
   "carousel_priority is null: the page shows item icons with multiplicities only, not names.",
   "pick_rate is the number shown on the page (0.82 etc.), not a percentage; semantics not documented by MetaTFT.",
   "Levelling rows also carry unlabeled numbers on the page (e.g. 1.6, 17.6); not captured because their meaning is unclear.",
   "Unit names are as shown by MetaTFT, including 'Seraphine (Superstar)' (a starred variant) on Hyperpop Kobuko's level 7 board.",
-  "final_level_dist only lists levels 7-10 as shown on the page; it sums to less than 1 for low-level (reroll) comps, so the remainder finished at level 6 or lower (inferred, not shown).",
-  "The page lists only 10 comps at this point in the set; the plan's ~30 will not exist until more data accrues."
+  "final_level_dist only lists levels 7-10 as shown on the page; it sums to less than 1 for low-level (reroll) comps, so the remainder finished at level 6 or lower (inferred, not shown)."
  ],
  "comps": [
   {
-   "id": "classical_jhin",
-   "name": "Classical Jhin",
+   "id": "classical_thresh",
+   "name": "Classical Thresh",
    "tier": "S",
    "style": "Fast 8",
-   "difficulty": "Medium",
+   "difficulty": "Easy",
    "final_units": [
-    "Jhin",
     "Thresh",
+    "Jhin",
     "Vladimir",
     "Mel",
     "Smeech",
@@ -43,7 +43,7 @@
       "Renata Glasc",
       "Samira"
      ],
-     "round_wr": 0.488
+     "round_wr": 0.456
     },
     "5": {
      "units": [
@@ -53,18 +53,18 @@
       "Samira",
       "K'Sante"
      ],
-     "round_wr": 0.662
+     "round_wr": 0.653
     },
     "6": {
      "units": [
-      "Katarina",
-      "Lucian",
       "Nasus",
       "Renata Glasc",
       "Samira",
-      "Galio"
+      "Galio",
+      "K'Sante",
+      "Thresh"
      ],
-     "round_wr": 0.331
+     "round_wr": 0.537
     },
     "7": {
      "units": [
@@ -76,22 +76,22 @@
       "K'Sante",
       "Thresh"
      ],
-     "round_wr": 0.571
+     "round_wr": 0.572
     }
    },
    "levelling": {
-    "4": "2-2",
     "5": "2-5",
     "6": "3-2",
     "7": "3-6",
     "8": "4-2",
-    "9": "5-3"
+    "9": "5-3",
+    "10": "7-1"
    },
    "final_level_dist": {
-    "7": 0.01,
-    "8": 0.339,
-    "9": 0.509,
-    "10": 0.141
+    "7": 0.002,
+    "8": 0.366,
+    "9": 0.511,
+    "10": 0.121
    },
    "carousel_priority": null,
    "positioning_as_listed": [
@@ -100,200 +100,107 @@
     "Nasus",
     "Vladimir",
     "Galio",
-    "Jhin",
-    "Mel",
     "Lucian",
-    "Smeech"
+    "Mel",
+    "Smeech",
+    "Jhin"
    ],
    "stats": {
-    "avg_place": 4.23,
-    "top4": 0.547,
-    "win": 0.15,
-    "pick_rate": 0.82
+    "avg_place": 4.24,
+    "top4": 0.542,
+    "win": 0.154,
+    "pick_rate": 0.87
    }
   },
   {
-   "id": "heartsteel_sett",
-   "name": "Heartsteel Sett",
+   "id": "swiftstriker_renekton",
+   "name": "Swiftstriker Renekton",
    "tier": "S",
-   "style": "lvl 5",
-   "difficulty": "Medium",
+   "style": "lvl 6",
+   "difficulty": "Easy",
    "final_units": [
-    "Sett",
-    "Aphelios",
+    "Renekton",
+    "Ashe",
+    "Zac",
+    "Bard",
+    "Vi",
+    "Galio",
     "K'Sante",
-    "Leona",
-    "Alune",
-    "Yone",
-    "Ezreal",
-    "Kayn"
+    "Jax"
    ],
    "early_boards": {
     "4": {
      "units": [
-      "Elise",
-      "Kayn",
       "Sett",
-      "Ezreal"
+      "Taric",
+      "Ashe",
+      "Renekton"
      ],
-     "round_wr": 0.648
+     "round_wr": 0.75
     },
     "5": {
      "units": [
-      "Elise",
-      "Kayn",
       "Sett",
-      "Ezreal",
+      "Taric",
+      "Ashe",
+      "Jax",
+      "Renekton"
+     ],
+     "round_wr": 0.79
+    },
+    "6": {
+     "units": [
+      "Taric",
+      "Ashe",
+      "Jax",
+      "Renekton",
+      "Galio",
       "K'Sante"
      ],
-     "round_wr": 0.588
-    },
-    "6": {
-     "units": [
-      "Kayn",
-      "Sett",
-      "Ezreal",
-      "K'Sante",
-      "Leona",
-      "Yone"
-     ],
-     "round_wr": 0.58
+     "round_wr": 0.647
     },
     "7": {
      "units": [
-      "Kayn",
-      "Sett",
-      "Ezreal",
+      "Ashe",
+      "Jax",
+      "Renekton",
+      "Bard",
+      "Galio",
       "K'Sante",
-      "Alune",
-      "Leona",
-      "Yone"
+      "Zac"
      ],
-     "round_wr": 0.449
+     "round_wr": 0.495
     }
    },
    "levelling": {
-    "4": "2-3",
-    "5": "3-2",
-    "6": "4-1",
-    "7": "4-5",
-    "8": "5-2",
-    "9": "6-3"
-   },
-   "final_level_dist": {
-    "7": 0.197,
-    "8": 0.448,
-    "9": 0.255,
-    "10": 0.047
-   },
-   "carousel_priority": null,
-   "positioning_as_listed": [
-    "Yone",
-    "Kayn",
-    "K'Sante",
-    "Leona",
-    "Alune",
-    "Ezreal",
-    "Aphelios",
-    "Sett"
-   ],
-   "stats": {
-    "avg_place": 4.25,
-    "top4": 0.565,
-    "win": 0.088,
-    "pick_rate": 0.02
-   }
-  },
-  {
-   "id": "k_da_neeko",
-   "name": "K/DA Neeko",
-   "tier": "S",
-   "style": "lvl 5",
-   "difficulty": "Medium",
-   "final_units": [
-    "Neeko",
-    "Gragas",
-    "Akali",
-    "Ahri",
-    "Leona",
-    "Evelynn",
-    "Kai'Sa",
-    "Lillia"
-   ],
-   "early_boards": {
-    "4": {
-     "units": [
-      "Lillia",
-      "Neeko",
-      "Gragas",
-      "Evelynn"
-     ],
-     "round_wr": 0.446
-    },
-    "5": {
-     "units": [
-      "Lillia",
-      "Neeko",
-      "Gragas",
-      "Evelynn",
-      "Kai'Sa"
-     ],
-     "round_wr": 0.516
-    },
-    "6": {
-     "units": [
-      "Lillia",
-      "Neeko",
-      "Gragas",
-      "Evelynn",
-      "Kai'Sa",
-      "Akali"
-     ],
-     "round_wr": 0.63
-    },
-    "7": {
-     "units": [
-      "Lillia",
-      "Neeko",
-      "Gragas",
-      "Evelynn",
-      "Kai'Sa",
-      "Leona",
-      "Akali"
-     ],
-     "round_wr": 0.587
-    }
-   },
-   "levelling": {
-    "4": "2-3",
-    "5": "3-2",
-    "6": "4-1",
+    "5": "3-1",
+    "6": "3-2",
     "7": "5-1",
     "8": "5-5",
-    "9": "6-6"
+    "9": "7-1"
    },
    "final_level_dist": {
-    "7": 0.306,
-    "8": 0.363,
-    "9": 0.164,
-    "10": 0.017
+    "7": 0.349,
+    "8": 0.444,
+    "9": 0.14,
+    "10": 0.011
    },
    "carousel_priority": null,
    "positioning_as_listed": [
-    "Evelynn",
-    "Gragas",
-    "Leona",
-    "Lillia",
-    "Akali",
-    "Neeko",
-    "Ahri",
-    "Kai'Sa"
+    "Zac",
+    "K'Sante",
+    "Galio",
+    "Renekton",
+    "Vi",
+    "Jax",
+    "Ashe",
+    "Bard"
    ],
    "stats": {
     "avg_place": 4.25,
-    "top4": 0.548,
-    "win": 0.187,
-    "pick_rate": 0.39
+    "top4": 0.564,
+    "win": 0.067,
+    "pick_rate": 0.06
    }
   },
   {
@@ -315,60 +222,60 @@
    "early_boards": {
     "4": {
      "units": [
-      "Lillia",
-      "Neeko",
-      "Gragas",
-      "Evelynn"
+      "Gnar",
+      "Olaf",
+      "Annie",
+      "Karthus"
      ],
-     "round_wr": 0.412
+     "round_wr": 0.745
     },
     "5": {
      "units": [
-      "Kennen",
-      "Lillia",
-      "Neeko",
-      "Ezreal",
-      "Gragas"
+      "Sett",
+      "Taric",
+      "Zoe",
+      "Annie",
+      "Renekton"
      ],
-     "round_wr": 0.518
+     "round_wr": 0.685
     },
     "6": {
      "units": [
       "Lillia",
       "Neeko",
-      "Ezreal",
       "Gragas",
       "Ekko",
-      "K'Sante"
+      "K'Sante",
+      "Malzahar"
      ],
-     "round_wr": 0.526
+     "round_wr": 0.444
     },
     "7": {
      "units": [
+      "Lillia",
+      "Neeko",
+      "Gragas",
+      "Ekko",
       "K'Sante",
       "Malzahar",
-      "Viego",
-      "Ahri",
-      "Alune",
-      "Garen",
-      "Leona"
+      "Alune"
      ],
-     "round_wr": 0.633
+     "round_wr": 0.626
     }
    },
    "levelling": {
-    "4": "2-2",
     "5": "2-5",
     "6": "3-2",
-    "7": "3-6",
+    "7": "3-5",
     "8": "4-2",
-    "9": "6-1"
+    "9": "5-6",
+    "10": "7-2"
    },
    "final_level_dist": {
-    "7": 0.008,
-    "8": 0.468,
-    "9": 0.425,
-    "10": 0.098
+    "7": 0.002,
+    "8": 0.467,
+    "9": 0.431,
+    "10": 0.101
    },
    "carousel_priority": null,
    "positioning_as_listed": [
@@ -382,197 +289,10 @@
     "Ahri"
    ],
    "stats": {
-    "avg_place": 4.28,
-    "top4": 0.55,
-    "win": 0.121,
-    "pick_rate": 0.73
-   }
-  },
-  {
-   "id": "hyperpop_kobuko",
-   "name": "Hyperpop Kobuko",
-   "tier": "A",
-   "style": "lvl 5",
-   "difficulty": "Easy",
-   "final_units": [
-    "Kobuko",
-    "Ziggs",
-    "Seraphine",
-    "Teemo",
-    "Garen",
-    "Swain",
-    "Lulu",
-    "Tristana"
-   ],
-   "early_boards": {
-    "4": {
-     "units": [
-      "Kobuko",
-      "Ziggs",
-      "Lulu",
-      "Tristana"
-     ],
-     "round_wr": 0.528
-    },
-    "5": {
-     "units": [
-      "Kobuko",
-      "Ziggs",
-      "Lulu",
-      "Tristana",
-      "Swain"
-     ],
-     "round_wr": 0.683
-    },
-    "6": {
-     "units": [
-      "Kobuko",
-      "Ziggs",
-      "Lulu",
-      "Seraphine",
-      "Tristana",
-      "Swain"
-     ],
-     "round_wr": 0.682
-    },
-    "7": {
-     "units": [
-      "Kobuko",
-      "Ziggs",
-      "Lulu",
-      "Seraphine (Superstar)",
-      "Tristana",
-      "Swain",
-      "Teemo"
-     ],
-     "round_wr": 0.7
-    }
-   },
-   "levelling": {
-    "4": "2-3",
-    "5": "3-1",
-    "6": "4-1",
-    "7": "5-1",
-    "8": "5-5",
-    "9": "6-2"
-   },
-   "final_level_dist": {
-    "7": 0.21,
-    "8": 0.32,
-    "9": 0.285,
-    "10": 0.066
-   },
-   "carousel_priority": null,
-   "positioning_as_listed": [
-    "Kobuko",
-    "Swain",
-    "Garen",
-    "Ziggs",
-    "Seraphine",
-    "Teemo",
-    "Lulu",
-    "Tristana"
-   ],
-   "stats": {
-    "avg_place": 4.31,
-    "top4": 0.533,
-    "win": 0.176,
-    "pick_rate": 0.36
-   }
-  },
-  {
-   "id": "juggernaut_vayne",
-   "name": "Juggernaut Vayne",
-   "tier": "A",
-   "style": "Standard",
-   "difficulty": "Medium",
-   "final_units": [
-    "Vayne",
-    "Zac",
-    "Graves",
-    "Pyke",
-    "Twisted Fate",
-    "Yorick",
-    "Gnar",
-    "Olaf",
-    "Taric"
-   ],
-   "early_boards": {
-    "4": {
-     "units": [
-      "Gnar",
-      "Olaf",
-      "Taric",
-      "Karthus"
-     ],
-     "round_wr": 0.669
-    },
-    "5": {
-     "units": [
-      "Olaf",
-      "Taric",
-      "Zoe",
-      "Ashe",
-      "Renekton"
-     ],
-     "round_wr": 0.591
-    },
-    "6": {
-     "units": [
-      "Olaf",
-      "Taric",
-      "Zoe",
-      "Ashe",
-      "Renekton",
-      "Syndra"
-     ],
-     "round_wr": 0.548
-    },
-    "7": {
-     "units": [
-      "Gnar",
-      "Olaf",
-      "Taric",
-      "Graves",
-      "Vayne",
-      "Yorick",
-      "Zac"
-     ],
-     "round_wr": 0.564
-    }
-   },
-   "levelling": {
-    "4": "2-2",
-    "5": "2-6",
-    "6": "3-2",
-    "7": "3-6",
-    "8": "4-3",
-    "9": "5-3",
-    "10": "7-1"
-   },
-   "final_level_dist": {
-    "7": 0.008,
-    "8": 0.353,
-    "9": 0.491,
-    "10": 0.149
-   },
-   "carousel_priority": null,
-   "positioning_as_listed": [
-    "Zac",
-    "Yorick",
-    "Olaf",
-    "Graves",
-    "Taric",
-    "Pyke",
-    "Vayne",
-    "Twisted Fate",
-    "Gnar"
-   ],
-   "stats": {
-    "avg_place": 4.35,
-    "top4": 0.548,
-    "win": 0.089,
-    "pick_rate": 0.62
+    "avg_place": 4.26,
+    "top4": 0.552,
+    "win": 0.129,
+    "pick_rate": 0.84
    }
   },
   {
@@ -585,11 +305,11 @@
     "Kayle",
     "Yorick",
     "Mel",
-    "Bard",
+    "Locke",
     "Smeech",
+    "Bard",
     "Galio",
     "Swain",
-    "Camille",
     "Olaf"
    ],
    "early_boards": {
@@ -600,7 +320,7 @@
       "Annie",
       "Karthus"
      ],
-     "round_wr": 0.75
+     "round_wr": 0.716
     },
     "5": {
      "units": [
@@ -610,251 +330,63 @@
       "Karthus",
       "Swain"
      ],
-     "round_wr": 0.729
+     "round_wr": 0.731
     },
     "6": {
      "units": [
       "Gnar",
       "Olaf",
-      "Camille",
       "Karthus",
       "Bard",
+      "Galio",
       "Swain"
      ],
-     "round_wr": 0.408
+     "round_wr": 0.452
     },
     "7": {
      "units": [
       "Olaf",
       "Camille",
-      "Karthus",
       "Bard",
       "Galio",
       "Swain",
-      "Kayle"
+      "Kayle",
+      "Yorick"
      ],
-     "round_wr": 0.62
+     "round_wr": 0.73
     }
    },
    "levelling": {
-    "4": "2-2",
     "5": "2-5",
     "6": "3-2",
-    "7": "3-6",
+    "7": "3-5",
     "8": "4-2",
-    "9": "5-3",
+    "9": "5-5",
     "10": "7-1"
    },
    "final_level_dist": {
-    "7": 0.014,
-    "8": 0.332,
-    "9": 0.498,
-    "10": 0.156
+    "7": 0.002,
+    "8": 0.364,
+    "9": 0.506,
+    "10": 0.128
    },
    "carousel_priority": null,
    "positioning_as_listed": [
     "Olaf",
-    "Camille",
+    "Galio",
     "Swain",
     "Yorick",
-    "Galio",
+    "Locke",
     "Smeech",
     "Kayle",
     "Mel",
     "Bard"
    ],
    "stats": {
-    "avg_place": 4.35,
-    "top4": 0.524,
-    "win": 0.103,
-    "pick_rate": 0.05
-   }
-  },
-  {
-   "id": "slayer_viego",
-   "name": "Slayer Viego",
-   "tier": "A",
-   "style": "lvl 7",
-   "difficulty": "Easy",
-   "final_units": [
-    "Viego",
-    "Amumu",
-    "Briar",
-    "Yone",
-    "Garen",
-    "Yasuo",
-    "Camille",
-    "Kayn"
-   ],
-   "early_boards": {
-    "4": {
-     "units": [
-      "Katarina",
-      "Kayn",
-      "Camille",
-      "Viego"
-     ],
-     "round_wr": 0.656
-    },
-    "5": {
-     "units": [
-      "Kayn",
-      "Camille",
-      "Amumu",
-      "Briar",
-      "Viego"
-     ],
-     "round_wr": 0.708
-    },
-    "6": {
-     "units": [
-      "Katarina",
-      "Kayn",
-      "Camille",
-      "Amumu",
-      "Briar",
-      "Viego"
-     ],
-     "round_wr": 0.617
-    },
-    "7": {
-     "units": [
-      "Kayn",
-      "Camille",
-      "Amumu",
-      "Briar",
-      "Viego",
-      "Yasuo",
-      "Yone"
-     ],
-     "round_wr": 0.64
-    }
-   },
-   "levelling": {
-    "4": "2-2",
-    "5": "2-6",
-    "6": "3-2",
-    "7": "3-6",
-    "8": "6-1",
-    "9": "7-2"
-   },
-   "final_level_dist": {
-    "7": 0.395,
-    "8": 0.467,
-    "9": 0.119,
-    "10": 0.012
-   },
-   "carousel_priority": null,
-   "positioning_as_listed": [
-    "Amumu",
-    "Viego",
-    "Briar",
-    "Garen",
-    "Kayn",
-    "Yone",
-    "Camille",
-    "Yasuo"
-   ],
-   "stats": {
-    "avg_place": 4.36,
-    "top4": 0.528,
-    "win": 0.113,
-    "pick_rate": 0.16
-   }
-  },
-  {
-   "id": "trickshot_vayne",
-   "name": "Trickshot Vayne",
-   "tier": "A",
-   "style": "Standard",
-   "difficulty": "Easy",
-   "final_units": [
-    "Vayne",
-    "Zac",
-    "Yorick",
-    "Twisted Fate",
-    "Pyke",
-    "Braum",
-    "Draven",
-    "Gnar",
-    "Olaf"
-   ],
-   "early_boards": {
-    "4": {
-     "units": [
-      "Gnar",
-      "Olaf",
-      "Varus",
-      "Camille"
-     ],
-     "round_wr": 0.494
-    },
-    "5": {
-     "units": [
-      "Gnar",
-      "Olaf",
-      "Taric",
-      "Varus",
-      "Camille"
-     ],
-     "round_wr": 0.626
-    },
-    "6": {
-     "units": [
-      "Gnar",
-      "Olaf",
-      "Taric",
-      "Annie",
-      "Braum",
-      "Draven"
-     ],
-     "round_wr": 0.543
-    },
-    "7": {
-     "units": [
-      "Gnar",
-      "Olaf",
-      "Braum",
-      "Draven",
-      "Vayne",
-      "Yorick",
-      "Zac"
-     ],
-     "round_wr": 0.663
-    }
-   },
-   "levelling": {
-    "4": "2-2",
-    "5": "2-5",
-    "6": "3-2",
-    "7": "3-6",
-    "8": "4-3",
-    "9": "5-3",
-    "10": "7-1"
-   },
-   "final_level_dist": {
-    "7": 0.022,
-    "8": 0.297,
-    "9": 0.507,
-    "10": 0.171
-   },
-   "carousel_priority": null,
-   "positioning_as_listed": [
-    "Braum",
-    "Olaf",
-    "Yorick",
-    "Zac",
-    "Vayne",
-    "Gnar",
-    "Pyke",
-    "Draven",
-    "Twisted Fate"
-   ],
-   "stats": {
-    "avg_place": 4.38,
-    "top4": 0.542,
-    "win": 0.085,
-    "pick_rate": 0.23
+    "avg_place": 4.26,
+    "top4": 0.553,
+    "win": 0.102,
+    "pick_rate": 0.17
    }
   },
   {
@@ -881,7 +413,7 @@
       "Annie",
       "Ashe"
      ],
-     "round_wr": 0.606
+     "round_wr": 0.577
     },
     "5": {
      "units": [
@@ -889,9 +421,9 @@
       "Ziggs",
       "Annie",
       "Ashe",
-      "Syndra"
+      "Lulu"
      ],
-     "round_wr": 0.706
+     "round_wr": 0.625
     },
     "6": {
      "units": [
@@ -902,7 +434,7 @@
       "Lulu",
       "Syndra"
      ],
-     "round_wr": 0.706
+     "round_wr": 0.685
     },
     "7": {
      "units": [
@@ -914,22 +446,22 @@
       "Syndra",
       "Zac"
      ],
-     "round_wr": 0.649
+     "round_wr": 0.593
     }
    },
    "levelling": {
     "4": "2-3",
     "5": "3-1",
-    "6": "3-3",
+    "6": "3-2",
     "7": "5-1",
     "8": "6-1",
-    "9": "7-1"
+    "9": "6-5"
    },
    "final_level_dist": {
-    "7": 0.285,
-    "8": 0.364,
-    "9": 0.163,
-    "10": 0.017
+    "7": 0.302,
+    "8": 0.387,
+    "9": 0.149,
+    "10": 0.012
    },
    "carousel_priority": null,
    "positioning_as_listed": [
@@ -943,10 +475,924 @@
     "Ziggs"
    ],
    "stats": {
-    "avg_place": 4.43,
-    "top4": 0.54,
-    "win": 0.075,
-    "pick_rate": 0.05
+    "avg_place": 4.26,
+    "top4": 0.563,
+    "win": 0.084,
+    "pick_rate": 0.09
+   }
+  },
+  {
+   "id": "hyperpop_kobuko",
+   "name": "Hyperpop Kobuko",
+   "tier": "A",
+   "style": "lvl 5",
+   "difficulty": "Easy",
+   "final_units": [
+    "Kobuko",
+    "Ziggs",
+    "Seraphine",
+    "Teemo",
+    "Garen",
+    "Swain",
+    "Lulu",
+    "Tristana"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Kobuko",
+      "Ziggs",
+      "Lulu",
+      "Seraphine"
+     ],
+     "round_wr": 0.436
+    },
+    "5": {
+     "units": [
+      "Kobuko",
+      "Ziggs",
+      "Lulu",
+      "Seraphine",
+      "Tristana"
+     ],
+     "round_wr": 0.574
+    },
+    "6": {
+     "units": [
+      "Kobuko",
+      "Ziggs",
+      "Lulu",
+      "Seraphine",
+      "Tristana",
+      "Swain"
+     ],
+     "round_wr": 0.665
+    },
+    "7": {
+     "units": [
+      "Kobuko",
+      "Ziggs",
+      "Lulu",
+      "Seraphine (Superstar)",
+      "Tristana",
+      "Swain",
+      "Teemo"
+     ],
+     "round_wr": 0.638
+    }
+   },
+   "levelling": {
+    "5": "3-2",
+    "6": "3-6",
+    "7": "5-1",
+    "8": "5-3",
+    "9": "6-1",
+    "10": "7-3"
+   },
+   "final_level_dist": {
+    "7": 0.207,
+    "8": 0.322,
+    "9": 0.321,
+    "10": 0.06
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Kobuko",
+    "Swain",
+    "Garen",
+    "Ziggs",
+    "Seraphine",
+    "Teemo",
+    "Lulu",
+    "Tristana"
+   ],
+   "stats": {
+    "avg_place": 4.29,
+    "top4": 0.529,
+    "win": 0.181,
+    "pick_rate": 0.38
+   }
+  },
+  {
+   "id": "juggernaut_vayne",
+   "name": "Juggernaut Vayne",
+   "tier": "A",
+   "style": "Fast 8",
+   "difficulty": "Medium",
+   "final_units": [
+    "Vayne",
+    "Zac",
+    "Graves",
+    "Pyke",
+    "Twisted Fate",
+    "Yorick",
+    "Gnar",
+    "Olaf",
+    "Taric"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Taric",
+      "Karthus"
+     ],
+     "round_wr": 0.671
+    },
+    "5": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Taric",
+      "Karthus",
+      "Samira"
+     ],
+     "round_wr": 0.776
+    },
+    "6": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Taric",
+      "Annie",
+      "Karthus",
+      "Samira"
+     ],
+     "round_wr": 0.6
+    },
+    "7": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Taric",
+      "Graves",
+      "Vayne",
+      "Yorick",
+      "Zac"
+     ],
+     "round_wr": 0.59
+    }
+   },
+   "levelling": {
+    "5": "2-5",
+    "6": "3-2",
+    "7": "3-5",
+    "8": "4-2",
+    "9": "5-3",
+    "10": "6-6"
+   },
+   "final_level_dist": {
+    "7": 0.003,
+    "8": 0.353,
+    "9": 0.502,
+    "10": 0.142
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Zac",
+    "Yorick",
+    "Taric",
+    "Olaf",
+    "Pyke",
+    "Graves",
+    "Vayne",
+    "Twisted Fate",
+    "Gnar"
+   ],
+   "stats": {
+    "avg_place": 4.31,
+    "top4": 0.554,
+    "win": 0.092,
+    "pick_rate": 0.67
+   }
+  },
+  {
+   "id": "trickshot_vayne",
+   "name": "Trickshot Vayne",
+   "tier": "A",
+   "style": "Fast 8",
+   "difficulty": "Easy",
+   "final_units": [
+    "Vayne",
+    "Zac",
+    "Yorick",
+    "Twisted Fate",
+    "Pyke",
+    "Braum",
+    "Draven",
+    "Gnar",
+    "Olaf"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Taric",
+      "Karthus"
+     ],
+     "round_wr": 0.688
+    },
+    "5": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Karthus",
+      "Braum",
+      "Draven"
+     ],
+     "round_wr": 0.844
+    },
+    "6": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Taric",
+      "Gragas",
+      "Braum",
+      "Draven"
+     ],
+     "round_wr": 0.523
+    },
+    "7": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Taric",
+      "Braum",
+      "Draven",
+      "Vayne",
+      "Zac"
+     ],
+     "round_wr": 0.569
+    }
+   },
+   "levelling": {
+    "5": "2-5",
+    "6": "3-2",
+    "7": "3-5",
+    "8": "4-2",
+    "9": "5-3",
+    "10": "6-5"
+   },
+   "final_level_dist": {
+    "7": 0.01,
+    "8": 0.311,
+    "9": 0.511,
+    "10": 0.165
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Braum",
+    "Olaf",
+    "Yorick",
+    "Zac",
+    "Gnar",
+    "Pyke",
+    "Draven",
+    "Twisted Fate",
+    "Vayne"
+   ],
+   "stats": {
+    "avg_place": 4.34,
+    "top4": 0.545,
+    "win": 0.099,
+    "pick_rate": 0.17
+   }
+  },
+  {
+   "id": "renegade_qiyana",
+   "name": "Renegade Qiyana",
+   "tier": "A",
+   "style": "lvl 6",
+   "difficulty": "Medium",
+   "final_units": [
+    "Qiyana",
+    "Evelynn",
+    "Gragas",
+    "Ekko",
+    "Graves",
+    "K'Sante",
+    "Kennen"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Kennen",
+      "Lillia",
+      "Qiyana",
+      "Evelynn"
+     ],
+     "round_wr": 0.55
+    },
+    "5": {
+     "units": [
+      "Kennen",
+      "Gragas",
+      "Qiyana",
+      "Ekko",
+      "Evelynn"
+     ],
+     "round_wr": 0.602
+    },
+    "6": {
+     "units": [
+      "Kennen",
+      "Gragas",
+      "Qiyana",
+      "Ekko",
+      "Evelynn",
+      "K'Sante"
+     ],
+     "round_wr": 0.668
+    },
+    "7": {
+     "units": [
+      "Kennen",
+      "Gragas",
+      "Qiyana",
+      "Ekko",
+      "Evelynn",
+      "K'Sante",
+      "Graves"
+     ],
+     "round_wr": 0.621
+    }
+   },
+   "levelling": {
+    "5": "3-1",
+    "6": "3-2",
+    "7": "4-5",
+    "8": "5-6",
+    "9": "6-5"
+   },
+   "final_level_dist": {
+    "7": 0.399,
+    "8": 0.347,
+    "9": 0.154,
+    "10": 0.036
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Qiyana",
+    "Gragas",
+    "K'Sante",
+    "Evelynn",
+    "Kennen",
+    "Ekko",
+    "Graves"
+   ],
+   "stats": {
+    "avg_place": 4.37,
+    "top4": 0.528,
+    "win": 0.117,
+    "pick_rate": 0.25
+   }
+  },
+  {
+   "id": "k_da_gragas",
+   "name": "K/DA Gragas",
+   "tier": "A",
+   "style": "lvl 6",
+   "difficulty": "Medium",
+   "final_units": [
+    "Gragas",
+    "Neeko",
+    "Evelynn",
+    "Akali",
+    "Leona",
+    "Ekko",
+    "Kai'Sa",
+    "Lillia"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Lillia",
+      "Neeko",
+      "Gragas",
+      "Seraphine"
+     ],
+     "round_wr": 0.392
+    },
+    "5": {
+     "units": [
+      "Lillia",
+      "Neeko",
+      "Gragas",
+      "Seraphine",
+      "Evelynn"
+     ],
+     "round_wr": 0.371
+    },
+    "6": {
+     "units": [
+      "Lillia",
+      "Neeko",
+      "Gragas",
+      "Seraphine",
+      "Ekko",
+      "Evelynn"
+     ],
+     "round_wr": 0.62
+    },
+    "7": {
+     "units": [
+      "Lillia",
+      "Neeko",
+      "Gragas",
+      "Seraphine (Superstar)",
+      "Ekko",
+      "Evelynn",
+      "Akali"
+     ],
+     "round_wr": 0.824
+    }
+   },
+   "levelling": {
+    "5": "3-2",
+    "6": "4-1",
+    "7": "5-1",
+    "8": "5-5",
+    "9": "6-5"
+   },
+   "final_level_dist": {
+    "7": 0.308,
+    "8": 0.348,
+    "9": 0.18,
+    "10": 0.014
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Evelynn",
+    "Ekko",
+    "Gragas",
+    "Leona",
+    "Lillia",
+    "Akali",
+    "Neeko",
+    "Kai'Sa"
+   ],
+   "stats": {
+    "avg_place": 4.4,
+    "top4": 0.516,
+    "win": 0.177,
+    "pick_rate": 0.41
+   }
+  },
+  {
+   "id": "jazz_jinx",
+   "name": "Jazz Jinx",
+   "tier": "A",
+   "style": "Fast 8",
+   "difficulty": "Medium",
+   "final_units": [
+    "Jinx",
+    "Shyvana",
+    "Yuumi",
+    "Mel",
+    "Smeech",
+    "Braum",
+    "Galio",
+    "Annie",
+    "Lucian"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Elise",
+      "Yunara",
+      "Ziggs",
+      "Annie"
+     ],
+     "round_wr": 0.558
+    },
+    "5": {
+     "units": [
+      "Elise",
+      "Sett",
+      "Yunara",
+      "Ziggs",
+      "Annie"
+     ],
+     "round_wr": 0.819
+    },
+    "6": {
+     "units": [
+      "Elise",
+      "Yunara",
+      "Ziggs",
+      "Annie",
+      "Lucian",
+      "Galio"
+     ],
+     "round_wr": 0.605
+    },
+    "7": {
+     "units": [
+      "Elise",
+      "Annie",
+      "Lucian",
+      "Braum",
+      "Galio",
+      "Jinx",
+      "Yuumi"
+     ],
+     "round_wr": 0.698
+    }
+   },
+   "levelling": {
+    "5": "2-5",
+    "6": "3-2",
+    "7": "3-5",
+    "8": "4-2",
+    "9": "5-3",
+    "10": "6-6"
+   },
+   "final_level_dist": {
+    "7": 0.001,
+    "8": 0.365,
+    "9": 0.502,
+    "10": 0.132
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Annie",
+    "Galio",
+    "Braum",
+    "Shyvana",
+    "Yuumi",
+    "Lucian",
+    "Mel",
+    "Smeech",
+    "Jinx"
+   ],
+   "stats": {
+    "avg_place": 4.41,
+    "top4": 0.52,
+    "win": 0.1,
+    "pick_rate": 0.47
+   }
+  },
+  {
+   "id": "slayer_viego",
+   "name": "Slayer Viego",
+   "tier": "A",
+   "style": "lvl 7",
+   "difficulty": "Easy",
+   "final_units": [
+    "Viego",
+    "Amumu",
+    "Briar",
+    "Yasuo",
+    "Yone",
+    "Camille",
+    "Kayn"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Gnar",
+      "Kayn",
+      "Olaf",
+      "Viego"
+     ],
+     "round_wr": 0.715
+    },
+    "5": {
+     "units": [
+      "Kayn",
+      "Camille",
+      "Amumu",
+      "Briar",
+      "Viego"
+     ],
+     "round_wr": 0.749
+    },
+    "6": {
+     "units": [
+      "Katarina",
+      "Kayn",
+      "Camille",
+      "Amumu",
+      "Briar",
+      "Viego"
+     ],
+     "round_wr": 0.565
+    },
+    "7": {
+     "units": [
+      "Kayn",
+      "Camille",
+      "Amumu",
+      "Briar",
+      "Viego",
+      "Yasuo",
+      "Yone"
+     ],
+     "round_wr": 0.564
+    }
+   },
+   "levelling": {
+    "5": "2-5",
+    "6": "3-2",
+    "7": "3-6",
+    "8": "6-1",
+    "9": "7-1"
+   },
+   "final_level_dist": {
+    "7": 0.514,
+    "8": 0.397,
+    "9": 0.081,
+    "10": 0.006
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Amumu",
+    "Kayn",
+    "Yone",
+    "Camille",
+    "Yasuo",
+    "Briar",
+    "Viego"
+   ],
+   "stats": {
+    "avg_place": 4.41,
+    "top4": 0.516,
+    "win": 0.107,
+    "pick_rate": 0.16
+   }
+  },
+  {
+   "id": "heartsteel_sett",
+   "name": "Heartsteel Sett",
+   "tier": "A",
+   "style": "lvl 5",
+   "difficulty": "Easy",
+   "final_units": [
+    "Sett",
+    "Aphelios",
+    "Leona",
+    "K'Sante",
+    "Alune",
+    "Yone",
+    "Ezreal",
+    "Kayn"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Elise",
+      "Kayn",
+      "Sett",
+      "Ezreal"
+     ],
+     "round_wr": 0.685
+    },
+    "5": {
+     "units": [
+      "Elise",
+      "Kayn",
+      "Sett",
+      "Ezreal",
+      "K'Sante"
+     ],
+     "round_wr": 0.706
+    },
+    "6": {
+     "units": [
+      "Elise",
+      "Kayn",
+      "Sett",
+      "Ezreal",
+      "K'Sante",
+      "Yone"
+     ],
+     "round_wr": 0.633
+    },
+    "7": {
+     "units": [
+      "Kayn",
+      "Sett",
+      "Ezreal",
+      "K'Sante",
+      "Alune",
+      "Leona",
+      "Yone"
+     ],
+     "round_wr": 0.583
+    }
+   },
+   "levelling": {
+    "5": "3-2",
+    "6": "4-1",
+    "7": "4-3",
+    "8": "5-1",
+    "9": "6-2"
+   },
+   "final_level_dist": {
+    "7": 0.118,
+    "8": 0.543,
+    "9": 0.28,
+    "10": 0.04
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Kayn",
+    "Yone",
+    "K'Sante",
+    "Leona",
+    "Alune",
+    "Ezreal",
+    "Aphelios",
+    "Sett"
+   ],
+   "stats": {
+    "avg_place": 4.41,
+    "top4": 0.523,
+    "win": 0.072,
+    "pick_rate": 0.02
+   }
+  },
+  {
+   "id": "renegade_aurora",
+   "name": "Renegade Aurora",
+   "tier": "A",
+   "style": "Fast 8",
+   "difficulty": "Hard",
+   "final_units": [
+    "Aurora",
+    "Alistar",
+    "Locke",
+    "Mel",
+    "Pyke",
+    "Bard",
+    "Galio",
+    "Swain"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Gnar",
+      "Olaf",
+      "Annie",
+      "Karthus"
+     ],
+     "round_wr": 0.708
+    },
+    "5": {
+     "units": [
+      "Taric",
+      "Zoe",
+      "Annie",
+      "Renekton",
+      "Swain"
+     ],
+     "round_wr": 0.73
+    },
+    "6": {
+     "units": [
+      "Taric",
+      "Zoe",
+      "Annie",
+      "Karthus",
+      "Renekton",
+      "Swain"
+     ],
+     "round_wr": 0.51
+    },
+    "7": {
+     "units": [
+      "Bard",
+      "Galio",
+      "Swain",
+      "Alistar",
+      "Aurora",
+      "Locke",
+      "Mel"
+     ],
+     "round_wr": 0.518
+    }
+   },
+   "levelling": {
+    "5": "2-6",
+    "6": "3-2",
+    "7": "3-6",
+    "8": "4-2",
+    "9": "6-1"
+   },
+   "final_level_dist": {
+    "7": 0.007,
+    "8": 0.508,
+    "9": 0.434,
+    "10": 0.051
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Alistar",
+    "Locke",
+    "Galio",
+    "Swain",
+    "Pyke",
+    "Aurora",
+    "Mel",
+    "Bard"
+   ],
+   "stats": {
+    "avg_place": 4.45,
+    "top4": 0.525,
+    "win": 0.108,
+    "pick_rate": 0.18
+   }
+  },
+  {
+   "id": "prodigy_malzahar",
+   "name": "Prodigy Malzahar",
+   "tier": "A",
+   "style": "lvl 7",
+   "difficulty": "Easy",
+   "final_units": [
+    "Malzahar",
+    "Amumu",
+    "Alune",
+    "Ekko",
+    "Braum",
+    "Lux",
+    "Neeko"
+   ],
+   "early_boards": {
+    "4": {
+     "units": [
+      "Neeko",
+      "Lux",
+      "Amumu",
+      "Malzahar"
+     ],
+     "round_wr": 0.682
+    },
+    "5": {
+     "units": [
+      "Neeko",
+      "Lux",
+      "Braum",
+      "Ekko",
+      "Malzahar"
+     ],
+     "round_wr": 0.657
+    },
+    "6": {
+     "units": [
+      "Neeko",
+      "Lux",
+      "Amumu",
+      "Braum",
+      "Ekko",
+      "Malzahar"
+     ],
+     "round_wr": 0.566
+    },
+    "7": {
+     "units": [
+      "Neeko",
+      "Lux",
+      "Amumu",
+      "Braum",
+      "Ekko",
+      "Malzahar",
+      "Alune"
+     ],
+     "round_wr": 0.609
+    }
+   },
+   "levelling": {
+    "5": "3-1",
+    "6": "3-2",
+    "7": "3-6",
+    "8": "5-6",
+    "9": "6-6"
+   },
+   "final_level_dist": {
+    "7": 0.444,
+    "8": 0.381,
+    "9": 0.157,
+    "10": 0.015
+   },
+   "carousel_priority": null,
+   "positioning_as_listed": [
+    "Amumu",
+    "Ekko",
+    "Braum",
+    "Neeko",
+    "Lux",
+    "Alune",
+    "Malzahar"
+   ],
+   "stats": {
+    "avg_place": 4.5,
+    "top4": 0.496,
+    "win": 0.118,
+    "pick_rate": 0.16
    }
   }
  ]

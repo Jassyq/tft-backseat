@@ -16,7 +16,7 @@ const engine = createEngine({ c, stat: S, meta: meta as unknown as MetaData, tab
 const base: GameState = {
   stage: '3-2', level: 8, gold: 40, hp: 70, streak: 0, units: [], components: [], items: [], augments: [], mode: 'top4',
 }
-const get = (st: GameState, name: string, input = engine.input) => scoreBranches(input, st, 10).find((b) => b.name === name)!
+const get = (st: GameState, name: string, input = engine.input) => scoreBranches(input, st, 15).find((b) => b.name === name)!
 
 describe('model arithmetic (hand-checked)', () => {
   const tiny: ModelData = {
@@ -92,17 +92,17 @@ describe('trained prediction', () => {
     expect(engine.problems).toEqual([])
   })
   it('reports the ladder rung, its n, and the model source', () => {
-    const b = get(base, 'Classical Jhin')
+    const b = get(base, 'Classical Thresh')
     expect(b.why.sources).toContain('riot:model.json')
     expect(b.why.fallback).toMatch(/^comp x star \(n=\d+\)/)
     expect(b.why.n).toBeGreaterThanOrEqual(30)
   })
   it('does not move the prediction with core items (they do not help the model) but reports item fit', () => {
-    const none = get(base, 'Classical Jhin')
-    const core = T.core_items!['classical_jhin']
+    const none = get(base, 'Classical Thresh')
+    const core = T.core_items!['classical_thresh']
     const items = new Map(S.items!.map((i) => [i.id, i]))
     const comps = core.slice(0, 3).flatMap((id) => items.get(id)!.recipe!)
-    const full = get({ ...base, components: comps }, 'Classical Jhin')
+    const full = get({ ...base, components: comps }, 'Classical Thresh')
     expect(full.why.numbers.predicted).toBe(none.why.numbers.predicted)
     expect(none.itemFit).toBe(0)
     expect(full.itemFit).toBe(1)
@@ -122,30 +122,30 @@ describe('trained prediction', () => {
   })
   it('falls down the ladder to comp only when the star cell is thin', () => {
     const thin: TablesData = JSON.parse(JSON.stringify(T))
-    thin.comp_carry_star!['classical_jhin']['2'].n = 5
+    thin.comp_carry_star!['classical_thresh']['2'].n = 5
     const e = createEngine({ c, stat: S, meta: meta as unknown as MetaData, tables: thin, model: MODEL })
-    const b = get(base, 'Classical Jhin', e.input)
+    const b = get(base, 'Classical Thresh', e.input)
     expect(b.why.fallback).toMatch(/ladder: comp only \(only 5 boards/)
-    const comp = e.input.comps.find((x) => x.name === 'Classical Jhin')!
+    const comp = e.input.comps.find((x) => x.name === 'Classical Thresh')!
     expect(b.why.numbers.predicted).toBe(comp.outcome!.top4!.combined) // exactly the reconciled comp rate
   })
   it('uses the win model in first mode and gives an expected placement', () => {
-    const t = get(base, 'Classical Jhin')
-    const f = get({ ...base, mode: 'first' }, 'Classical Jhin')
+    const t = get(base, 'Classical Thresh')
+    const f = get({ ...base, mode: 'first' }, 'Classical Thresh')
     expect(f.why.numbers.predicted).not.toBe(t.why.numbers.predicted)
     expect(t.why.numbers.expectedPlace as number).toBeGreaterThan(1)
     expect(t.why.numbers.expectedPlace as number).toBeLessThan(8)
   })
   it('lists the components still needed to build the core items', () => {
-    const b = get(base, 'Classical Jhin')
+    const b = get(base, 'Classical Thresh')
     expect(b.itemFit).toBe(0)
     expect(b.buildNext.length).toBeGreaterThan(0)
     expect(b.buildNext.every((id) => id.startsWith('DA_'))).toBe(true)
   })
   it('keeps scoring all comps inside one frame', () => {
-    scoreBranches(engine.input, base, 10)
+    scoreBranches(engine.input, base, 15)
     const t0 = performance.now()
-    scoreBranches(engine.input, base, 10)
+    scoreBranches(engine.input, base, 15)
     expect(performance.now() - t0).toBeLessThan(16)
   })
 })

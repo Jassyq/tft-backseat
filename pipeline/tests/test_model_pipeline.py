@@ -91,7 +91,7 @@ def test_board_style():
 
 def test_real_metatft_comps_load_with_carries_on_their_final_boards():
     comps = label_comps.load_comps(DATA / "metatft/comp_paths.json", DATA / "static/set19.json")
-    assert len(comps) == 10
+    assert len(comps) == 15
     assert all(c.carry in c.units for c in comps)
 
 
@@ -276,7 +276,7 @@ def test_committed_tables_carry_reconciled_rates_for_every_metatft_comp():
     t = json.loads((DATA / "processed/tables.json").read_text())
     assert set(t["reconciliation"]) == {"top4", "win"}
     labelled = [k for k in t["comps"] if k != "other"]
-    assert len(labelled) == 10
+    assert len(labelled) == 15
     for k in labelled:
         for oc in ("top4", "win"):
             assert 0 <= t["comps"][k]["reconciled"][oc]["combined"] <= 1

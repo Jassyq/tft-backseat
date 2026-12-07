@@ -108,8 +108,8 @@ describe('search', () => {
 describe('next checkpoint', () => {
   const comp = buildComps(S, meta as unknown as MetaData).comps.find((x) => x.id === 'trickshot_vayne')!
   it('is the next level-up on the path that is still ahead', () => {
-    expect(nextCheckpoint(comp, '4-2')).toEqual({ level: 8, at: '4-3' })
-    expect(nextCheckpoint(comp, '4-3')).toEqual({ level: 9, at: '5-3' })
+    expect(nextCheckpoint(comp, '3-6')).toEqual({ level: 8, at: '4-2' })
+    expect(nextCheckpoint(comp, '4-2')).toEqual({ level: 9, at: '5-3' })
     // a player already above the path's level skips its earlier checkpoints
     expect(nextCheckpoint(comp, '2-1', 8)).toEqual({ level: 9, at: '5-3' })
   })

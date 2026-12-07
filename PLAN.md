@@ -408,10 +408,15 @@ player's words), `basis` (rule ids or data it rests on), a state, and `expect`. 
 and writes `tests/scenarios/REVIEW.md`, one row per scenario with the engine's answer next to the expectation.
 Jason approves or changes each one (flip `status` to `approved`, or edit `expect`); until then they are drafts, not
 ground truth.
-- 17 agree with the engine. 2 differ and are recorded as `known_gap` (the test fails if the engine starts to agree,
+- 15 agree with the engine. 4 differ and are recorded as `known_gap` (the test fails if the engine starts to agree,
   so the note cannot go stale): 05 (a 0.5-point ranking tie between Viego and Sett that the data decides against the
   player) and 08 (the player pushes a round before MetaTFT's median level time; `push_when_winning_with_spare_gold` is
   an unverified guideline and is not implemented).
+- **Dec 7 refresh.** MetaTFT's comps were re-read (2.37M analysed, up from 373k; patch still 19.1b): now every S and A
+  tier comp, 15 after dropping K/DA Lillia, which shares K/DA Gragas's board. K/DA Neeko is gone and Classical Jhin is
+  now named Classical Thresh. Same 4,215 Riot matches relabelled: coverage 53% to 70%, held-out Top 4 AUC 0.597 to
+  0.614, win AUC 0.589 to 0.636. Two more scenarios differ since (02, 03: Slayer Viego now ranks first). The
+  sensitivity figures below were measured before the refresh.
 - Scenarios 09 and 10 used to differ: with the carry done the engine saved even at 22 HP or 130 gold. It now keeps only
   what interest (50) or the next level on the path needs and spends the rest, or all of it at the low-HP line. It
   gives no roll odds there, because the odds model only counts copies of the carry.

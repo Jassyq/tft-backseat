@@ -2,9 +2,9 @@
  "top4": {
   "C": 10.0,
   "model": {
-   "log_loss": 0.6662,
-   "brier": 0.23766,
-   "auc": 0.597
+   "log_loss": 0.66328,
+   "brier": 0.23584,
+   "auc": 0.6143
   },
   "baseline_overall_mean": {
    "log_loss": 0.69315,
@@ -12,75 +12,82 @@
    "auc": 0.5
   },
   "baseline_comp_average": {
-   "log_loss": 0.6912,
-   "brier": 0.24903,
-   "auc": 0.5322
+   "log_loss": 0.69081,
+   "brier": 0.24883,
+   "auc": 0.5394
   }
  },
  "top4_calibration": [
   {
    "lo": 0.0,
    "hi": 0.1,
-   "n": 1,
-   "predicted": 0.066,
-   "observed": 0.0
+   "n": 98,
+   "predicted": 0.0913,
+   "observed": 0.2041
   },
   {
    "lo": 0.1,
    "hi": 0.2,
-   "n": 376,
-   "predicted": 0.147,
-   "observed": 0.117
+   "n": 399,
+   "predicted": 0.1498,
+   "observed": 0.1479
   },
   {
    "lo": 0.2,
    "hi": 0.3,
-   "n": 117,
-   "predicted": 0.219,
-   "observed": 0.2479
+   "n": 155,
+   "predicted": 0.2399,
+   "observed": 0.2516
   },
   {
    "lo": 0.3,
    "hi": 0.4,
-   "n": 72,
-   "predicted": 0.3578,
-   "observed": 0.4167
+   "n": 87,
+   "predicted": 0.3622,
+   "observed": 0.3908
   },
   {
    "lo": 0.4,
    "hi": 0.5,
-   "n": 3239,
-   "predicted": 0.481,
-   "observed": 0.4822
+   "n": 2240,
+   "predicted": 0.4791,
+   "observed": 0.4754
   },
   {
    "lo": 0.5,
    "hi": 0.6,
-   "n": 2653,
-   "predicted": 0.5667,
-   "observed": 0.5729
+   "n": 3018,
+   "predicted": 0.5511,
+   "observed": 0.5537
   },
   {
    "lo": 0.6,
    "hi": 0.7,
-   "n": 356,
-   "predicted": 0.6505,
-   "observed": 0.6096
+   "n": 820,
+   "predicted": 0.6433,
+   "observed": 0.6305
+  },
+  {
+   "lo": 0.8,
+   "hi": 0.9,
+   "n": 1,
+   "predicted": 0.8827,
+   "observed": 1.0
   },
   {
    "lo": 0.9,
    "hi": 1.0,
-   "n": 10,
-   "predicted": 0.9597,
+   "n": 6,
+   "predicted": 0.958,
    "observed": 1.0
   }
  ],
  "win": {
-  "C": 10.0,
+  "C": 3.0,
   "model": {
-   "log_loss": 0.36547,
-   "brier": 0.1069,
-   "auc": 0.5893
+   "log_loss": 0.35937,
+   "brier": 0.10577,
+   "auc": 0.6356
   },
   "baseline_overall_mean": {
    "log_loss": 0.37677,
@@ -88,16 +95,16 @@
    "auc": 0.5
   },
   "baseline_comp_average": {
-   "log_loss": 0.37263,
-   "brier": 0.10845,
-   "auc": 0.5662
+   "log_loss": 0.36959,
+   "brier": 0.10785,
+   "auc": 0.6005
   }
  },
  "place": {
   "alpha": 0.1,
-  "mae_model": 1.9071,
+  "mae_model": 1.8868,
   "mae_baseline_overall_mean": 2.0,
-  "mae_baseline_comp_average": 1.9915
+  "mae_baseline_comp_average": 1.9896
  },
  "split": {
   "train_rows": 26896,

@@ -91,7 +91,8 @@ describe('augment advisor', () => {
     expect(quiet[1].notes.join(' ')).not.toMatch(/Lower tier/)
   })
   it('shows the path-fit gain of a free unit on the branches it belongs to', () => {
-    const crown = byName('Slayer Crown')
+    // Camille is on Slayer Viego's level 5 board, so score the crown at level 5.
+    const crown = adviseAugments(input, { ...state, level: 5 }, offered).find((a) => a.name === 'Slayer Crown')!
     expect(crown.fitChanges.length).toBeGreaterThan(0)
     for (const f of crown.fitChanges) expect(f.to).toBeGreaterThan(f.from)
   })

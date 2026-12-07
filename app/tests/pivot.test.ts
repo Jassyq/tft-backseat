@@ -53,7 +53,7 @@ describe('pivot detector', () => {
   it('resets when the plan catches up, so one good shop does not flip the plan', () => {
     const m1 = observePivot(following, all(following))!
     // The player finds the followed comp's carry copies and the challenger stops beating it.
-    const recovered: GameState = { ...following, stage: '4-3', pivot: m1, units: [...vayne, own('Viego', 3), own('Camille', 2), own('Katarina', 2), own('Kayn', 2)] }
+    const recovered: GameState = { ...following, stage: '4-3', pivot: m1, units: [...vayne, own('Viego', 3), own('Camille', 2), own('Katarina', 2), own('Kayn', 2), own('Amumu', 2), own('Briar', 2), own('Yasuo', 2), own('Yone', 2)] }
     const m = observePivot(recovered, all(recovered))!
     expect(m.streak).toBeLessThan(2)
   })

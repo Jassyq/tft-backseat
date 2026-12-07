@@ -2,7 +2,7 @@
   "id": "03-fast8-hold-at-six",
   "title": "Fast 8 comp at level 6, 3-2, 52 gold: hold, do not roll at 6",
   "status": "proposed",
-  "player_says": "I am on the Jhin fast 8. At 6 on 3-2 I do not roll; I bank for level 8 on 4-2.",
+  "player_says": "I am on the Classical fast 8. At 6 on 3-2 I do not roll; I bank for level 8 on 4-2.",
   "basis": [
     "rules.yaml:fast8_push_threshold",
     "rules.yaml:fast8_short_of_threshold_hold",
@@ -26,7 +26,8 @@
   "expect": {
     "action": "save",
     "top_branch_in": [
-      "Classical Jhin"
+      "Classical Thresh"
     ]
-  }
+  },
+  "known_gap": "Since the Dec 7 MetaTFT refresh the engine ranks Slayer Viego ahead of Classical Thresh (the former Classical Jhin) at level 6. The save call still agrees. Recorded, not tuned away."
 }

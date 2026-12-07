@@ -1,121 +1,126 @@
 {
  "comps": [
   "choreographer_ahri",
-  "classical_jhin",
+  "classical_thresh",
   "heartsteel_sett",
   "hyperpop_kobuko",
+  "jazz_jinx",
   "juggernaut_ashe",
   "juggernaut_vayne",
-  "k_da_neeko",
+  "k_da_gragas",
+  "prodigy_malzahar",
+  "renegade_aurora",
+  "renegade_qiyana",
   "slayer_viego",
   "swiftstriker_kayle",
+  "swiftstriker_renekton",
   "trickshot_vayne"
  ],
  "agreement": {
   "top4": {
-   "na_vs_kr_spearman": 0.879,
-   "metatft_vs_na_spearman": -0.273,
-   "metatft_vs_kr_spearman": -0.297,
-   "metatft_spread": 0.041,
-   "riot_spread": 0.1827
+   "na_vs_kr_spearman": 0.6,
+   "metatft_vs_na_spearman": 0.079,
+   "metatft_vs_kr_spearman": -0.093,
+   "metatft_spread": 0.068,
+   "riot_spread": 0.1849
   },
   "win": {
-   "na_vs_kr_spearman": 0.794,
-   "metatft_vs_na_spearman": 0.879,
-   "metatft_vs_kr_spearman": 0.77,
-   "metatft_spread": 0.112,
-   "riot_spread": 0.1643
+   "na_vs_kr_spearman": 0.786,
+   "metatft_vs_na_spearman": 0.889,
+   "metatft_vs_kr_spearman": 0.854,
+   "metatft_spread": 0.114,
+   "riot_spread": 0.1715
   }
  },
  "heldout": {
   "top4": {
-   "grand_mean": 0.6927,
-   "riot_shrunk": 0.69005,
-   "metatft_raw": 0.69494,
-   "combined": 0.68999,
+   "grand_mean": 0.69298,
+   "riot_shrunk": 0.69025,
+   "metatft_raw": 0.69547,
+   "combined": 0.69021,
    "fit": {
     "status": "ok",
-    "p0": 0.516494,
-    "intercept": 0.5091,
-    "slope": 0.0,
-    "slope_before_clamp": -1.958,
-    "tau": 0.0569
+    "p0": 0.509674,
+    "intercept": 0.3023,
+    "slope": 0.381,
+    "slope_before_clamp": 0.381,
+    "tau": 0.0506
    }
   },
   "win": {
-   "grand_mean": 0.3559,
-   "riot_shrunk": 0.34918,
-   "metatft_raw": 0.35019,
-   "combined": 0.34926,
+   "grand_mean": 0.34778,
+   "riot_shrunk": 0.34074,
+   "metatft_raw": 0.34248,
+   "combined": 0.34104,
    "fit": {
     "status": "ok",
-    "p0": 0.118332,
-    "intercept": -0.0163,
-    "slope": 1.1012,
-    "slope_before_clamp": 1.1012,
-    "tau": 0.0092
+    "p0": 0.112453,
+    "intercept": -0.0337,
+    "slope": 1.1994,
+    "slope_before_clamp": 1.1994,
+    "tau": 0.0044
    }
   }
  },
  "thin_data": {
   "top4": {
    "30": {
-    "grand_mean": 0.69603,
-    "riot_shrunk": 0.69731,
-    "metatft_raw": 0.69494,
-    "combined": 0.70009,
-    "combined_carried_calibration": 0.69322
+    "grand_mean": 0.69379,
+    "riot_shrunk": 0.69385,
+    "metatft_raw": 0.69547,
+    "combined": 0.69649,
+    "combined_carried_calibration": 0.69304
    },
    "100": {
-    "grand_mean": 0.69331,
-    "riot_shrunk": 0.69329,
-    "metatft_raw": 0.69494,
-    "combined": 0.69412,
-    "combined_carried_calibration": 0.69289
+    "grand_mean": 0.69321,
+    "riot_shrunk": 0.69334,
+    "metatft_raw": 0.69547,
+    "combined": 0.69415,
+    "combined_carried_calibration": 0.69259
    },
    "300": {
-    "grand_mean": 0.69288,
-    "riot_shrunk": 0.69197,
-    "metatft_raw": 0.69494,
-    "combined": 0.6921,
-    "combined_carried_calibration": 0.69158
+    "grand_mean": 0.69305,
+    "riot_shrunk": 0.69174,
+    "metatft_raw": 0.69547,
+    "combined": 0.6922,
+    "combined_carried_calibration": 0.69149
    },
    "1000": {
-    "grand_mean": 0.69275,
-    "riot_shrunk": 0.69098,
-    "metatft_raw": 0.69494,
-    "combined": 0.69084,
-    "combined_carried_calibration": 0.69069
+    "grand_mean": 0.69299,
+    "riot_shrunk": 0.69114,
+    "metatft_raw": 0.69547,
+    "combined": 0.69112,
+    "combined_carried_calibration": 0.69098
    }
   },
   "win": {
    "30": {
-    "grand_mean": 0.35692,
-    "riot_shrunk": 0.35935,
-    "metatft_raw": 0.35019,
-    "combined": 0.36187,
-    "combined_carried_calibration": 0.34979
+    "grand_mean": 0.34853,
+    "riot_shrunk": 0.34908,
+    "metatft_raw": 0.34248,
+    "combined": 0.34914,
+    "combined_carried_calibration": 0.3414
    },
    "100": {
-    "grand_mean": 0.35652,
-    "riot_shrunk": 0.35474,
-    "metatft_raw": 0.35019,
-    "combined": 0.35204,
-    "combined_carried_calibration": 0.34976
+    "grand_mean": 0.34805,
+    "riot_shrunk": 0.34707,
+    "metatft_raw": 0.34248,
+    "combined": 0.3442,
+    "combined_carried_calibration": 0.34137
    },
    "300": {
-    "grand_mean": 0.35612,
-    "riot_shrunk": 0.35225,
-    "metatft_raw": 0.35019,
-    "combined": 0.35015,
-    "combined_carried_calibration": 0.34967
+    "grand_mean": 0.34787,
+    "riot_shrunk": 0.34409,
+    "metatft_raw": 0.34248,
+    "combined": 0.34184,
+    "combined_carried_calibration": 0.34136
    },
    "1000": {
-    "grand_mean": 0.35591,
-    "riot_shrunk": 0.34993,
-    "metatft_raw": 0.35019,
-    "combined": 0.34975,
-    "combined_carried_calibration": 0.34948
+    "grand_mean": 0.3478,
+    "riot_shrunk": 0.34172,
+    "metatft_raw": 0.34248,
+    "combined": 0.34133,
+    "combined_carried_calibration": 0.34125
    }
   }
  }

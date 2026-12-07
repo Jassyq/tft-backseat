@@ -16,7 +16,7 @@ Riot Games, Inc.
 
 ## What it does
 
-- **Branch ranking.** For each of ten Set 19 comps it estimates the chance you assemble the board
+- **Branch ranking.** For each of 15 Set 19 comps it estimates the chance you assemble the board
   with your current level and gold (odds model with exact pool depletion), mixes it with how the comp
   performs when built, and ranks by *reachable*, not ideal.
 - **Action advice.** Level, roll or save, from rules in `data/rules.yaml`, MetaTFT's level timing and the
@@ -101,22 +101,22 @@ The engine has no React imports and does no network calls; the app makes none du
 
 1. **Collect:** ranked Set 19 matches (4,215 matches, 33,720 final boards from NA, KR and EUW,
    Platinum to Diamond ladders, 2 to 5 December 2026).
-2. **Label:** each board is matched to one of the ten MetaTFT comps by a weighted overlap of units,
-   carry required (53% of boards match).
+2. **Label:** each board is matched to one of 15 MetaTFT comps by a weighted overlap of units,
+   carry required (70% of boards match).
 3. **Tables:** per-comp Top 4, win and placement, shrunk toward the mean (empirical Bayes), reconciled with
    MetaTFT's published rates by a random-effects regression. On Top 4 the two sources disagree
-   (rank correlation about -0.3), so Riot leads there; on win rate they agree (0.77 to 0.88).
+   (rank correlation about 0), so Riot leads there; on win rate they agree (0.85 to 0.89).
 4. **Model:** logistic (Top 4, win) and ridge (placement) on comp and carry-star interactions, evaluated on
-   held-out matches split by match: Top 4 log loss 0.6662 against 0.6912 (comp average) and 0.6932
+   held-out matches split by match: Top 4 log loss 0.6633 against 0.6908 (comp average) and 0.6932
    (constant). Details and plots are on the project page.
-5. **Export:** about 44 KB of JSON for the app, checked against a 2 MB budget.
+5. **Export:** about 65 KB of JSON for the app, checked against a 2 MB budget.
 
 The data are final boards, so the model measures association with placement, not the effect of a
 decision. Nothing here has been tested against games played by following the advice.
 
 ## Known gaps
 
-Augment advice has no outcome data behind it (expert tier plus gold and free-unit effects only), pivot margin is only bracketed by 19 draft scenarios, item fit is not scored, ten comps only, constants for rounds
+Augment advice has no outcome data behind it (expert tier plus gold and free-unit effects only), pivot margin is only bracketed by 19 draft scenarios, item fit is not scored, 15 comps only, constants for rounds
 per stage and unlockable units are unverified for Set 19, and the written terms of the MetaTFT permission
 are still to be recorded in `docs/credits.md`. See the Limits section of the project page and `PLAN.md`.
 

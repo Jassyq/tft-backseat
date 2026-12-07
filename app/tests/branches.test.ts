@@ -23,24 +23,24 @@ const get = (bs: Branch[], name: string) => bs.find((b) => b.name === name)
 describe('comp loader', () => {
   it('resolves every unit name in the MetaTFT capture', () => {
     expect(problems).toEqual([])
-    expect(comps).toHaveLength(10)
+    expect(comps).toHaveLength(15)
   })
   it('takes the carry from the comp name', () => {
     const carries = Object.fromEntries(comps.map((x) => [x.name, x.carryName]))
-    expect(carries['Classical Jhin']).toBe('Jhin')
+    expect(carries['Classical Thresh']).toBe('Thresh')
     expect(carries['Heartsteel Sett']).toBe('Sett')
     expect(carries['Trickshot Vayne']).toBe('Vayne')
   })
   it('reads the plan from MetaTFT style', () => {
     const find = (n: string) => M.comps.find((x) => x.name === n)!
-    expect(planFromStyle(find('Classical Jhin'))).toMatchObject({ plan: 'fast8', rollLevel: 8 })
+    expect(planFromStyle(find('Classical Thresh'))).toMatchObject({ plan: 'fast8', rollLevel: 8 })
     expect(planFromStyle(find('Heartsteel Sett'))).toMatchObject({ plan: 'reroll', rollLevel: 5 })
     expect(planFromStyle(find('Slayer Viego'))).toMatchObject({ plan: 'reroll', rollLevel: 7 })
-    expect(planFromStyle(find('Juggernaut Vayne'))).toMatchObject({ plan: 'standard', rollLevel: 8 })
+    expect(planFromStyle({ ...find('Juggernaut Vayne'), style: 'Standard' })).toMatchObject({ plan: 'standard', rollLevel: 8 })
   })
   it('marks unlockable carries', () => {
     expect(comps.find((x) => x.name === 'Swiftstriker Kayle')!.carryUnlockable).toBe(true)
-    expect(comps.find((x) => x.name === 'Classical Jhin')!.carryUnlockable).toBe(false)
+    expect(comps.find((x) => x.name === 'Classical Thresh')!.carryUnlockable).toBe(true)
   })
 })
 
@@ -82,17 +82,17 @@ describe('XP cost (hand-checked)', () => {
 
 describe('copies and path fit', () => {
   it('counts a 2-star as 3 copies and a 3-star as 9', () => {
-    const st = { ...base, units: [own('Jhin'), own('Jhin', 2), own('Jhin', 3)] }
-    expect(copiesHeld(st, id('Jhin'))).toBe(1 + 3 + 9)
+    const st = { ...base, units: [own('Thresh'), own('Thresh', 2), own('Thresh', 3)] }
+    expect(copiesHeld(st, id('Thresh'))).toBe(1 + 3 + 9)
   })
   it('is 0 with an empty board and 1 with the whole level board', () => {
-    const jhin = comps.find((x) => x.name === 'Classical Jhin')!
+    const jhin = comps.find((x) => x.name === 'Classical Thresh')!
     expect(pathFit(jhin, base, cost)).toBe(0)
     const full = { ...base, level: 6, units: jhin.boards[6].map((u) => ({ id: u, star: 1 as const, items: [] })) }
     expect(pathFit(jhin, full, cost)).toBe(1)
   })
   it('weights by cost: holding the one expensive unit beats holding the cheap ones', () => {
-    const jhin = comps.find((x) => x.name === 'Classical Jhin')!
+    const jhin = comps.find((x) => x.name === 'Classical Thresh')!
     const board = jhin.boards[6]
     const costs = board.map(cost)
     const hi = board[costs.indexOf(Math.max(...costs))]
@@ -119,58 +119,58 @@ describe('branch scoring', () => {
   })
   it('holding more copies of the carry raises its reach', () => {
     const st = { ...base, stage: '4-2', level: 8 }
-    const none = get(scoreBranches(input, st, 10), 'Classical Jhin')!
-    const some = get(scoreBranches(input, { ...st, units: [own('Jhin'), own('Jhin')] }, 10), 'Classical Jhin')!
+    const none = get(scoreBranches(input, st, 15), 'Classical Thresh')!
+    const some = get(scoreBranches(input, { ...st, units: [own('Thresh'), own('Thresh')] }, 15), 'Classical Thresh')!
     expect(some.reach.value!).toBeGreaterThan(none.reach.value!)
   })
   it('copies seen elsewhere lower the reach', () => {
-    const st = { ...base, stage: '4-2', level: 8, units: [own('Jhin')] }
-    const clean = get(scoreBranches(input, st, 10), 'Classical Jhin')!
-    const crowded = get(scoreBranches(input, { ...st, seenElsewhere: { [id('Jhin')]: 6 } }, 10), 'Classical Jhin')!
+    const st = { ...base, stage: '4-2', level: 8, units: [own('Thresh')] }
+    const clean = get(scoreBranches(input, st, 15), 'Classical Thresh')!
+    const crowded = get(scoreBranches(input, { ...st, seenElsewhere: { [id('Thresh')]: 6 } }, 15), 'Classical Thresh')!
     expect(crowded.reach.value!).toBeLessThan(clean.reach.value!)
   })
   it('a 2-star carry on the board means nothing more to find: reach 1 and expected = predicted', () => {
-    const st = { ...base, units: [own('Jhin', 2)] }
-    const jhin = get(scoreBranches({ ...input, predict: () => ({ p: 0.6, sources: ['t'], fallbackLevel: 'test' }) }, st, 10), 'Classical Jhin')!
+    const st = { ...base, units: [own('Thresh', 2)] }
+    const jhin = get(scoreBranches({ ...input, predict: () => ({ p: 0.6, sources: ['t'], fallbackLevel: 'test' }) }, st, 15), 'Classical Thresh')!
     expect(jhin.reach.value).toBe(1)
     expect(jhin.expected).toBeCloseTo(0.6, 10)
   })
   it('blends toward the lobby average when the carry is only partly reachable (4/8 for top 4, 1/8 for a win)', () => {
     const noGold = { ...base, stage: '4-2', gold: 20, level: 8 }
     const p = () => ({ p: 0.7, sources: ['t'], fallbackLevel: 'test' })
-    const t4 = get(scoreBranches({ ...input, predict: p }, noGold, 10), 'Classical Jhin')!
+    const t4 = get(scoreBranches({ ...input, predict: p }, noGold, 15), 'Classical Thresh')!
     expect(t4.expected).toBeGreaterThan(0.5)
     expect(t4.expected).toBeLessThan(0.7)
-    const first = get(scoreBranches({ ...input, predict: p }, { ...noGold, mode: 'first' }, 10), 'Classical Jhin')!
+    const first = get(scoreBranches({ ...input, predict: p }, { ...noGold, mode: 'first' }, 15), 'Classical Thresh')!
     expect(first.expected).toBeGreaterThan(0.125)
     expect(first.expected).toBeLessThan(0.7)
   })
   it('flags unlockable carries until the player marks them unlocked', () => {
-    const locked = get(scoreBranches(input, base, 10), 'Swiftstriker Kayle')!
+    const locked = get(scoreBranches(input, base, 15), 'Swiftstriker Kayle')!
     expect(locked.reach.needsUnlock).toBe(true)
     expect(locked.reach.why.fallback).toMatch(/unlock/)
     expect(locked.why.unverified).toBe(true)
-    const open = get(scoreBranches(input, { ...base, unlocked: [id('Kayle')] }, 10), 'Swiftstriker Kayle')!
+    const open = get(scoreBranches(input, { ...base, unlocked: [id('Kayle')] }, 15), 'Swiftstriker Kayle')!
     expect(open.reach.needsUnlock).toBe(false)
   })
   it('treats an unlockable carry the player already holds as unlocked', () => {
     const held = { ...base, units: [...base.units, { id: id('Kayle'), star: 1 as const }] }
-    const b = get(scoreBranches(input, held, 10), 'Swiftstriker Kayle')!
+    const b = get(scoreBranches(input, held, 15), 'Swiftstriker Kayle')!
     expect(b.reach.needsUnlock).toBe(false)
   })
   it('asks for seen-elsewhere counts when the carry is marked contested', () => {
-    const b = get(scoreBranches(input, { ...base, contested: [id('Jhin')] }, 10), 'Classical Jhin')!
+    const b = get(scoreBranches(input, { ...base, contested: [id('Thresh')] }, 15), 'Classical Thresh')!
     expect(b.reach.why.fallback).toMatch(/contested/)
   })
   it('suggests units to buy now that the shop can show at this level, most expensive first', () => {
-    const b = get(scoreBranches(input, { ...base, level: 5 }, 10), 'Classical Jhin')!
+    const b = get(scoreBranches(input, { ...base, level: 5 }, 15), 'Classical Thresh')!
     expect(b.buyNext.length).toBeGreaterThan(0)
     const costs = b.buyNext.map(cost)
     expect([...costs].sort((x, y) => y - x)).toEqual(costs)
     expect(b.buyNext.every((u) => !base.units.some((o) => o.id === u))).toBe(true)
   })
   it('gives gold needed for 50/80/95% and they increase', () => {
-    const b = get(scoreBranches(input, { ...base, stage: '3-2', gold: 0 }, 10), 'Classical Jhin')!
+    const b = get(scoreBranches(input, { ...base, stage: '3-2', gold: 0 }, 15), 'Classical Thresh')!
     const g = b.reach.goldFor
     expect(g['0.5']!).toBeLessThan(g['0.8']!)
     expect(g['0.8']!).toBeLessThan(g['0.95']!)
@@ -179,9 +179,9 @@ describe('branch scoring', () => {
     expect(scoreBranches(input, base)[0].itemFit).toBeNull()
   })
   it('scores all comps within one frame (16 ms)', () => {
-    scoreBranches(input, base, 10) // warm up
+    scoreBranches(input, base, 15) // warm up
     const t0 = performance.now()
-    scoreBranches(input, base, 10)
+    scoreBranches(input, base, 15)
     expect(performance.now() - t0).toBeLessThan(16)
   })
 })
@@ -193,7 +193,7 @@ describe('reconciled Riot + MetaTFT predictions', () => {
   const tables = tablesJson as unknown as TablesData
   const withTables = buildComps(S, M, tables).comps
   const inputT = { c, stat: S, comps: withTables }
-  const sett = (st: GameState, i = inputT) => get(scoreBranches(i, st, 10), 'Heartsteel Sett')!
+  const sett = (st: GameState, i = inputT) => get(scoreBranches(i, st, 15), 'Heartsteel Sett')!
 
   it('uses the reconciled rate, not MetaTFT top 4, in top-4 mode', () => {
     const comp = withTables.find((x) => x.name === 'Heartsteel Sett')!
@@ -215,7 +215,7 @@ describe('reconciled Riot + MetaTFT predictions', () => {
     expect(b.why.fallback).toMatch(/reconciled/)
   })
   it('falls back to MetaTFT rates, and says so, when tables are not loaded', () => {
-    const b = get(scoreBranches(input, { ...base, level: 5 }, 10), 'Heartsteel Sett')!
+    const b = get(scoreBranches(input, { ...base, level: 5 }, 15), 'Heartsteel Sett')!
     expect(b.why.fallback).toMatch(/Riot tables not loaded/)
     expect(b.why.n).toBeUndefined()
   })
