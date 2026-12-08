@@ -70,15 +70,15 @@ async function load(state) {
   await sleep(900)
 }
 async function shot(name, { height = 300 } = {}) {
-  await send('Emulation.setDeviceMetricsOverride', { width: 480, height, deviceScaleFactor: 2, mobile: false })
+  await send('Emulation.setDeviceMetricsOverride', { width: 640, height, deviceScaleFactor: 2, mobile: false })
   await sleep(200)
   const h = Math.ceil(await run('document.documentElement.scrollHeight'))
-  await send('Emulation.setDeviceMetricsOverride', { width: 480, height: h, deviceScaleFactor: 2, mobile: false })
+  await send('Emulation.setDeviceMetricsOverride', { width: 640, height: h, deviceScaleFactor: 2, mobile: false })
   await sleep(200)
   const { data } = await send('Page.captureScreenshot', { format: 'png' })
   mkdirSync(OUT, { recursive: true })
   writeFileSync(join(OUT, name), Buffer.from(data, 'base64'))
-  console.log('wrote', name, `${480 * 2}x${h * 2}`)
+  console.log('wrote', name, `${640 * 2}x${h * 2}`)
 }
 
 await send('Page.enable')

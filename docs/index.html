@@ -16,10 +16,10 @@
     body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
     a { color: var(--link); }
     a:focus-visible, summary:focus-visible { outline: 2px solid #6e8fd1; outline-offset: 2px; }
-    header, main, footer { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+    header, main, footer { max-width: 980px; margin: 0 auto; padding: 0 20px; }
     header { padding-top: 40px; padding-bottom: 8px; }
     h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 8px; }
-    h2 { font-size: 1.4rem; margin: 56px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.5rem; margin: 56px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
     h3 { font-size: 1.05rem; margin: 28px 0 4px; }
     p { margin: 10px 0; }
     .lede { font-size: 1.15rem; color: #cfd4dc; max-width: 40rem; }
@@ -27,13 +27,30 @@
     .cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 8px; }
     .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); background: var(--chip); color: var(--text); font-weight: 500; }
     .btn.primary { background: #2f6f5a; border-color: #2f6f5a; color: #effcf6; }
-    nav { display: flex; gap: 6px 16px; flex-wrap: wrap; margin: 24px 0 0; font-size: 0.95rem; }
+    nav.top { position: sticky; top: 0; z-index: 5; background: rgba(20,22,27,0.94); border-bottom: 1px solid var(--line); }
+    nav.top div { max-width: 980px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 0.93rem; align-items: center; }
+    nav.top a { text-decoration: none; color: var(--dim); }
+    nav.top a:hover { color: var(--text); }
+    nav.top .home { color: var(--text); font-weight: 600; margin-right: auto; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .card h3 { margin: 0 0 4px; font-size: 1rem; }
+    .card p { margin: 0; font-size: 0.95rem; color: #cfd4dc; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .metric { background: var(--panel); border-radius: 10px; padding: 12px 14px; }
+    .metric b { display: block; font-size: 1.5rem; font-weight: 600; }
+    .metric span { font-size: 0.85rem; color: var(--dim); }
+    .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin: 28px 0; }
+    .step h3 { margin-top: 0; }
+    .num { display: inline-flex; width: 26px; height: 26px; border-radius: 13px; background: #2f6f5a; color: #effcf6; align-items: center; justify-content: center; font-size: 0.9rem; margin-right: 8px; }
+    @media (max-width: 760px) { .hero-grid, .step { grid-template-columns: 1fr; } }
     figure { margin: 18px 0; }
     figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
     figcaption { font-size: 0.9rem; color: var(--dim); margin-top: 6px; }
     .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
     .shots figure { margin: 0; }
-    .hero { max-width: 380px; margin: 28px 0 0; }
+    .hero { margin: 0; }
     code, kbd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.88em; }
     code { background: var(--chip); padding: 1px 5px; border-radius: 4px; }
     kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; background: var(--panel); }
@@ -52,147 +69,170 @@
   </style>
 </head>
 <body>
+<nav class="top" aria-label="Sections"><div>
+  <a class="home" href="#">TFT Backseat</a>
+  <a href="#use">How to use it</a>
+  <a href="#how">How it works</a>
+  <a href="#results">Results</a>
+  <a href="#limits">Limits</a>
+  <a href="#next">What's next</a>
+  <a href="app/">Open the app</a>
+</div></nav>
+
 <header>
-  <h1>TFT Backseat</h1>
-  <p class="lede">A backseat coach for Teamfight Tactics Set 19. Type in what you have, and it ranks the comps you can still reach, tells you whether to level, roll or save, and shows the data behind every call.</p>
-  <div class="cta">
-    <a class="btn primary" href="app/">Open the app</a>
-    <a class="btn" href="https://github.com/Jassyq/tft-backseat">GitHub repo</a>
+  <div class="hero-grid">
+    <div>
+      <h1>TFT Backseat</h1>
+      <p class="lede">A backseat coach for Teamfight Tactics Set 19. Tell it what champions, components and gold you have, and it ranks the comps you can still reach, tells you whether to level, roll or save, and shows the data behind every call.</p>
+      <div class="cta">
+        <a class="btn primary" href="app/">Open the app</a>
+        <a class="btn" href="https://github.com/Jassyq/tft-backseat">GitHub repo</a>
+      </div>
+      <p class="dim">No login, no install, no server. It runs in your browser and nothing you type leaves your device. Built for patch 19.1b. DSC 190 final project.</p>
+      <h3>Quick start</h3>
+      <ol class="steps">
+        <li>Open the app on a second screen or your phone, next to the game.</li>
+        <li>Set the stage, level and gold, then add your champions and click the components you hold.</li>
+        <li>Read <em>What to do now</em> and the <em>Best matches</em> below it. Update between rounds.</li>
+      </ol>
+    </div>
+    <figure class="hero">
+      <img src="screenshots/plan.png" width="640" height="1401" alt="The app mid-game: labelled areas for game status, champions with icons, components, items and augments, then the next action 'Roll at level 8 for Vayne' and the best matching comps with their champions.">
+      <figcaption>A worked example from stage 4-2.</figcaption>
+    </figure>
   </div>
-  <p class="dim">No login, no install, no server. It runs in your browser and nothing you type leaves your device. Built for patch 19.1b. DSC 190 final project.</p>
-  <figure class="hero">
-    <img src="screenshots/plan.png" width="480" height="896" alt="The app mid-game: a status strip, the units entered, the next action 'Roll at level 8 for Vayne', and three ranked comps with Top 4 chances.">
-    <figcaption>A worked example from stage 4-2. Everything on screen comes from the numbers described below.</figcaption>
-  </figure>
-  <nav aria-label="Sections">
-    <a href="#problem">The problem</a>
-    <a href="#use">How to use it</a>
-    <a href="#how">How it works</a>
-    <a href="#results">Results</a>
-    <a href="#limits">Limits</a>
-    <a href="#credits">Credits</a>
-  </nav>
 </header>
 
 <main>
 <section id="problem">
   <h2>The problem</h2>
   <p>In TFT you decide what to buy, when to level and when to stop rolling with a few seconds to think and a shop that is mostly noise. Guides give rules of thumb ("fast 8", "slow roll at 50 gold"), and stat sites tell you how a finished comp performs. Neither tells you what to do <em>with the board and gold you have right now</em>.</p>
-  <p>Players also tend to chase the comp with the best average placement even when they will probably never find its carry. TFT Backseat leans the other way: <strong>a comp you can reach beats a better comp you cannot.</strong> For each comp it estimates the chance you assemble it with your gold and your units, and mixes that with how well the comp does when it is built.</p>
+  <p>Players also chase the comp with the best average placement even when they will probably never find its carry. TFT Backseat leans the other way: <strong>a comp you can reach beats a better comp you cannot.</strong></p>
+  <div class="cards">
+    <div class="card"><h3>Reachable comps, ranked</h3><p>For each of 15 comps: the chance you assemble it with your gold and units, times how well it does when built.</p></div>
+    <div class="card"><h3>Level, roll or save</h3><p>One clear action from MetaTFT's level timing, written rules and exact shop odds.</p></div>
+    <div class="card"><h3>Augment picks</h3><p>Enter the three offered augments and see which fits your plan, with what it could not judge.</p></div>
+    <div class="card"><h3>A why on everything</h3><p>Every number shows its source, sample size and how much to trust it.</p></div>
+  </div>
 </section>
 
 <section id="use">
   <h2>How to use it</h2>
-  <p>Open the app on a second screen or your phone next to the game. Update it between rounds; it recalculates instantly.</p>
+  <p>The app is one page, top to bottom: what you have, then what to do. It recalculates as you type, and your game is saved in the browser until you press <em>New game</em>.</p>
 
-  <h3>1. Set the status</h3>
-  <p>The top strip holds the stage (for example <code>4-2</code>), your level, XP, gold, HP and win or loss streak. Click any field to edit it, or press <kbd>g</kbd> for gold, <kbd>l</kbd> for level, <kbd>h</kbd> for HP and <kbd>s</kbd> for streak. <kbd>n</kbd> moves to the next round. The <strong>Top 4 / 1st</strong> switch changes what the app optimises for.</p>
-
-  <h3>2. Enter your board</h3>
-  <p>Press <kbd>/</kbd> and type a unit, item component or augment. <kbd>Enter</kbd> adds the first match. A trailing digit sets the stars, so <code>vayne 2</code> adds a 2-star Vayne, and three copies of a unit merge into the next star by themselves. Select a unit and press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> to change its stars or <kbd>Delete</kbd> to remove it. Chips are bordered by cost, and the carry of the top-ranked comp is tagged.</p>
-  <p>Item components are added with the <strong>+</strong> button or <kbd>c</kbd> for the palette.</p>
-
-  <figure style="max-width: 380px">
-    <img src="screenshots/empty.png" width="480" height="857" loading="lazy" alt="The app at the start of a game, with nothing entered yet.">
-    <figcaption>A fresh game. State is saved in your browser, and <em>New game</em> clears it.</figcaption>
-  </figure>
-
-  <h3>3. Read the plan</h3>
-  <p>The big line is <strong>NEXT</strong>: level, roll or save, with one sentence of reasoning. Click it to open the full reasoning: every rule or number used, its source, and any conflict between sources. Below it, the top three comps:</p>
-  <table>
-    <tr><th>Field</th><th>Meaning</th></tr>
-    <tr><td><strong>Top 4 61%</strong> (large)</td><td>Expected Top 4 chance for this comp from where you are now. It mixes "if built" and "reach", below.</td></tr>
-    <tr><td><code>n=2,492</code></td><td>How many real boards the comp's numbers rest on. A small <span style="color: var(--amber)">low n</span> tag means treat it gently.</td></tr>
-    <tr><td>if built</td><td>Top 4 chance when you complete the board (from Riot match data, adjusted for your carry's stars).</td></tr>
-    <tr><td>reach</td><td>Chance you find the missing carry copies in time, given your level, gold and the shop odds.</td></tr>
-    <tr><td>avg place</td><td>Average placement of boards like this one.</td></tr>
-    <tr><td>Path fit</td><td>How much of the comp's board you already hold, weighted by unit cost.</td></tr>
-    <tr><td>Buy / Need</td><td>Units worth buying now and items worth building next.</td></tr>
-    <tr><td><span style="color: var(--amber)">needs unlock</span></td><td>The carry must be unlocked in-game. Click the tag once you have it.</td></tr>
-  </table>
-  <p>Comps below the top one are one line each. They are ranked by expected chance plus a small bonus for path fit, so a comp with a slightly higher percentage can sit lower if you hold less of its board.</p>
-
-  <div class="shots">
+  <div class="step">
+    <div>
+      <h3><span class="num">1</span>Game</h3>
+      <p>The top strip holds the stage (for example <code>4-2</code>), level, XP, gold, HP and win or loss streak. Click a field to edit it. <strong>+1</strong> moves to the next round, and <strong>Top 4 / 1st</strong> changes what the app optimises for.</p>
+      <h3><span class="num">2</span>Your champions</h3>
+      <p>Type a name in the search box and press <kbd>Enter</kbd>. A trailing digit sets the stars, so <code>vayne 2</code> adds a 2-star Vayne, and three copies merge into the next star by themselves. Click a champion to change its stars or remove it. Borders show cost, and the top comp's carry is tagged.</p>
+      <h3><span class="num">3</span>Your components, items and augments</h3>
+      <p>All ten components are always on screen: click one to add it, right-click to remove one. The gold badge shows how many you hold. Finished items and taken augments are added from the search box.</p>
+    </div>
     <figure>
-      <img src="screenshots/why.png" width="480" height="1061" loading="lazy" alt="The same plan with the reasoning panel open under the headline, showing the sources and numbers used.">
-      <figcaption>Click the headline to see why: the rule or odds used, the sources (<code>metatft:levelling</code>, <code>data/constants.json:shop_odds_pct</code>) and the key numbers.</figcaption>
-    </figure>
-    <figure>
-      <img src="screenshots/goal-first.png" width="480" height="896" loading="lazy" alt="The same board with the goal switched to 1st place, showing Win percentages instead of Top 4.">
-      <figcaption>Switch the goal to 1st and the same board is scored on win chance instead.</figcaption>
+      <img src="screenshots/empty.png" width="640" height="1345" loading="lazy" alt="The app at the start of a game with the labelled areas empty.">
+      <figcaption>A fresh game, before anything is entered.</figcaption>
     </figure>
   </div>
 
-  <h3>4. Augment mode</h3>
-  <p>Press <kbd>a</kbd> (or the <em>Augments</em> tab) and type the augments you are offered. Each card shows its tier and text, then two things:</p>
-  <ul>
-    <li><strong>MetaTFT's tier</strong> (S to D) from their public tier list. That is an expert's opinion, not match statistics, and it has no sample size. It decides the order.</li>
-    <li><strong>What its text does to your plan.</strong> If it gives gold (<em>Gain 24 gold</em>) or names a free unit (<em>and a Camille</em>), the app applies that to your board and re-runs the same odds model, and shows the change to your best branch in points. Ties in tier are broken by this number, and a lower-tier augment that helps your plan clearly more than the leader is flagged. Trait augments show which of your branches use the trait.</li>
-  </ul>
-  <p>Anything the text says that the model cannot value (items, random units, income every round, combat stats) is listed as <em>not modelled</em> and never counted as zero. There is no augment outcome data behind any of this: Riot's Set 19 matches don't record augments.</p>
-  <figure style="max-width: 380px">
-    <img src="screenshots/augments.png" width="480" height="1070" loading="lazy" alt="Augment mode with three augments offered: All That Shimmers (tier S), Advanced Loan (tier B, plus 2.5 points to the best branch, flagged as lower tier but helping more), and Slayer Crown (tier B, trait fit for Slayer Viego).">
-    <figcaption>Three augments at stage 2-1 with 8 gold. All That Shimmers leads on MetaTFT's tier; Advanced Loan's 24 gold adds 2.5 points to the best branch, which the app flags rather than hides.</figcaption>
-  </figure>
+  <div class="step">
+    <div>
+      <h3><span class="num">4</span>What to do now</h3>
+      <p>The big line says level, roll or save, with one sentence of reasoning. Click it for the full reasoning: every rule or number used, its source, and any conflict between sources. Under it are the next checkpoints on your path: augment offers, level-ups and the rolling window.</p>
+      <h3><span class="num">5</span>Best matches</h3>
+      <p>The three comps that fit you best, each with its champions: solid icons are the ones you have, faded ones you still need. The top comp also shows what to buy now and which items to build.</p>
+      <details>
+        <summary>What each number means</summary>
+        <table>
+          <tr><th>Field</th><th>Meaning</th></tr>
+          <tr><td><strong>Top 4 61%</strong></td><td>Expected Top 4 chance from where you are now. It mixes "if built" and "reach".</td></tr>
+          <tr><td><code>n=2,492</code></td><td>How many real boards the comp's numbers rest on. A <span style="color: var(--amber)">low n</span> tag means treat it gently.</td></tr>
+          <tr><td>if built</td><td>Top 4 chance when you complete the board, from Riot match data, adjusted for your carry's stars.</td></tr>
+          <tr><td>reach</td><td>Chance you find the missing carry copies in time, given your level, gold and the shop odds.</td></tr>
+          <tr><td>Path fit</td><td>How much of the comp's board you already hold, weighted by cost. It adds a small bonus to the ranking, so a comp with a slightly higher percentage can sit lower.</td></tr>
+          <tr><td><span style="color: var(--amber)">needs unlock</span></td><td>The carry must be unlocked in-game. Click the tag once you have it.</td></tr>
+        </table>
+      </details>
+    </div>
+    <figure>
+      <img src="screenshots/why.png" width="640" height="1533" loading="lazy" alt="The plan with the reasoning panel open under the headline, showing sources and numbers.">
+      <figcaption>Click the headline to see why.</figcaption>
+    </figure>
+  </div>
 
-  <h3>5. Follow a plan, pivots and checkpoints</h3>
-  <p>Press <strong>follow</strong> on a comp and the advice, the checkpoints and the pivot alerts are about that comp. Without a followed plan the app simply shows whichever comps rank best right now.</p>
-  <ul>
-    <li><strong>Checkpoints</strong> (under the headline) are the moments ahead on the followed comp's path: the next augment offer (read from the augment list: 2-1, 3-2, 4-2), its level-ups from MetaTFT's path with the XP gold to get there, and its rolling window with the gold projected for it. Carousels are not listed because there is no source for their rounds in the data.</li>
-    <li><strong>Pivot?</strong> appears when another comp scores clearly above your plan (3 points, a setting) on two updates in a row, where an update is a new round or a change to your units or components. Editing gold or HP does not count, and one lucky shop does not flip the plan. It says what to buy, keep and sell. <em>Switch</em> follows the new comp; <em>Not now</em> hides it until the lead disappears. The score includes a bonus for how much of the board you hold, so leaving a built board has to be worth it.</li>
-  </ul>
-  <figure style="max-width: 380px">
-    <img src="screenshots/pivot.png" width="480" height="1081" loading="lazy" alt="The app following Slayer Viego while the board is Vayne units, with a PIVOT? panel suggesting Trickshot Vayne and listing what to buy and keep.">
-    <figcaption>Following Slayer Viego with a Vayne board: after a second update, the app suggests switching and lists what to buy and keep.</figcaption>
-  </figure>
+  <div class="step">
+    <div>
+      <h3><span class="num">6</span>Augments</h3>
+      <p>Press <em>Augments: compare offered</em> (or <kbd>a</kbd>) and type the augments you are offered. They are ordered by <strong>MetaTFT's expert tier list</strong> (an opinion, with no sample size), and ties are broken by <strong>what the augment's text does to your plan</strong>: gold or a free named champion is applied to your board and re-scored by the same odds model. A lower-tier augment that helps your plan clearly more is flagged. Anything the model cannot value is listed as <em>not modelled</em>, never counted as zero. Riot's Set 19 data has no augments, so there is no outcome data behind this.</p>
+    </div>
+    <figure>
+      <img src="screenshots/augments.png" width="640" height="1238" loading="lazy" alt="Augment mode with three offered augments: All That Shimmers (tier S), Advanced Loan (tier B, plus 2.5 points, flagged as helping more), and Slayer Crown (tier B).">
+      <figcaption>Three augments at 2-1. Advanced Loan's 24 gold adds 2.5 points to the best comp, which the app flags rather than hides.</figcaption>
+    </figure>
+  </div>
 
-  <h3>Worked example</h3>
-  <p>Stage 4-2, level 8 with 12 of 60 XP, 40 gold, 60 HP and a two-win streak. The board: 2-star Gnar, Draven and Zac, plus Olaf, Braum, Vayne and Yorick, with a B.F. Sword and a Recurve Bow.</p>
-  <ul>
-    <li>The top comp is <strong>Trickshot Vayne</strong>: <em>if built</em> it finishes Top 4 in 64% of the 2,492 boards it was seen on, and you reach it with probability 84%, so the expected chance is 0.84 × 64% + 0.16 × 50%, about 61% (the inputs shown are rounded). The 50% is the coin-flip fallback if you miss the carry.</li>
-    <li>The advice is <strong>Roll at level 8 for Vayne</strong>: 40 gold of rolls gives a 25% chance to find the 2 more Vayne you need, and 80% confidence would take about 110 gold. The reasoning panel shows the shop odds and the sources it used.</li>
-    <li>Juggernaut Vayne (56%, n=6,632) shares the carry. Renegade Aurora (59%, n=1,613) comes third despite the higher chance, because your board fits its path less.</li>
-  </ul>
-
-  <h3>Keyboard map</h3>
-  <p>Everything above works without the mouse. The app's <strong>?</strong> button shows the same list.</p>
-  <table>
-    <tr><td><kbd>/</kbd></td><td>add a unit, item or augment</td><td><kbd>g</kbd> <kbd>h</kbd> <kbd>l</kbd></td><td>edit gold, HP, level</td></tr>
-    <tr><td><kbd>Enter</kbd></td><td>confirm the first match (arrows pick another)</td><td><kbd>s</kbd></td><td>edit the streak</td></tr>
-    <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>set the selected unit's stars</td><td><kbd>n</kbd></td><td>next round</td></tr>
-    <tr><td><kbd>Delete</kbd></td><td>remove the selected unit</td><td><kbd>t</kbd></td><td>toggle Top 4 / 1st</td></tr>
-    <tr><td><kbd>c</kbd></td><td>component palette</td><td><kbd>a</kbd></td><td>augment mode</td></tr>
-    <tr><td><kbd>?</kbd></td><td>show the keyboard list</td><td><kbd>Esc</kbd></td><td>leave a box, close help</td></tr>
-  </table>
+  <div class="step">
+    <div>
+      <h3><span class="num">7</span>Follow a comp, and pivots</h3>
+      <p>Press <strong>follow</strong> on a comp and the advice and checkpoints are about that comp. If another comp scores clearly above it (3 points) on two updates in a row, a <strong>Pivot?</strong> panel says what to buy, keep and sell. An update is a new round or a change to your champions or components, so one lucky shop does not flip your plan. <em>Not now</em> hides it until the lead disappears.</p>
+      <details>
+        <summary>Worked example</summary>
+        <p>Stage 4-2, level 8 with 12 of 60 XP, 40 gold, 60 HP and a two-win streak. Board: 2-star Gnar, Draven and Zac, plus Olaf, Braum, Vayne and Yorick, with a B.F. Sword and a Recurve Bow.</p>
+        <ul>
+          <li>The top comp is <strong>Trickshot Vayne</strong>: <em>if built</em> it finishes Top 4 in 64% of the 2,492 boards it was seen on, and you reach it with probability 84%, so the expected chance is 0.84 × 64% + 0.16 × 50%, about 61% (inputs are rounded). The 50% is the coin-flip fallback if you miss the carry.</li>
+          <li>The advice is <strong>Roll at level 8 for Vayne</strong>: 40 gold of rolls gives a 25% chance to find the 2 more Vayne you need; 80% confidence would take about 110 gold.</li>
+          <li>Juggernaut Vayne (56%, n=6,632) shares the carry. Renegade Aurora (59%, n=1,613) comes third despite the higher chance, because your board fits its path less.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Keyboard shortcuts</summary>
+        <table>
+          <tr><td><kbd>/</kbd></td><td>search to add</td><td><kbd>g</kbd> <kbd>h</kbd> <kbd>l</kbd> <kbd>s</kbd></td><td>edit gold, HP, level, streak</td></tr>
+          <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>stars for the selected champion</td><td><kbd>n</kbd></td><td>next round</td></tr>
+          <tr><td><kbd>Delete</kbd></td><td>remove the selected champion</td><td><kbd>t</kbd></td><td>toggle Top 4 / 1st</td></tr>
+          <tr><td><kbd>c</kbd></td><td>jump to components</td><td><kbd>a</kbd></td><td>augments</td></tr>
+          <tr><td><kbd>?</kbd></td><td>show shortcuts</td><td><kbd>Esc</kbd></td><td>leave a box</td></tr>
+        </table>
+      </details>
+    </div>
+    <figure>
+      <img src="screenshots/pivot.png" width="640" height="1648" loading="lazy" alt="Following Slayer Viego with a Vayne board: a Pivot panel suggests Trickshot Vayne and lists what to buy and keep.">
+      <figcaption>Following Slayer Viego with a Vayne board: after a second update, the app suggests switching.</figcaption>
+    </figure>
+  </div>
 </section>
-
 <section id="how">
   <h2>How it works</h2>
   <p>Everything is computed in your browser from a few small data files. The only heavy work, turning match data into tables, happens offline in a Python pipeline in the repo.</p>
 
-  <h3>Data</h3>
+  <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+  <div class="card"><h3>Data</h3>
   <ul>
     <li><strong>Riot match data.</strong> 8,715 ranked Set 19 matches (69,720 final boards) from the NA, KR and EUW servers, 2 to 8 December 2026, collected through the Riot API from Platinum to Diamond ladders. Each board is matched to one of 15 comps by a weighted overlap of units, with the carry required; 72% of boards match.</li>
     <li><strong>MetaTFT.</strong> Comp definitions, level-up timing ("lvl 6", "Fast 8") and published rates for 15 comps (every S and A tier comp on 7 December, keeping one of two that share a board), from <a href="https://www.metatft.com">MetaTFT</a>'s public comp pages (patch 19.1b, Platinum+), and the augment tier list from their <a href="https://www.metatft.com/augments">augments page</a>.</li>
     <li><strong>Set data.</strong> Units, traits, item recipes and augments from Riot's Data Dragon and TFT Flow, cross-checked against each other and against the boards (94 of 94 units agree on name and cost; all 36 non-emblem recipes match a second source).</li>
     <li><strong>Game constants</strong> (shop odds by level, pool sizes, XP costs, economy) and <strong>rules</strong> (23 rules) live in data files, each with its sources and a <code>verified</code> flag, so a balance patch is a data change and not a code change.</li>
-  </ul>
-
-  <h3>Odds</h3>
-  <p>For each shop slot the chance of seeing a unit is the level's cost-tier odds times that unit's share of the copies left in its tier. Five slots per shop, exact depletion as you buy, 2 gold per reroll plus the cost of what you buy. A backward pass over gold gives the chance of reaching a copy target for every budget at once, which is why the advice is instant. Gold is projected forward to the end of the comp's rolling window, minus the XP you must buy to get there, ignoring win and streak gold.</p>
-
-  <h3>Comp strength</h3>
-  <p>Per-comp Top 4 and win rates are shrunk toward the overall mean (empirical Bayes), so a comp seen on 300 boards is not trusted like one seen on 5,000. A small regression then adjusts for your carry's star level. The Riot and MetaTFT numbers are reconciled rather than averaged: on Top 4 the two sources disagree (below), and the app lets the data decide how much MetaTFT's number counts for.</p>
-
-  <h3>Advice</h3>
+  </ul></div>
+  <div class="card"><h3>Odds</h3>
+  <p>For each shop slot the chance of seeing a unit is the level's cost-tier odds times that unit's share of the copies left in its tier. Five slots per shop, exact depletion as you buy, 2 gold per reroll plus the cost of what you buy. A backward pass over gold gives the chance of reaching a copy target for every budget at once, which is why the advice is instant. Gold is projected forward to the end of the comp's rolling window, minus the XP you must buy to get there, ignoring win and streak gold.</p></div>
+  <div class="card"><h3>Comp strength</h3>
+  <p>Per-comp Top 4 and win rates are shrunk toward the overall mean (empirical Bayes), so a comp seen on 300 boards is not trusted like one seen on 5,000. A small regression then adjusts for your carry's star level. The Riot and MetaTFT numbers are reconciled rather than averaged: on Top 4 the two sources disagree (below), and the app lets the data decide how much MetaTFT's number counts for.</p></div>
+  <div class="card"><h3>Advice</h3>
   <p>Level, roll or save comes from the rules, the MetaTFT level timing and the odds above. Rules that came from published guides for a previous set stay marked unverified, and when a rule and the data disagree the app shows both instead of picking one quietly.</p>
-  <p>Every output carries its <em>why</em>: sources, the numbers used, the sample size, and which rung of a fallback ladder it stands on (comp and star level, then comp alone, then MetaTFT only).</p>
+  <p>Every output carries its <em>why</em>: sources, the numbers used, the sample size, and which rung of a fallback ladder it stands on (comp and star level, then comp alone, then MetaTFT only).</p></div>
+  </div>
 </section>
 
 <section id="results">
   <h2>Results</h2>
+  <div class="metrics">
+    <div class="metric"><b>8,715</b><span>ranked matches, NA, KR and EUW</span></div>
+    <div class="metric"><b>15</b><span>comps (every MetaTFT S and A tier)</span></div>
+    <div class="metric"><b>72%</b><span>of final boards matched to a comp</span></div>
+    <div class="metric"><b>0.611</b><span>Top 4 AUC on held-out games (0.5 = coin flip)</span></div>
+  </div>
   <p>The model was trained on 6,997 matches and tested on 1,718 others, split by match so no game appears on both sides.</p>
-  <div class="plots">
+  <div class="shots">
     <figure>
       <img src="img/model-vs-baselines.svg" width="520" height="210" loading="lazy" alt="Bar chart of held-out Top 4 log loss: 0.6932 for a constant guess, 0.6919 for the comp's average, 0.6615 for the model.">
       <figcaption>The model beats both baselines. Its Top 4 AUC is 0.611 (0.5 is a coin flip), and 0.633 for winning. Predicted placement is off by 1.89 places on average against 2.00 for always guessing the mean.</figcaption>
@@ -225,13 +265,23 @@
   </ul>
 </section>
 
+<section id="next">
+  <h2>What's next</h2>
+  <p>Typing six numbers every round is too much during a game. The next version is planned around that:</p>
+  <ul>
+    <li><strong>Openers.</strong> At the start of a game, suggest a few strong openers from MetaTFT's early boards, each showing the comps it can lead to, then narrow to one comp at 3-2 and stage 4.</li>
+    <li><strong>One-tap rounds.</strong> Track stage, XP and gold from <em>Won</em> / <em>Lost</em>, buy-XP and roll buttons, and ask to confirm only at the moments that matter.</li>
+    <li><strong>Reading the screen</strong> is being explored, within Riot's rules for third-party tools.</li>
+  </ul>
+</section>
+
 <section id="credits">
   <h2>Credits and links</h2>
   <ul>
     <li><a href="app/">Open the app</a></li>
     <li><a href="https://github.com/Jassyq/tft-backseat">Source code and data pipeline on GitHub</a> (README has the setup steps)</li>
     <li>Comp definitions, level timing and published rates: <a href="https://www.metatft.com">MetaTFT</a>.</li>
-    <li>Match data: Riot Games API. Static data: Riot Data Dragon and <a href="https://tftflow.com">TFT Flow</a>. Constants and rule sources: TFT Flow, TFT Academy, TFT Analytics, the League of Legends Wiki, <a href="https://lum.gg/tft/guides/leveling-and-rolling">LUM.GG</a> and <a href="https://tftsense.gg/study-hall/tft-leveling-guide/">TFTSense</a>. The full list is in <a href="https://github.com/Jassyq/tft-backseat/blob/main/docs/credits.md">docs/credits.md</a>.</li>
+    <li>Match data: Riot Games API. Static data and champion and item icons: Riot Data Dragon and <a href="https://tftflow.com">TFT Flow</a>. Constants and rule sources: TFT Flow, TFT Academy, TFT Analytics, the League of Legends Wiki, <a href="https://lum.gg/tft/guides/leveling-and-rolling">LUM.GG</a> and <a href="https://tftsense.gg/study-hall/tft-leveling-guide/">TFTSense</a>. The full list is in <a href="https://github.com/Jassyq/tft-backseat/blob/main/docs/credits.md">docs/credits.md</a>.</li>
   </ul>
 </section>
 </main>

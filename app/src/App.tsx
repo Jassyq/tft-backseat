@@ -173,7 +173,7 @@ export default function App() {
           <a href="https://www.metatft.com" target="_blank" rel="noreferrer">
             MetaTFT
           </a>{' '}
-          (patch {metaInfo.patch}). Static set data: Data Dragon and TFT Flow.
+          (patch {metaInfo.patch}). Static set data and icons: Riot Data Dragon and TFT Flow.
         </div>
         <div>
           TFT Backseat isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all

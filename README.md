@@ -31,8 +31,10 @@ Riot Games, Inc.
 - **A `why` on every output:** sources, key numbers, sample size `n`, and which fallback rung the
   number stands on.
 
+The screen is laid out top to bottom: game status, your champions, components, items and augments (with Riot's icons), then what to do now and the best matching comps, each showing which of its champions you have.
+
 Keyboard: `/` add, `1 2 3` stars, `Delete` remove, `g h l s` edit gold/HP/level/streak, `n` next round,
-`t` toggle Top 4 / 1st, `c` component palette, `a` augment mode, `?` help.
+`t` toggle Top 4 / 1st, `c` jump to components, `a` augment mode, `?` help.
 
 ## Run it
 
