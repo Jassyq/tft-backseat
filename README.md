@@ -99,15 +99,15 @@ The engine has no React imports and does no network calls; the app makes none du
 
 ## How the numbers are made
 
-1. **Collect:** ranked Set 19 matches (4,215 matches, 33,720 final boards from NA, KR and EUW,
-   Platinum to Diamond ladders, 2 to 5 December 2026).
+1. **Collect:** ranked Set 19 matches (8,715 matches, 69,720 final boards from NA, KR and EUW,
+   Platinum to Diamond ladders, 2 to 8 December 2026).
 2. **Label:** each board is matched to one of 15 MetaTFT comps by a weighted overlap of units,
-   carry required (70% of boards match).
+   carry required (72% of boards match).
 3. **Tables:** per-comp Top 4, win and placement, shrunk toward the mean (empirical Bayes), reconciled with
    MetaTFT's published rates by a random-effects regression. On Top 4 the two sources disagree
-   (rank correlation about 0), so Riot leads there; on win rate they agree (0.85 to 0.89).
+   (rank correlation about 0.2), so Riot leads there; on win rate they agree (0.89 to 0.90).
 4. **Model:** logistic (Top 4, win) and ridge (placement) on comp and carry-star interactions, evaluated on
-   held-out matches split by match: Top 4 log loss 0.6633 against 0.6908 (comp average) and 0.6932
+   held-out matches split by match: Top 4 log loss 0.6615 against 0.6919 (comp average) and 0.6932
    (constant). Details and plots are on the project page.
 5. **Export:** about 65 KB of JSON for the app, checked against a 2 MB budget.
 

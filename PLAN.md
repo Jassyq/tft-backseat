@@ -416,6 +416,8 @@ ground truth.
   tier comp, 15 after dropping K/DA Lillia, which shares K/DA Gragas's board. K/DA Neeko is gone and Classical Jhin is
   now named Classical Thresh. Same 4,215 Riot matches relabelled: coverage 53% to 70%, held-out Top 4 AUC 0.597 to
   0.614, win AUC 0.589 to 0.636. Two more scenarios differ since (02, 03: Slayer Viego now ranks first).
+- **Final data (Dec 7 evening):** 4,500 more matches (1,500 each from NA, KR, EUW), 8,715 in all. Coverage 72%,
+  held-out Top 4 AUC 0.611 and win AUC 0.633, essentially the same as before the pull.
 - **Sweep re-run after the refresh:** the margin range (0.01 to 0.12) and the update count are unchanged.
   `WEIGHTS.pathFit` below 0.1 still breaks 3 to 4 scenarios; at 0.15 and above the three ranking gaps (02, 03, 05) would
   all agree and nothing else changes. Jason chose 0.15 on Dec 7, so 02, 03 and 05 now agree and 18 of the 19

@@ -1,10 +1,10 @@
 {
  "top4": {
-  "C": 10.0,
+  "C": 30.0,
   "model": {
-   "log_loss": 0.66328,
-   "brier": 0.23584,
-   "auc": 0.6143
+   "log_loss": 0.66153,
+   "brier": 0.23541,
+   "auc": 0.6107
   },
   "baseline_overall_mean": {
    "log_loss": 0.69315,
@@ -12,82 +12,75 @@
    "auc": 0.5
   },
   "baseline_comp_average": {
-   "log_loss": 0.69081,
-   "brier": 0.24883,
-   "auc": 0.5394
+   "log_loss": 0.6919,
+   "brier": 0.24938,
+   "auc": 0.5271
   }
  },
  "top4_calibration": [
   {
    "lo": 0.0,
    "hi": 0.1,
-   "n": 98,
-   "predicted": 0.0913,
-   "observed": 0.2041
+   "n": 106,
+   "predicted": 0.0954,
+   "observed": 0.1698
   },
   {
    "lo": 0.1,
    "hi": 0.2,
-   "n": 399,
-   "predicted": 0.1498,
-   "observed": 0.1479
+   "n": 786,
+   "predicted": 0.1328,
+   "observed": 0.1272
   },
   {
    "lo": 0.2,
    "hi": 0.3,
-   "n": 155,
-   "predicted": 0.2399,
-   "observed": 0.2516
+   "n": 405,
+   "predicted": 0.2273,
+   "observed": 0.2346
   },
   {
    "lo": 0.3,
    "hi": 0.4,
-   "n": 87,
-   "predicted": 0.3622,
-   "observed": 0.3908
+   "n": 139,
+   "predicted": 0.3673,
+   "observed": 0.3597
   },
   {
    "lo": 0.4,
    "hi": 0.5,
-   "n": 2240,
-   "predicted": 0.4791,
-   "observed": 0.4754
+   "n": 3885,
+   "predicted": 0.4782,
+   "observed": 0.4834
   },
   {
    "lo": 0.5,
    "hi": 0.6,
-   "n": 3018,
-   "predicted": 0.5511,
-   "observed": 0.5537
+   "n": 6713,
+   "predicted": 0.5476,
+   "observed": 0.5443
   },
   {
    "lo": 0.6,
    "hi": 0.7,
-   "n": 820,
-   "predicted": 0.6433,
-   "observed": 0.6305
-  },
-  {
-   "lo": 0.8,
-   "hi": 0.9,
-   "n": 1,
-   "predicted": 0.8827,
-   "observed": 1.0
+   "n": 1698,
+   "predicted": 0.6228,
+   "observed": 0.6272
   },
   {
    "lo": 0.9,
    "hi": 1.0,
-   "n": 6,
-   "predicted": 0.958,
+   "n": 12,
+   "predicted": 0.9661,
    "observed": 1.0
   }
  ],
  "win": {
   "C": 3.0,
   "model": {
-   "log_loss": 0.35937,
-   "brier": 0.10577,
-   "auc": 0.6356
+   "log_loss": 0.36051,
+   "brier": 0.10607,
+   "auc": 0.6328
   },
   "baseline_overall_mean": {
    "log_loss": 0.37677,
@@ -95,22 +88,22 @@
    "auc": 0.5
   },
   "baseline_comp_average": {
-   "log_loss": 0.36959,
-   "brier": 0.10785,
-   "auc": 0.6005
+   "log_loss": 0.37056,
+   "brier": 0.10805,
+   "auc": 0.5933
   }
  },
  "place": {
   "alpha": 0.1,
-  "mae_model": 1.8868,
+  "mae_model": 1.8862,
   "mae_baseline_overall_mean": 2.0,
-  "mae_baseline_comp_average": 1.9896
+  "mae_baseline_comp_average": 1.9932
  },
  "split": {
-  "train_rows": 26896,
-  "test_rows": 6824,
-  "train_matches": 3362,
-  "test_matches": 853,
+  "train_rows": 55976,
+  "test_rows": 13744,
+  "train_matches": 6997,
+  "test_matches": 1718,
   "by": "match"
  },
  "caveat": "Final boards only: carry star and items are partly consequences of surviving, so the model measures association with placement, not the effect of a decision. Final level is excluded for the same reason."
