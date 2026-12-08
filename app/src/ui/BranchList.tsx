@@ -1,4 +1,5 @@
-import { itemName, unitName } from '../data.ts'
+import { compById, itemName, unitCost, unitIcon, unitName } from '../data.ts'
+import Icon from './Icon.tsx'
 import type { Branch } from '../engine/branches.ts'
 import type { Action } from './logic.ts'
 import { n1, pct, thousands } from './format.ts'
@@ -11,9 +12,23 @@ type Props = {
   /** The comp the player follows, and its branch when it is not already among `branches`. */
   plan?: string
   planBranch?: Branch
+  /** Unit ids the player holds, to show which of a comp's champions are still missing. */
+  held: Set<string>
 }
 
-export default function BranchList({ branches, mode, dispatch, carryOf, plan, planBranch }: Props) {
+function Board({ compId, held }: { compId: string; held: Set<string> }) {
+  const comp = compById(compId)
+  if (!comp) return null
+  return (
+    <div className="tiles board" aria-label={`${comp.name} final board`}>
+      {comp.finalUnits.map((id) => (
+        <Icon key={id} src={unitIcon(id)} name={unitName(id)} cost={unitCost(id)} size="sm" missing={!held.has(id)} caption={unitName(id)} />
+      ))}
+    </div>
+  )
+}
+
+export default function BranchList({ branches, mode, dispatch, carryOf, plan, planBranch, held }: Props) {
   const goal = mode === 'top4' ? 'Top 4' : 'Win'
   return (
     <section aria-label="Branches">
@@ -43,16 +58,19 @@ export default function BranchList({ branches, mode, dispatch, carryOf, plan, pl
         )
         if (i > 0)
           return (
-            <div key={b.compId} className={`branch small-row ${following ? 'followed' : ''}`} title="Ranked by expected % plus a small path-fit bonus, so a higher % can sit lower">
-              <span className="dim">{i < branches.length ? i + 1 : 'plan'}</span>
-              <span>{b.name}</span>
-              {follow}
-              {tags}
-              <span className="grow" />
-              <span>
-                {goal} {pct(b.expected)}
-              </span>
-              <span className="dim">{n !== undefined ? `n=${thousands(n)}` : 'MetaTFT only'}</span>
+            <div key={b.compId} className={`branch ${following ? 'followed' : ''}`} title="Ranked by expected % plus a small path-fit bonus, so a higher % can sit lower">
+              <div className="small-row">
+                <span className="dim">{i < branches.length ? i + 1 : 'plan'}</span>
+                <span className="name2">{b.name}</span>
+                {follow}
+                {tags}
+                <span className="grow" />
+                <span>
+                  {goal} {pct(b.expected)}
+                </span>
+                <span className="dim">{n !== undefined ? `n=${thousands(n)}` : 'MetaTFT only'}</span>
+              </div>
+              <Board compId={b.compId} held={held} />
             </div>
           )
         const predicted = b.why.numbers.predicted as number
@@ -75,6 +93,7 @@ export default function BranchList({ branches, mode, dispatch, carryOf, plan, pl
               <span>reach {pct(b.reach.value)}</span>
               {place !== undefined && <span>avg place {n1(place)}</span>}
             </div>
+            <Board compId={b.compId} held={held} />
             <div className="pathrow dim">
               <span>Path fit</span>
               <div className="bar" role="progressbar" aria-valuenow={Math.round(b.pathFit * 100)} aria-valuemin={0} aria-valuemax={100}>

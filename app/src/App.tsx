@@ -22,7 +22,7 @@ const HELP: [string, string][] = [
   ['s', 'edit the streak count'],
   ['n', 'next round'],
   ['t', 'toggle Top 4 / 1st'],
-  ['c', 'component palette'],
+  ['c', 'jump to components'],
   ['a', 'augment mode'],
   ['?', 'this help'],
   ['Esc', 'leave a box or close this'],
@@ -38,7 +38,6 @@ export default function App() {
   const [selected, setSelected] = useState<number | null>(null)
   const [augMode, setAugMode] = useState(false)
   const [help, setHelp] = useState(false)
-  const [palette, setPalette] = useState(false)
   const addRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => saveState(typeof localStorage === 'undefined' ? undefined : localStorage, state), [state])
@@ -77,7 +76,7 @@ export default function App() {
       else if (k === 't') dispatch({ type: 'set', patch: { mode: state.mode === 'top4' ? 'first' : 'top4' } })
       else if (k === 'n') dispatch({ type: 'nextStage', c: constants })
       else if (k === 'a') setAugMode((v) => !v)
-      else if (k === 'c') setPalette((v) => !v)
+      else if (k === 'c') (document.querySelector('#components button') as HTMLButtonElement | null)?.focus()
       else if (FIELD_KEYS[k]) {
         e.preventDefault()
         document.getElementById(FIELD_KEYS[k])?.focus()
@@ -94,6 +93,11 @@ export default function App() {
 
   return (
     <div className="app">
+      <header className="apphead">
+        <span className="brand">TFT Backseat</span>
+        <span className="dim">Set 19 coach</span>
+      </header>
+      <h2 className="sec-title top">Game</h2>
       <StatusStrip state={state} set={(patch) => dispatch({ type: 'set', patch })} next={() => dispatch({ type: 'nextStage', c: constants })} />
       <AddBar
         state={state}
@@ -103,16 +107,10 @@ export default function App() {
         select={setSelected}
         carry={topComp?.carry}
         inputRef={addRef}
-        paletteOpen={palette}
-        setPaletteOpen={setPalette}
+        setAugMode={setAugMode}
       />
       <div className="modebar">
-        <button className={`chip btn ${!augMode ? 'on' : ''}`} onClick={() => setAugMode(false)}>
-          Plan
-        </button>
-        <button className={`chip btn ${augMode ? 'on' : ''}`} onClick={() => setAugMode(true)} title="Augment mode (a)">
-          Augments{(state.offered ?? []).length ? ` (${state.offered!.length})` : ''}
-        </button>
+        <span className="dim">Results below update as you enter things.</span>
         <span className="grow" />
         <button className="chip btn" onClick={() => setHelp(!help)} title="Keyboard (?)">
           ?
@@ -144,9 +142,14 @@ export default function App() {
         <AugmentPanel state={state} dispatch={dispatch} />
       ) : result.advice && result.focus ? (
         <>
+          <h2 className="sec-title">What to do now</h2>
           <ActionPanel advice={result.advice} branch={result.focus} checkpoints={result.checkpoints} />
           {result.pivot && <PivotBanner pivot={result.pivot} dispatch={dispatch} />}
+          <h2 className="sec-title">
+            Best matches<span className="hint">solid = you have it, faded = still to find</span>
+          </h2>
           <BranchList
+            held={new Set(state.units.map((u) => u.id))}
             branches={result.branches}
             mode={state.mode}
             dispatch={dispatch}

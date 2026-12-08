@@ -37,6 +37,11 @@ export const unitCost = (id: string) => unitById.get(id)?.cost ?? 1
 export const itemName = (id: string) => itemById.get(id)?.name ?? id
 export const augment = (id: string) => augById.get(id)
 export const components = (S.items ?? []).filter((i) => i.kind === 'component')
+// Icons are bundled from Riot Data Dragon by scripts/fetch_icons.py (no network calls during play).
+const ICONS = `${import.meta.env.BASE_URL}icons`
+export const unitIcon = (id: string) => `${ICONS}/u/${id}.png`
+export const itemIcon = (id: string) => `${ICONS}/i/${id}.png`
+export const compById = (id: string) => engine.input.comps.find((c) => c.id === id)
 export { constants }
 
 export const augmentTiers = augmentTiersJson as unknown as TierTable
